@@ -27,8 +27,8 @@ const parts = [
 	{ id: 'now', n: 'II', label: 'What we work on now' },
 	{ id: 'progress', n: 'III', label: 'How far we have come' },
 	{ id: 'beyond', n: 'IV', label: 'Beyond compute' },
-	{ id: 'moonshot', n: 'V', label: 'The moonshot' },
-	{ id: 'principles', n: 'VI', label: 'What we hold ourselves to' },
+	{ id: 'principles', n: 'V', label: 'What we hold ourselves to' },
+	{ id: 'moonshot', n: 'VI', label: 'The moonshot' },
 ];
 
 const locked = [
@@ -68,23 +68,39 @@ const clocks = [
 	},
 ];
 
-// THE MOONSHOT (added 2026-12-14 at the founder's request). Ambition, stated as ambition: every
-// horizon carries "today" (a sourced fact about the world, not about ORMAS), "opened" (what a
-// network that keeps its own account would change) and "first" (what has to be true before it is
-// anything more than a direction). Nothing here is a result, and the section says so twice.
-// Sources are listed under the section; keep every "today" figure traceable to one of them.
+// THE MOONSHOT (added 2026-12-14 at the founder's request; made the finale the same day). Ambition,
+// stated as ambition: every horizon carries "today" (a sourced fact about the world, not about
+// ORMAS), "opened" (what a network that keeps its own account would change) and "first" (what has
+// to be true before it is more than a direction). Nothing here is a result, and the section says
+// so. Every figure in `figures` and every "today" line must trace to an entry in `moonSources`.
+const figures = [
+	{ big: '945', unit: 'TWh', label: 'a year of data-centre electricity projected by 2030, roughly double today', src: 'IEA' },
+	{ big: '2.4×', unit: 'a year', label: 'growth in the cost of training a frontier model since 2016', src: 'Epoch AI' },
+	{ big: '419', unit: 'in 54 days', label: 'unexpected interruptions on one frontier pre-training run', src: 'Llama 3' },
+	{ big: '57.7', unit: 'million', label: 'people living with a limb amputation from traumatic causes (2017)', src: 'McDonald et al.' },
+];
+
+const journey = [
+	{ k: 'A cluster', v: 'Training paid for once' },
+	{ k: 'Every network', v: 'Learning that never stops' },
+	{ k: 'A chip', v: 'Learning where it is used' },
+	{ k: 'A person', v: 'A limb that learns its wearer' },
+];
+
 const horizons = [
 	{
 		n: '01',
+		icon: 'curve',
 		title: 'Training that is paid for once',
 		today:
-			'Data centres are projected to use about 945 TWh of electricity a year by 2030, roughly double today, with AI-focused facilities driving most of the rise. On one frontier pre-training run, 419 unexpected interruptions were logged in 54 days.',
+			'The cost of training a frontier model has grown about 2.4× a year since 2016, and data centres are projected to use about 945 TWh of electricity a year by 2030. On one frontier pre-training run, 419 unexpected interruptions were logged in 54 days.',
 		opened:
 			'A run that names the part that broke is repaired at the step it broke instead of rewound to a checkpoint. The ambition is plain: training under ORMAS becomes the least expensive way to reach a finished model, because no part of it is paid for twice.',
 		first: 'Lead time over the loss curve, then transformer scale. Neither is measured yet.',
 	},
 	{
 		n: '02',
+		icon: 'loop',
 		title: 'Networks that never stop learning',
 		today:
 			'Deep networks trained continually lose the ability to learn until they perform no better than a shallow network, a decline the authors tie to dead units and runaway weights. So models are trained once and frozen.',
@@ -94,6 +110,7 @@ const horizons = [
 	},
 	{
 		n: '03',
+		icon: 'chip',
 		title: 'Hardware that learns where it is used',
 		today:
 			'Training on the device itself is an open research problem: a microcontroller has kilobytes of memory, and backpropagation needs far more of it than inference. Neuromorphic chips such as Loihi 2 already carry on-chip learning in research settings.',
@@ -103,15 +120,18 @@ const horizons = [
 	},
 	{
 		n: '04',
+		icon: 'hand',
+		featured: true,
 		title: 'A prosthetic arm that learns its wearer',
 		today:
-			'Reported rejection of upper-limb prostheses runs from roughly a third to almost half of users, varying by study. Muscle and neural signals drift, so decoders need recalibrating; intracortical decoders are typically retrained every day.',
+			'57.7 million people live with a limb amputation from traumatic causes, and reported rejection of upper-limb prostheses runs from roughly a third to almost half of users. Muscle and neural signals drift, so decoders need recalibrating; intracortical decoders are typically retrained every day. Learning on a person already works in research: one speech neuroprosthesis held 97.5% accuracy over 8.4 months.',
 		opened:
 			'A limb that trains in real time with the person wearing it, on the device, where every change the decoder makes to itself is recorded and bounded, and a component that drifts or dies is named and repaired before the wearer feels it. It is also the shape of a medical device that is allowed to change after authorisation, which today roughly 8% are.',
 		first: 'Oxiedo does not build prosthetics and makes no clinical claim. This needs real-time training on the device, clinical partners and regulatory clearance, and none of them exists yet.',
 	},
 	{
 		n: '05',
+		icon: 'layers',
 		title: 'The layer everything else is built on',
 		today:
 			'Every lab, start-up and device maker that trains a model rebuilds the same monitoring, debugging and audit tooling around a core that cannot account for itself.',
@@ -121,14 +141,26 @@ const horizons = [
 	},
 ];
 
+// Stroke icons on a 24-unit grid, drawn in currentColor. Decorative: each card is titled in text.
+const icons: Record<string, string> = {
+	curve: '<path d="M3 5v14h18"/><path d="M6 15c3-1 4-7 7-7s3 4 7 1"/><circle cx="13" cy="8" r="1.6"/>',
+	loop: '<path d="M7.5 8.5c-2.5 0-4 1.6-4 3.5s1.5 3.5 4 3.5c3.5 0 5.5-7 9-7 2.5 0 4 1.6 4 3.5s-1.5 3.5-4 3.5c-3.5 0-5.5-7-9-7"/>',
+	chip: '<rect x="6" y="6" width="12" height="12" rx="1.5"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/>',
+	hand: '<path d="M8 21v-6.5L5.5 11a1.6 1.6 0 0 1 2.5-2l1 1.2V5a1.5 1.5 0 0 1 3 0v4.5V4a1.5 1.5 0 0 1 3 0v5.5V6a1.5 1.5 0 0 1 3 0v8c0 3.5-2 7-5.5 7"/>',
+	layers: '<path d="M12 3 21 8l-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/>',
+};
+
 const moonSources = [
 	{ label: 'IEA, Energy and AI (2025): data-centre electricity to 2030', href: 'https://www.iea.org/reports/energy-and-ai/energy-demand-from-ai' },
-	{ label: 'Llama 3 Herd of Models (2024): interruptions during pre-training', href: 'https://arxiv.org/abs/2407.21783' },
+	{ label: 'Cottier et al., The rising costs of training frontier AI models (Epoch AI, 2024)', href: 'https://arxiv.org/abs/2405.21015' },
+	{ label: 'The Llama 3 Herd of Models (2024): interruptions during pre-training', href: 'https://arxiv.org/abs/2407.21783' },
 	{ label: 'Dohare et al., Loss of plasticity in deep continual learning, Nature (2024)', href: 'https://doi.org/10.1038/s41586-024-07711-7' },
 	{ label: 'Machine Learning for Microcontroller-Class Hardware: A Review (2022)', href: 'https://arxiv.org/abs/2205.14550' },
 	{ label: 'Real-time Continual Learning on Intel Loihi 2 (2025)', href: 'https://arxiv.org/abs/2511.01553' },
+	{ label: 'McDonald et al., Global prevalence of traumatic non-fatal limb amputation (2021)', href: 'https://pubmed.ncbi.nlm.nih.gov/33274665/' },
 	{ label: 'Current rates of prosthetic usage in upper-limb amputees (2021)', href: 'https://pubmed.ncbi.nlm.nih.gov/33377803/' },
 	{ label: 'Bishop et al., self-recalibrating classifiers for intracortical BCIs, J. Neural Eng. (2014)', href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4393645/' },
+	{ label: 'Card et al., An accurate and rapidly calibrating speech neuroprosthesis, NEJM (2024)', href: 'https://pubmed.ncbi.nlm.nih.gov/39141853/' },
 ];
 
 const principles = [
@@ -412,66 +444,8 @@ const principles = [
 	</section>
 
 	{/* V ───────────────────────────────────────────────────────────── */}
-	<section class="band band--surface section mf-band" id="moonshot" aria-labelledby="mf-h-moonshot">
-		<div class="container mf-part">
-			<div class="mf-part-mark" aria-hidden="true">V</div>
-			<div class="mf-part-body">
-				<Eyebrow>THE MOONSHOT</Eyebrow>
-				<h2 class="mf-title" id="mf-h-moonshot">If the black box opens, learning leaves the data centre.</h2>
-				<div class="mf-prose">
-					<p>
-						Today a neural network is trained once, in a data centre, and then frozen. Not because
-						learning after deployment is useless, but because nobody can watch it: an unattended update
-						can forget what the model knew, a unit can die without a sign, and nobody can say afterwards
-						what the update changed. Opacity keeps learning in one building.
-					</p>
-					<p>
-						A network that keeps its own account removes the reason. If every component can report its
-						health and every change is recorded and bounded, training can be left to run where the
-						model is used: on a cluster, on a chip, on a person. That is the moonshot. What follows is
-						ambition, stated as ambition, with what has to be true first written beside each part.
-					</p>
-				</div>
-
-				<ol class="mf-moon">
-					{horizons.map((h) => (
-						<li class="mf-moon-item">
-							<p class="mf-moon-n">{h.n}</p>
-							<h3 class="mf-moon-title">{h.title}</h3>
-							<dl class="mf-moon-rows">
-								<div><dt>Today</dt><dd>{h.today}</dd></div>
-								<div><dt>Opened</dt><dd>{h.opened}</dd></div>
-								<div class="mf-moon-first"><dt>First</dt><dd>{h.first}</dd></div>
-							</dl>
-						</li>
-					))}
-				</ol>
-
-				<h3 class="mf-subtitle">Why it starts with compute</h3>
-				<div class="mf-prose">
-					<p>
-						Every horizon above waits on one property: a network that can say which part of it changed,
-						by how much and at which step, while it trains. Compute is where that property is proven
-						and paid for first, by teams that already know what a failed run costs. None of the five is
-						a result today. Each is the same account, carried further.
-					</p>
-				</div>
-
-				<details class="mf-moon-sources">
-					<summary>Sources for the figures in this part</summary>
-					<ul>
-						{moonSources.map((m) => (
-							<li><a href={m.href} rel="noopener noreferrer" target="_blank">{m.label}</a></li>
-						))}
-					</ul>
-				</details>
-			</div>
-		</div>
-	</section>
-
-	{/* VI ──────────────────────────────────────────────────────────── */}
 	<section class="section container mf-part" id="principles" aria-labelledby="mf-h-principles">
-		<div class="mf-part-mark" aria-hidden="true">VI</div>
+		<div class="mf-part-mark" aria-hidden="true">V</div>
 		<div class="mf-part-body">
 			<Eyebrow>WHAT WE HOLD OURSELVES TO</Eyebrow>
 			<h2 class="mf-title" id="mf-h-principles">Four commitments, each checkable against the rest of this site.</h2>
@@ -484,6 +458,111 @@ const principles = [
 					</li>
 				))}
 			</ol>
+		</div>
+	</section>
+
+
+	{/* VI · THE MOONSHOT ─────────────────────────────────────────────── */}
+	<section class="section mf-band mf-moonshot" id="moonshot" aria-labelledby="mf-h-moonshot">
+		<div class="mf-moon-sky" aria-hidden="true">
+			<svg class="mf-moon-orb" viewBox="0 0 400 400" focusable="false">
+				<defs>
+					<radialGradient id="mfMoonGlow" cx="50%" cy="50%" r="50%">
+						<stop offset="55%" stop-color="#A5A0FF" stop-opacity="0.22" />
+						<stop offset="100%" stop-color="#A5A0FF" stop-opacity="0" />
+					</radialGradient>
+					<linearGradient id="mfMoonFace" x1="0" y1="0" x2="1" y2="1">
+						<stop offset="0%" stop-color="#F3F1EA" />
+						<stop offset="100%" stop-color="#B9B4FF" />
+					</linearGradient>
+				</defs>
+				<circle cx="200" cy="200" r="200" fill="url(#mfMoonGlow)" />
+				<circle cx="200" cy="200" r="104" fill="url(#mfMoonFace)" />
+				<circle cx="166" cy="176" r="16" fill="#16182B" opacity="0.12" />
+				<circle cx="236" cy="236" r="24" fill="#16182B" opacity="0.1" />
+				<circle cx="226" cy="160" r="9" fill="#16182B" opacity="0.12" />
+			</svg>
+		</div>
+
+		<div class="container mf-moon-inner">
+			<p class="mf-moon-kicker"><span class="mf-moon-kicker-n">VI</span> The moonshot</p>
+			<h2 class="mf-moon-headline" id="mf-h-moonshot">
+				If the black box opens, learning <em>leaves the data centre.</em>
+			</h2>
+			<div class="mf-moon-lede">
+				<p>
+					Today a neural network is trained once, in a data centre, and then frozen. Not because
+					learning after deployment is useless, but because nobody can watch it: an unattended update
+					can forget what the model knew, a unit can die without a sign, and nobody can say afterwards
+					what the update changed. Opacity keeps learning in one building.
+				</p>
+				<p>
+					A network that keeps its own account removes the reason. If every component reports its
+					health and every change is recorded and bounded, training can run where the model is used:
+					on a cluster, on a chip, on a person. What follows is ambition, stated as ambition, with
+					what has to be true first written beside every part of it.
+				</p>
+			</div>
+
+			<ul class="mf-moon-figures">
+				{figures.map((f) => (
+					<li class="mf-moon-figure">
+						<p class="mf-moon-big"><span class="tabular">{f.big}</span> <span class="mf-moon-unit">{f.unit}</span></p>
+						<p class="mf-moon-figlabel">{f.label}</p>
+						<p class="mf-moon-src">{f.src}</p>
+					</li>
+				))}
+			</ul>
+
+			<div class="mf-moon-journey">
+				<p class="mf-moon-journey-title">Where an account that trains with the network can take learning</p>
+				<ol class="mf-moon-path">
+					{journey.map((j, i) => (
+						<li class="mf-moon-stop">
+							<span class="mf-moon-dot" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+							<span class="mf-moon-stop-k">{j.k}</span>
+							<span class="mf-moon-stop-v">{j.v}</span>
+						</li>
+					))}
+				</ol>
+			</div>
+
+			<ol class="mf-moon-cards">
+				{horizons.map((h) => (
+					<li class={`mf-moon-card${h.featured ? ' mf-moon-card--feature' : ''}`}>
+						<div class="mf-moon-card-head">
+							<svg class="mf-moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" set:html={icons[h.icon]} />
+							<span class="mf-moon-card-n tabular">{h.n}</span>
+						</div>
+						<h3 class="mf-moon-card-title">{h.title}</h3>
+						<dl class="mf-moon-rows">
+							<div><dt>Today</dt><dd>{h.today}</dd></div>
+							<div class="mf-moon-opened"><dt>Opened</dt><dd>{h.opened}</dd></div>
+							<div class="mf-moon-first"><dt>First</dt><dd>{h.first}</dd></div>
+						</dl>
+					</li>
+				))}
+			</ol>
+
+			<div class="mf-moon-close">
+				<p class="mf-moon-quote">
+					Every horizon is the same account, carried further. Compute is where it is proven and paid
+					for first.
+				</p>
+				<p class="mf-moon-close-body">
+					Each part of the moonshot waits on one property: a network that can say which part of it
+					changed, by how much and at which step, while it trains. Teams that already know what a
+					failed run costs are where that property is earned. None of the five is a result today.
+				</p>
+				<details class="mf-moon-sources">
+					<summary>Sources for the figures in this part</summary>
+					<ul>
+						{moonSources.map((m) => (
+							<li><a href={m.href} rel="noopener noreferrer" target="_blank">{m.label}</a></li>
+						))}
+					</ul>
+				</details>
+			</div>
 		</div>
 	</section>
 

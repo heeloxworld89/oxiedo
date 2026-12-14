@@ -382,80 +382,369 @@
 	margin-top: var(--space-xl);
 }
 
-/* ── V · THE MOONSHOT (2026-12-14) ─────────────────────────────────────────────────────────
-   Light band, so it does not run into the dark IV band above. Each horizon is a card with three
-   labelled rows; "First" sits behind a dashed rule in the same card, so the limit reads as part
-   of the claim, not as small print under it. */
-.mf-moon {
+/* ── VI · THE MOONSHOT (2026-12-14) ────────────────────────────────────────────────────────
+   The finale, and the one deliberately loud band on the site: a night sky with a moon, display
+   type, four sourced figures, the path learning would take, then the five horizons. It sits
+   between two light sections, so the contrast is the point. The ambition is loud; the limits are
+   not hidden: "First" is in every card, on the same surface as the claim. */
+.mf-moonshot {
+	position: relative;
+	overflow: hidden;
+	isolation: isolate;
+	color: var(--text-on-dark);
+	background:
+		radial-gradient(1px 1px at 12% 18%, rgba(243, 241, 234, 0.7), transparent 60%),
+		radial-gradient(1px 1px at 28% 62%, rgba(243, 241, 234, 0.5), transparent 60%),
+		radial-gradient(1.5px 1.5px at 46% 9%, rgba(243, 241, 234, 0.6), transparent 60%),
+		radial-gradient(1px 1px at 63% 41%, rgba(243, 241, 234, 0.45), transparent 60%),
+		radial-gradient(1.5px 1.5px at 81% 72%, rgba(243, 241, 234, 0.55), transparent 60%),
+		radial-gradient(1px 1px at 92% 27%, rgba(243, 241, 234, 0.6), transparent 60%),
+		radial-gradient(1px 1px at 7% 84%, rgba(243, 241, 234, 0.45), transparent 60%),
+		radial-gradient(ellipse 80% 50% at 50% 100%, rgba(67, 56, 202, 0.45), transparent 70%),
+		linear-gradient(180deg, #0B0D1C 0%, var(--bg-dark) 45%, #1E1A4F 100%);
+	padding-block: clamp(5rem, 10vw, 9rem);
+}
+
+.mf-moon-sky {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+}
+
+.mf-moon-orb {
+	position: absolute;
+	top: clamp(-6rem, -4vw, -2rem);
+	right: clamp(-8rem, -6vw, -3rem);
+	width: clamp(16rem, 34vw, 30rem);
+	height: auto;
+	opacity: 0.9;
+}
+
+.mf-moon-inner { position: relative; }
+
+.mf-moon-kicker {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-sm);
+	font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+	font-size: 0.8125rem;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	color: var(--accent-on-dark);
+}
+
+.mf-moon-kicker-n {
+	display: inline-grid;
+	place-items: center;
+	min-width: 2.25rem;
+	height: 2.25rem;
+	border: 1px solid var(--accent-on-dark);
+	border-radius: 999px;
+	letter-spacing: 0;
+}
+
+.mf-moon-headline {
+	margin-top: var(--space-lg);
+	max-width: 15ch;
+	font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+	font-size: clamp(2.5rem, 6vw + 0.5rem, 5.5rem);
+	font-weight: 600;
+	line-height: 1.02;
+	letter-spacing: -0.02em;
+	color: var(--text-on-dark);
+}
+
+.mf-moon-headline em {
+	font-style: italic;
+	font-weight: 500;
+	background: linear-gradient(90deg, var(--accent-on-dark), #F3F1EA);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+}
+
+.mf-moon-lede {
+	margin-top: var(--space-xl);
+	max-width: 62ch;
+	display: grid;
+	gap: var(--space-md);
+}
+
+.mf-moon-lede p {
+	font-size: clamp(1.0625rem, 0.4vw + 0.95rem, 1.25rem);
+	line-height: 1.65;
+	color: var(--status-upcoming-on-dark);
+}
+
+/* Four figures */
+.mf-moon-figures {
+	margin: var(--space-3xl) 0 0;
+	padding: 0;
+	list-style: none;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--space-xl);
+}
+
+.mf-moon-figure {
+	min-width: 0;
+	padding-top: var(--space-md);
+	border-top: 1px solid var(--rule-on-dark);
+}
+
+.mf-moon-big {
+	font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+	font-size: clamp(2.75rem, 4vw + 1rem, 4.25rem);
+	font-weight: 600;
+	line-height: 1;
+	color: var(--text-on-dark);
+}
+
+.mf-moon-unit {
+	font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+	font-size: 0.875rem;
+	font-weight: 400;
+	letter-spacing: 0.04em;
+	color: var(--accent-on-dark);
+}
+
+.mf-moon-figlabel {
+	margin-top: var(--space-sm);
+	font-size: var(--text-small);
+	line-height: 1.6;
+	color: var(--status-upcoming-on-dark);
+	max-width: 30ch;
+}
+
+.mf-moon-src {
+	margin-top: var(--space-xs);
+	font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+	font-size: 0.6875rem;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--sign-amber);
+}
+
+/* The path */
+.mf-moon-journey { margin-top: var(--space-3xl); }
+
+.mf-moon-journey-title {
+	font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+	font-size: 0.75rem;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--status-upcoming-on-dark);
+}
+
+.mf-moon-path {
+	position: relative;
+	margin: var(--space-lg) 0 0;
+	padding: 0;
+	list-style: none;
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
 	gap: var(--space-lg);
-	margin: var(--space-2xl) 0 0;
-	padding: 0;
-	list-style: none;
 }
 
-.mf-moon-item {
-	min-width: 0;
-	padding: var(--space-lg);
-	background: var(--bg-base);
-	border: 1px solid var(--border-hairline);
-	border-top: 3px solid var(--accent-dark);
-	border-radius: 6px;
+.mf-moon-stop {
+	position: relative;
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	column-gap: var(--space-md);
+	align-items: center;
 }
 
-.mf-moon-n {
+.mf-moon-dot {
+	grid-row: span 2;
+	display: grid;
+	place-items: center;
+	width: 3rem;
+	height: 3rem;
+	border-radius: 999px;
+	background: var(--bg-dark);
+	border: 1px solid var(--accent-on-dark);
+	box-shadow: 0 0 0 6px rgba(165, 160, 255, 0.08), 0 0 24px rgba(165, 160, 255, 0.35);
 	font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
-	font-size: var(--text-small);
-	color: var(--accent-dark);
+	font-size: 0.8125rem;
+	color: var(--accent-on-dark);
 }
 
-.mf-moon-title {
-	margin-top: var(--space-xs);
+.mf-moon-stop:last-child .mf-moon-dot {
+	background: var(--accent-on-dark);
+	color: var(--bg-dark);
+}
+
+.mf-moon-stop-k {
 	font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
 	font-size: 1.375rem;
 	font-weight: 500;
-	line-height: 1.25;
+	color: var(--text-on-dark);
+}
+
+.mf-moon-stop-v {
+	font-size: var(--text-small);
+	color: var(--status-upcoming-on-dark);
+}
+
+/* Cards */
+.mf-moon-cards {
+	margin: var(--space-3xl) 0 0;
+	padding: 0;
+	list-style: none;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--space-lg);
+}
+
+.mf-moon-card {
+	min-width: 0;
+	padding: clamp(1.5rem, 2.5vw, 2.25rem);
+	background: linear-gradient(160deg, rgba(165, 160, 255, 0.09), rgba(22, 24, 43, 0.55));
+	border: 1px solid rgba(165, 160, 255, 0.22);
+	border-radius: 14px;
+	backdrop-filter: blur(4px);
+}
+
+.mf-moon-card--feature {
+	background:
+		radial-gradient(ellipse 70% 80% at 100% 0%, rgba(217, 157, 43, 0.16), transparent 60%),
+		linear-gradient(160deg, rgba(165, 160, 255, 0.14), rgba(22, 24, 43, 0.6));
+	border-color: rgba(217, 157, 43, 0.45);
+}
+
+.mf-moon-card-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.mf-moon-icon {
+	width: 2.75rem;
+	height: 2.75rem;
+	padding: 0.6rem;
+	border-radius: 12px;
+	background: rgba(165, 160, 255, 0.12);
+	color: var(--accent-on-dark);
+}
+
+.mf-moon-card--feature .mf-moon-icon {
+	background: rgba(217, 157, 43, 0.16);
+	color: var(--sign-amber);
+}
+
+.mf-moon-card-n {
+	font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+	font-size: 2.5rem;
+	font-weight: 600;
+	line-height: 1;
+	color: rgba(243, 241, 234, 0.14);
+}
+
+.mf-moon-card-title {
+	margin-top: var(--space-lg);
+	font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+	font-size: clamp(1.5rem, 1vw + 1.1rem, 2rem);
+	font-weight: 500;
+	line-height: 1.15;
+	color: var(--text-on-dark);
 }
 
 .mf-moon-rows {
-	margin: var(--space-md) 0 0;
+	margin: var(--space-lg) 0 0;
 	display: grid;
 	gap: var(--space-md);
 }
 
 .mf-moon-rows dt {
 	font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
-	font-size: 0.75rem;
-	letter-spacing: 0.12em;
+	font-size: 0.6875rem;
+	letter-spacing: 0.16em;
 	text-transform: uppercase;
-	color: var(--text-secondary);
+	color: var(--status-upcoming-on-dark);
 }
 
 .mf-moon-rows dd {
 	margin: var(--space-xs) 0 0;
 	font-size: var(--text-small);
 	line-height: 1.7;
-	color: var(--text-primary);
+	color: var(--status-upcoming-on-dark);
 }
+
+.mf-moon-opened dt { color: var(--accent-on-dark); }
+.mf-moon-opened dd { color: var(--text-on-dark); font-size: 1rem; }
 
 .mf-moon-first {
 	padding-top: var(--space-md);
-	border-top: 1px dashed var(--border-hairline);
+	border-top: 1px dashed rgba(165, 160, 255, 0.3);
 }
 
-.mf-moon-first dd { color: var(--text-secondary); }
+.mf-moon-first dt { color: var(--sign-amber); }
+
+/* Close */
+.mf-moon-close {
+	margin-top: var(--space-3xl);
+	padding-top: var(--space-2xl);
+	border-top: 1px solid var(--rule-on-dark);
+	max-width: 60rem;
+}
+
+.mf-moon-quote {
+	font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+	font-size: clamp(1.75rem, 2.5vw + 0.9rem, 3rem);
+	font-weight: 500;
+	line-height: 1.15;
+	color: var(--text-on-dark);
+}
+
+.mf-moon-close-body {
+	margin-top: var(--space-lg);
+	max-width: 62ch;
+	line-height: 1.7;
+	color: var(--status-upcoming-on-dark);
+}
 
 .mf-moon-sources {
 	margin-top: var(--space-xl);
 	font-size: var(--text-small);
-	color: var(--text-secondary);
+	color: var(--status-upcoming-on-dark);
 }
 
-.mf-moon-sources summary { cursor: pointer; font-weight: 600; }
+.mf-moon-sources summary { cursor: pointer; font-weight: 600; color: var(--text-on-dark); }
 .mf-moon-sources ul { margin-top: var(--space-sm); padding-left: 1.25rem; display: grid; gap: var(--space-xs); }
+.mf-moon-sources a { color: var(--accent-on-dark); }
 
-@media (min-width: 900px) {
-	.mf-moon { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl); }
-	.mf-moon-item:last-child { grid-column: 1 / -1; }
+@media (min-width: 700px) {
+	.mf-moon-figures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 960px) {
+	.mf-moon-figures { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-lg); }
+
+	/* The path runs left to right, joined by one glowing line behind the dots. */
+	.mf-moon-path { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-lg); }
+	.mf-moon-path::before {
+		content: '';
+		position: absolute;
+		top: 1.5rem;
+		left: 1.5rem;
+		right: 12%;
+		height: 2px;
+		background: linear-gradient(90deg, rgba(165, 160, 255, 0.15), var(--accent-on-dark));
+		box-shadow: 0 0 12px rgba(165, 160, 255, 0.5);
+	}
+	.mf-moon-stop { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-sm); align-items: start; }
+	.mf-moon-dot { grid-row: auto; position: relative; }
+
+	/* 01–03 side by side, then the prosthetic arm and the layer across the full width. */
+	.mf-moon-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-lg); }
+	.mf-moon-card--feature { grid-column: 1 / -1; }
+	.mf-moon-card--feature .mf-moon-rows { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xl); }
+	.mf-moon-card--feature .mf-moon-first { padding-top: 0; border-top: 0; padding-left: var(--space-lg); border-left: 1px dashed rgba(217, 157, 43, 0.45); }
+	.mf-moon-card:last-child { grid-column: 1 / -1; }
+}
+
+/* On a phone the moon would sit behind the headline: smaller, further out, quieter. */
+@media (max-width: 699px) {
+	.mf-moon-orb { width: 11rem; top: -4.5rem; right: -4.5rem; opacity: 0.45; }
 }

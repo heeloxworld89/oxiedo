@@ -129,76 +129,6 @@ None of these is claimed as a result today. Each waits on the same thing the com
 
 V
 
-**THE MOONSHOT**
-
-### If the black box opens, learning leaves the data centre.
-
-Today a neural network is trained once, in a data centre, and then frozen. Not because learning after deployment is useless, but because nobody can watch it: an unattended update can forget what the model knew, a unit can die without a sign, and nobody can say afterwards what the update changed. Opacity keeps learning in one building.
-
-A network that keeps its own account removes the reason. If every component can report its health and every change is recorded and bounded, training can be left to run where the model is used: on a cluster, on a chip, on a person. That is the moonshot. What follows is ambition, stated as ambition, with what has to be true first written beside each part.
-
-1. 01
-
-  #### Training that is paid for once
-
-  - **Today** — Data centres are projected to use about 945 TWh of electricity a year by 2030, roughly double today, with AI-focused facilities driving most of the rise. On one frontier pre-training run, 419 unexpected interruptions were logged in 54 days.
-  - **Opened** — A run that names the part that broke is repaired at the step it broke instead of rewound to a checkpoint. The ambition is plain: training under ORMAS becomes the least expensive way to reach a finished model, because no part of it is paid for twice.
-  - **First** — Lead time over the loss curve, then transformer scale. Neither is measured yet.
-
-2. 02
-
-  #### Networks that never stop learning
-
-  - **Today** — Deep networks trained continually lose the ability to learn until they perform no better than a shallow network, a decline the authors tie to dead units and runaway weights. So models are trained once and frozen.
-  - **Opened** — A network that names a unit as it dies can revive it inside a bound and keep learning for as long as it is used. The theory is already in our second preprint: a dead BatchNorm–ReLU unit cannot be revived by redrawing its filter alone, and resets that respect a dwell time keep training stable.
-  - **First** — Shown on two-task CIFAR sequences (94.6% of the first task kept, no replay). Long task sequences have not been run.
-
-3. 03
-
-  #### Hardware that learns where it is used
-
-  - **Today** — Training on the device itself is an open research problem: a microcontroller has kilobytes of memory, and backpropagation needs far more of it than inference. Neuromorphic chips such as Loihi 2 already carry on-chip learning in research settings.
-  - **Opened** — A device that trains in the field has no engineer watching the run. A network that reports the health of every component is that engineer: it can say when a part of itself has failed, and stop, roll back or repair that part alone.
-  - **First** — Nothing here has run on embedded or neuromorphic hardware. Per-component accounting first has to fit the memory budget of the device.
-
-4. 04
-
-  #### A prosthetic arm that learns its wearer
-
-  - **Today** — Reported rejection of upper-limb prostheses runs from roughly a third to almost half of users, varying by study. Muscle and neural signals drift, so decoders need recalibrating; intracortical decoders are typically retrained every day.
-  - **Opened** — A limb that trains in real time with the person wearing it, on the device, where every change the decoder makes to itself is recorded and bounded, and a component that drifts or dies is named and repaired before the wearer feels it. It is also the shape of a medical device that is allowed to change after authorisation, which today roughly 8% are.
-  - **First** — Oxiedo does not build prosthetics and makes no clinical claim. This needs real-time training on the device, clinical partners and regulatory clearance, and none of them exists yet.
-
-5. 05
-
-  #### The layer everything else is built on
-
-  - **Today** — Every lab, start-up and device maker that trains a model rebuilds the same monitoring, debugging and audit tooling around a core that cannot account for itself.
-  - **Opened** — A network that keeps its own account turns that account into infrastructure: the one record that training, deployment, audit and repair all read from. The aim is for ORMAS to be that layer for every team that trains anything, from a frontier run to a chip in a limb.
-  - **First** — The aim is for ORMAS to attach to any model. Whether a network not built under it keeps enough component independence is the wrapper-viability measurement, not yet run.
-
-#### Why it starts with compute
-
-Every horizon above waits on one property: a network that can say which part of it changed, by how much and at which step, while it trains. Compute is where that property is proven and paid for first, by teams that already know what a failed run costs. None of the five is a result today. Each is the same account, carried further.
-
-#### Sources for the figures in this part
-
-- [IEA, Energy and AI (2025): data-centre electricity to 2030](https://www.iea.org/reports/energy-and-ai/energy-demand-from-ai)
-
-- [Llama 3 Herd of Models (2024): interruptions during pre-training](https://arxiv.org/abs/2407.21783)
-
-- [Dohare et al., Loss of plasticity in deep continual learning, Nature (2024)](https://doi.org/10.1038/s41586-024-07711-7)
-
-- [Machine Learning for Microcontroller-Class Hardware: A Review (2022)](https://arxiv.org/abs/2205.14550)
-
-- [Real-time Continual Learning on Intel Loihi 2 (2025)](https://arxiv.org/abs/2511.01553)
-
-- [Current rates of prosthetic usage in upper-limb amputees (2021)](https://pubmed.ncbi.nlm.nih.gov/33377803/)
-
-- [Bishop et al., self-recalibrating classifiers for intracortical BCIs, J. Neural Eng. (2014)](https://pmc.ncbi.nlm.nih.gov/articles/PMC4393645/)
-
-VI
-
 **WHAT WE HOLD OURSELVES TO**
 
 ### Four commitments, each checkable against the rest of this site.
@@ -226,6 +156,114 @@ VI
   #### Focus
 
   One problem first: the training run that breaks where nobody can see. The wider horizon stays in view, on this page, and it is reached by doing the first job well rather than by announcing the rest.
+
+VI The moonshot
+
+### If the black box opens, learning *leaves the data centre.*
+
+Today a neural network is trained once, in a data centre, and then frozen. Not because learning after deployment is useless, but because nobody can watch it: an unattended update can forget what the model knew, a unit can die without a sign, and nobody can say afterwards what the update changed. Opacity keeps learning in one building.
+
+A network that keeps its own account removes the reason. If every component reports its health and every change is recorded and bounded, training can run where the model is used: on a cluster, on a chip, on a person. What follows is ambition, stated as ambition, with what has to be true first written beside every part of it.
+
+- 945 TWh
+
+  a year of data-centre electricity projected by 2030, roughly double today
+
+  IEA
+
+- 2.4× a year
+
+  growth in the cost of training a frontier model since 2016
+
+  Epoch AI
+
+- 419 in 54 days
+
+  unexpected interruptions on one frontier pre-training run
+
+  Llama 3
+
+- 57.7 million
+
+  people living with a limb amputation from traumatic causes (2017)
+
+  McDonald et al.
+
+Where an account that trains with the network can take learning
+
+1. 01 — A cluster — Training paid for once
+
+2. 02 — Every network — Learning that never stops
+
+3. 03 — A chip — Learning where it is used
+
+4. 04 — A person — A limb that learns its wearer
+
+1. 01
+
+  #### Training that is paid for once
+
+  - **Today** — The cost of training a frontier model has grown about 2.4× a year since 2016, and data centres are projected to use about 945 TWh of electricity a year by 2030. On one frontier pre-training run, 419 unexpected interruptions were logged in 54 days.
+  - **Opened** — A run that names the part that broke is repaired at the step it broke instead of rewound to a checkpoint. The ambition is plain: training under ORMAS becomes the least expensive way to reach a finished model, because no part of it is paid for twice.
+  - **First** — Lead time over the loss curve, then transformer scale. Neither is measured yet.
+
+2. 02
+
+  #### Networks that never stop learning
+
+  - **Today** — Deep networks trained continually lose the ability to learn until they perform no better than a shallow network, a decline the authors tie to dead units and runaway weights. So models are trained once and frozen.
+  - **Opened** — A network that names a unit as it dies can revive it inside a bound and keep learning for as long as it is used. The theory is already in our second preprint: a dead BatchNorm–ReLU unit cannot be revived by redrawing its filter alone, and resets that respect a dwell time keep training stable.
+  - **First** — Shown on two-task CIFAR sequences (94.6% of the first task kept, no replay). Long task sequences have not been run.
+
+3. 03
+
+  #### Hardware that learns where it is used
+
+  - **Today** — Training on the device itself is an open research problem: a microcontroller has kilobytes of memory, and backpropagation needs far more of it than inference. Neuromorphic chips such as Loihi 2 already carry on-chip learning in research settings.
+  - **Opened** — A device that trains in the field has no engineer watching the run. A network that reports the health of every component is that engineer: it can say when a part of itself has failed, and stop, roll back or repair that part alone.
+  - **First** — Nothing here has run on embedded or neuromorphic hardware. Per-component accounting first has to fit the memory budget of the device.
+
+4. 04
+
+  #### A prosthetic arm that learns its wearer
+
+  - **Today** — 57.7 million people live with a limb amputation from traumatic causes, and reported rejection of upper-limb prostheses runs from roughly a third to almost half of users. Muscle and neural signals drift, so decoders need recalibrating; intracortical decoders are typically retrained every day. Learning on a person already works in research: one speech neuroprosthesis held 97.5% accuracy over 8.4 months.
+  - **Opened** — A limb that trains in real time with the person wearing it, on the device, where every change the decoder makes to itself is recorded and bounded, and a component that drifts or dies is named and repaired before the wearer feels it. It is also the shape of a medical device that is allowed to change after authorisation, which today roughly 8% are.
+  - **First** — Oxiedo does not build prosthetics and makes no clinical claim. This needs real-time training on the device, clinical partners and regulatory clearance, and none of them exists yet.
+
+5. 05
+
+  #### The layer everything else is built on
+
+  - **Today** — Every lab, start-up and device maker that trains a model rebuilds the same monitoring, debugging and audit tooling around a core that cannot account for itself.
+  - **Opened** — A network that keeps its own account turns that account into infrastructure: the one record that training, deployment, audit and repair all read from. The aim is for ORMAS to be that layer for every team that trains anything, from a frontier run to a chip in a limb.
+  - **First** — The aim is for ORMAS to attach to any model. Whether a network not built under it keeps enough component independence is the wrapper-viability measurement, not yet run.
+
+Every horizon is the same account, carried further. Compute is where it is proven and paid for first.
+
+Each part of the moonshot waits on one property: a network that can say which part of it changed, by how much and at which step, while it trains. Teams that already know what a failed run costs are where that property is earned. None of the five is a result today.
+
+#### Sources for the figures in this part
+
+- [IEA, Energy and AI (2025): data-centre electricity to 2030](https://www.iea.org/reports/energy-and-ai/energy-demand-from-ai)
+
+- [Cottier et al., The rising costs of training frontier AI models (Epoch AI, 2024)](https://arxiv.org/abs/2405.21015)
+
+- [The Llama 3 Herd of Models (2024): interruptions during pre-training](https://arxiv.org/abs/2407.21783)
+
+- [Dohare et al., Loss of plasticity in deep continual learning, Nature (2024)](https://doi.org/10.1038/s41586-024-07711-7)
+
+- [Machine Learning for Microcontroller-Class Hardware: A Review (2022)](https://arxiv.org/abs/2205.14550)
+
+- [Real-time Continual Learning on Intel Loihi 2 (2025)](https://arxiv.org/abs/2511.01553)
+
+- [McDonald et al., Global prevalence of traumatic non-fatal limb amputation (2021)](https://pubmed.ncbi.nlm.nih.gov/33274665/)
+
+- [Current rates of prosthetic usage in upper-limb amputees (2021)](https://pubmed.ncbi.nlm.nih.gov/33377803/)
+
+- [Bishop et al., self-recalibrating classifiers for intracortical BCIs, J. Neural Eng. (2014)](https://pmc.ncbi.nlm.nih.gov/articles/PMC4393645/)
+
+- [Card et al., An accurate and rapidly calibrating speech neuroprosthesis, NEJM (2024)](https://pubmed.ncbi.nlm.nih.gov/39141853/)
 
 The claim is not that a network can now be read. It is that a network can keep its own account as it trains, and that the account is worth something on the first run.
 
