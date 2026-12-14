@@ -36,6 +36,15 @@
 // with named features, five sectors, licence tiers, fundraising or company-status disclosure carry
 // `hidden: true`: kept here, restorable, and filtered out of the page, the search index and the
 // JSON-LD. No visible entry links to a deactivated route.
+//
+// REVISED 2026-12-14, the SEO/GEO pass (docs/seo-audit-2026-12-14, W4). Answers open with their
+// subject named (ORMAS or Oxiedo), so a passage lifted on its own still says what it is about,
+// and no question says "you". Two category claims were corrected (C-05): attribution methods do
+// not all build a surrogate model, and trackers do watch a run as it trains; the organising line
+// is now "outside the model, or after training", not "every tool inspects a finished model". New
+// entries (transformers, loss-spikes, diagnoses, vs-redo, deep-supervision, paper) are assembled
+// from text already on /technology, /compute and /black-box. `three-signals` and a reworded
+// `the-name` are visible again; no licensing, sector, compliance or company-status entry is.
 
 export type FaqCategoryId =
 	| 'product'
@@ -89,7 +98,7 @@ export const faqs: FaqItem[] = [
 		cat: 'product',
 		q: 'What does Oxiedo do, in one sentence?',
 		a: [
-			'Oxiedo is opening the black box of neural networks, so that ML teams stop paying twice for the same training.',
+			'Oxiedo is the company building ORMAS, opening the black box of neural networks so that ML teams stop paying twice for the same training.',
 			'The longer version runs like this. When a training run breaks today, the loss curve shows that something went wrong and says nothing about what, so the usual remedy is to rewind to a checkpoint and pay for the same compute again. ORMAS, the training architecture Oxiedo builds, makes each component of a network report its own health as it trains, so a failure is named by component and step rather than discovered later as a collapsed curve. A diagnosis replaces a rerun.',
 			'The black box is not fully open, and nothing on this site says it is. What is measured today is that a destroyed component is named two steps after the damage, on CIFAR. How far ahead of the loss curve that signal fires, which is what decides how much compute is saved, is the next measurement.',
 		],
@@ -98,12 +107,12 @@ export const faqs: FaqItem[] = [
 	{
 		id: 'compute-saving',
 		cat: 'product',
-		q: 'How much training compute does it save?',
+		q: 'How much training compute does ORMAS save?',
 		a: [
-			'That figure has not been measured, and it is not claimed. The saving depends on lead time: how many steps ahead of a visible degradation in the loss curve the per-component signal crosses its own threshold. The earlier it fires, the less of a run is rewound, and a named component turns a blind restart into a targeted one.',
+			'The training compute ORMAS saves has not yet been measured, and Oxiedo does not claim a figure. The saving depends on lead time: how many steps ahead of a visible degradation in the loss curve the per-component signal crosses its own threshold. The earlier it fires, the less of a run is rewound, and a named component turns a blind restart into a targeted one.',
 			'Lead time is the next measurement in the programme, specified in advance and costed at 8.4 GPU-hours. Until it is run, the saving is the goal and the mechanism rather than a result. What is measured is the detection itself: on CIFAR, a destroyed component is named two steps after the damage.',
 		],
-		link: { href: '/technology', label: 'The measurements that decide it' },
+		link: { href: '/compute#cp-boundary-title', label: 'What is measured, and what is next' },
 	},
 	{
 		id: 'is-this-a-data-product',
@@ -142,30 +151,50 @@ export const faqs: FaqItem[] = [
 		cat: 'product',
 		q: 'What is ORMAS?',
 		a: [
-			'A neural network training architecture that produces a causal account of its own behaviour as a physical consequence of how it learns.',
+			'ORMAS is Oxiedo\u2019s training infrastructure for ML teams: a neural network training architecture in which every component reports its own health as it trains, so the part that broke is named at the step it broke and a failed run is diagnosed rather than rerun. It produces a causal account of its own behaviour as a physical consequence of how it learns.',
 			'Every node in an ORMAS network carries a bounded local gradient chain of four operations, through a shared 4,416-parameter bottleneck. Because that chain is bounded, the contribution of each node to the loss is not estimated after training, it is read directly off the backward pass. Attribution stops being an interpretation of the model and becomes a measurement taken from it.',
 			'The practical consequence is that a model trained under ORMAS arrives with a record of what it did, which component was responsible, and what changed. The record is produced during training, not reconstructed afterwards.',
 		],
-		link: { href: '/technology', label: 'The architecture in full' },
+		link: { href: '/technology#architecture', label: 'The architecture in full' },
+	},
+	{
+		id: 'diagnoses',
+		cat: 'product',
+		q: 'Which training failures does ORMAS name?',
+		a: [
+			'ORMAS names eight conditions. A component can go dead, oscillate, saturate, stagnate, explode, lose confidence, lose gradient, or fail unclassified. Each has a name, a trigger condition and a declared ceiling on how much may be changed in response, stated as a fraction of that component\u2019s own weight rather than as a global constant.',
+			'Each alarm is written as a record: component, diagnosis, step and magnitude. In read-only mode the diagnosis is written and nothing is corrected.',
+		],
+		link: { href: '/black-box', label: 'The record, replayed from an archived run' },
 	},
 	{
 		id: 'not-interpretability',
 		cat: 'product',
-		q: 'Is this interpretability? How is it different from SHAP, LIME or attention maps?',
+		q: 'Is ORMAS interpretability? How is it different from mechanistic interpretability, SHAP, LIME or attention maps?',
 		a: [
-			'Every one of those methods inspects a model that has already finished training. They build a second, simpler model of the first and report what the approximation says. They are estimates of a system from outside it, they disagree with each other on the same input, and their output is not stable enough to put in front of a regulator who is entitled to ask how the number was produced.',
+			'Mechanistic interpretability reverse-engineers what a finished network computes; SHAP and LIME approximate it from outside. ORMAS does neither: it records, during training, which component changed, by how much and at which step. That is structural attribution, not an account of what a component means, and ORMAS makes no claim to the second.',
+			'SHAP, LIME, integrated gradients and attention maps are each applied to a model that has already finished training, and each explains individual predictions: LIME and SHAP by sampling or fitting around an input, integrated gradients by accumulating gradients along a path from a baseline, attention maps by reading the model\u2019s own attention weights. They answer that question well. They disagree with one another on the same input, and none of them was built to observe a network while it trains.',
 			'ORMAS does not approximate. The attribution is a quantity the network computes about itself while training, bounded by construction. There is no surrogate, no sampling, and no post-hoc reconstruction that could be run a second time and return a different answer.',
-			'The distinction matters practically rather than philosophically: an approximation is an opinion about a model, and an opinion can neither tell an engineer which component to fix nor be entered as evidence. The record is produced at train time or it is not produced at all.',
+			'The distinction matters practically rather than philosophically: an estimate made afterwards cannot tell an engineer which component failed, at which step, while the run is still recoverable. The record is produced at train time or it is not produced at all.',
 		],
+	},
+	{
+		id: 'deep-supervision',
+		cat: 'product',
+		q: 'Is ORMAS deep supervision with extra steps?',
+		a: [
+			'Auxiliary classification heads on intermediate layers are long established, and the ORMAS local loss shares that lineage. Two things differ. The readout is a single shared low-rank bottleneck across every node rather than independent per-layer classifiers, which couples readout capacity across the network and makes the signal a continuous health baseline rather than a training objective. And no prior architecture couples that isolation with a health-gated closed-loop repair mechanism.',
+			'The coupling is the contribution, not the auxiliary loss.',
+		],
+		link: { href: '/technology#architecture', label: 'The three signals' },
 	},
 	{
 		id: 'vs-observability',
 		cat: 'product',
-		q: 'How is this different from Weights & Biases, MLflow, Arize or our own observability stack?',
+		q: 'How is ORMAS different from Weights & Biases, TensorBoard, MLflow, Arize or an in-house observability stack?',
 		a: [
-			'Those tools record what a training run reported about itself. They are excellent at it, and ORMAS does not replace them.',
+			'Weights & Biases, TensorBoard and MLflow record what a training run reports about itself: loss, gradient norms, learning rate, utilisation. ORMAS produces a quantity none of them receives, a health signal computed for every component inside the backward pass, so a failure is named by component and step. ORMAS does not replace those tools; an observability platform is the natural place to log its signal.',
 			'What they cannot do is answer a causal question, because the information required to answer it was never produced. A loss curve reports that the run degraded at step 40,000. It cannot name the component that caused the degradation, because a standard architecture does not compute that quantity at any point.',
-			'ORMAS produces the quantity, because it is computed as the model trains rather than read off a run after the fact. An observability platform is then the natural place to put it.',
 		],
 	},
 	{
@@ -189,14 +218,13 @@ export const faqs: FaqItem[] = [
 	},
 	{
 		id: 'three-signals',
-		hidden: true,
 		cat: 'product',
-		q: 'What are the three signals?',
+		q: 'What are the three signals in ORMAS?',
 		a: [
-			'Global backpropagation, a per-node local loss, and health-gated self-correction. Standard training has the first. The second is what makes each node individually accountable rather than accountable only as part of an aggregate. The third lets the network act on what the second tells it, under a gate that decides whether intervention is warranted.',
-			'The five telemetry layers are what those signals emit, from system-level health down to per-parameter attribution.',
+			'ORMAS trains on three signals: global backpropagation, a per-node local loss, and health-gated self-correction. Standard training has the first. The second is what makes each node individually accountable rather than accountable only as part of an aggregate. The third lets the network act on what the second tells it, under a gate that decides whether intervention is warranted.',
+			'The five telemetry layers are what those signals emit, from system-level health down to per-parameter attribution: system health, component conflict, spatial routing, mechanistic ablation and parameter attribution.',
 		],
-		link: { href: '/technology', label: 'The signals and telemetry layers' },
+		link: { href: '/technology#architecture', label: 'The signals and telemetry layers' },
 	},
 	{
 		id: 'second-model',
@@ -204,7 +232,7 @@ export const faqs: FaqItem[] = [
 		q: 'Does the account depend on a second model or a judge?',
 		a: [
 			'No. Nothing in the record is generated by another network, scored by a critic, or produced by any component that could itself be wrong in an unbounded way. The record is arithmetic performed during the backward pass.',
-			'This is the property that survives the question an auditor eventually asks, which is what validates the validator.',
+			'This matters to an engineer for a plain reason: a diagnosis produced by a second model can itself be wrong, and nothing bounds by how much.',
 		],
 	},
 	{
@@ -233,20 +261,20 @@ export const faqs: FaqItem[] = [
 		cat: 'evidence',
 		q: 'What is the evidence that this works?',
 		a: [
-			'383 controlled experiments across four architecture families, 67 archived runs reproducible from seed, and 16,316 lines of instrumentation across 85 files. The architecture and every experiment behind it are released in full on publication.',
+			'383 controlled experiments across four architecture families, 67 archived runs reproducible from seed, and 16,316 lines of instrumentation across 85 files. The method is public in the preprint; the code and the full experimental archive follow in the research release.',
 			'The headline result is recovery: +70.3 percentage points from catastrophic structural collapse, in conditions where a parameter-matched baseline is permanently dead rather than merely degraded.',
 			'Every run regenerates from seed. The claim is not that the numbers deserve belief on our word; it is that any reader with the seed can produce them independently.',
 		],
-		link: { href: '/technology', label: 'The results in full' },
+		link: { href: '/technology#results', label: 'The results in full' },
 	},
 	{
 		id: 'benchmarks',
 		cat: 'evidence',
 		q: 'What benchmarks were these measured on?',
 		a: [
-			'CIFAR-10 and CIFAR-100. That is the honest scope of the published evidence and it is stated on every page where a result appears.',
+			'Every published ORMAS result was measured on CIFAR-10 and CIFAR-100; ORMAS has not yet been measured at transformer scale. That is the honest scope of the published evidence and it is stated on every page where a result appears.',
 			'No clinical, biological, financial or defence data has ever touched this system. The mechanism is domain-independent by construction, operating on the backward pass rather than on the semantics of the input. But a mechanism being domain-independent is an argument, and an argument is not a result.',
-			'Closing that gap is what a dataset partnership is for, and the careers page sets out what one involves.',
+			'The next measurements are lead time over the loss curve, then transformer scale, each with its prediction written down before it runs.',
 		],
 	},
 	{
@@ -255,29 +283,70 @@ export const faqs: FaqItem[] = [
 		q: 'Has this been independently verified?',
 		a: [
 			'Reviewed, yes; independently replicated, not yet. The stability analysis behind ORMAS was reviewed and accepted for a poster at DeepMath 2026, the Conference on the Mathematical Theory of Deep Neural Networks. No third party has yet re-run the experiments, and that boundary is drawn here rather than left to be discovered. The method is public: the preprint by founder Rokib Al Dhin Raadh has been on Zenodo since 1 August 2026 (doi.org/10.5281/zenodo.21730363), and anyone can check it.',
-			'What an evaluating team can have now, under a short agreement, is the full experimental archive: 383 runs, each regenerating from seed, including the ones that failed. Third-party verification is a meaningful signal, it is not yet held, and it is not claimed anywhere on this site. Seeded reproducibility is the stronger signal in any case, because it puts the check in the evaluator\u2019s hands rather than asking anyone to take our word for a number.',
+			'What an evaluating team can have now, under a short agreement, is the full experimental archive: 383 controlled experiments and 67 archived runs reproducible from seed, including the ones that failed. Third-party verification is a meaningful signal, it is not yet held, and it is not claimed anywhere on this site. Seeded reproducibility is the stronger signal in any case, because it puts the check in the evaluator\u2019s hands rather than asking anyone to take our word for a number.',
 		],
+	},
+	{
+		id: 'paper',
+		cat: 'evidence',
+		q: 'Where is the ORMAS paper?',
+		a: [
+			'The ORMAS preprint, \u2018ORMAS: Neural Architectural Transparency Enables Autonomous Self-Correction\u2019 by Rokib Al Dhin Raadh, has been public on Zenodo since 1 August 2026 at doi.org/10.5281/zenodo.21730363. It carries the full method, all 383 experiments and every run where it loses.',
+			'The stability analysis, \u2018Self-Repair as a Bounded Disturbance: Input-to-State Stability of Neural Network Training Dynamics\u2019, was presented as a poster at DeepMath 2026 on 30 October 2026 and is not yet public.',
+		],
+		link: { href: '/technology#deepmath', label: 'Both papers, and the talk' },
 	},
 	{
 		id: 'where-it-loses',
 		cat: 'evidence',
 		q: 'Where does ORMAS lose?',
 		a: [
-			'In three published runs. Under adversarial weight injection it finishes 1.0 percentage point behind a parameter-matched baseline. Under a 100× weight explosion it finishes 0.9 pp behind. And on ResNet-18, a standard network with no instrumentation recovers slightly better from the same damage: 92.3% against 91.6%.',
+			'ORMAS finishes behind a parameter-matched baseline in three published runs. Under adversarial weight injection it finishes 1.0 percentage point behind. Under a 100× weight explosion it finishes 0.9 pp behind. And on ResNet-18, a standard network with no instrumentation recovers slightly better from the same damage: 92.3% against 91.6%.',
 			'Each is a real deficit and each is small. The adversarial one has a known cause: crafted weights keep activation statistics looking normal, which evades exactly what ORMAS monitors, and there is no current mitigation. All three are on the technology page, next to a +70.3 pp recovery advantage under structural collapse, and any evaluator should weigh them against the failure modes their own systems actually meet.',
 			'A later one-seed rerun of the headline lesion also favoured a plain reset: 83.3%, against 78.5% for ORMAS and 77.5% for ReDo. ORMAS carries dropout and the plain reset does not, so the comparison is confounded, and a five-seed rerun with matched dropout settles it. Resetting a dead unit is prior art in any case. The claim is the detector and the record, not the reset.',
 		],
+		link: { href: '/technology#where-it-loses', label: 'The runs where it loses' },
+	},
+	{
+		id: 'vs-redo',
+		cat: 'evidence',
+		q: 'How does ORMAS differ from resetting dead neurons, as ReDo does?',
+		a: [
+			'Resetting a dead unit is not new, and Oxiedo does not claim it. It is prior art: ReDo (ICML 2023), which resets dormant neurons, and Continual Backprop (Nature 2024), and the code for both is open. What is claimed for ORMAS is the per-component detector and the record, not the reset.',
+			'On a one-seed rerun of the headline lesion, a plain reset reached 83.3%, ORMAS 78.5% and ReDo 77.5%. ORMAS carries dropout and the plain reset does not, so the comparison is confounded; it is settled by a five-seed rerun with matched dropout, which has not yet been run.',
+		],
+		link: { href: '/technology#where-it-loses', label: 'Where it loses' },
 	},
 	{
 		id: 'not-established',
 		cat: 'evidence',
 		q: 'What has not been established?',
 		a: [
-			'Three things, and they are the outer edge of what is claimed anywhere on this site: behaviour at frontier scale, behaviour on any regulated dataset, and behaviour in production over time. None of the three has been observed yet, and nothing here is sold as though it had been.',
+			'Four things about ORMAS are not yet established, and they are the outer edge of what is claimed anywhere on this site: behaviour on transformer architectures, behaviour at frontier scale, behaviour on any regulated dataset, and behaviour in production over time. None of the four has been observed yet, and nothing here is sold as though it had been.',
 			'Everything inside that boundary is claimed without hedging: 383 controlled experiments across four architecture families, 67 archived runs that regenerate from seed, and every run where it loses published alongside the rest. The technology page carries a section drawing the same line, written before anyone asked for it.',
 			'One measurement inside that boundary is also still open: how far ahead of the loss curve the component signal fires, which decides how much training compute is saved. It is the next measurement, and until it is run the saving is stated as a goal.',
 		],
-		link: { href: '/technology', label: 'What is not established' },
+		link: { href: '/technology#not-established', label: 'What is not established' },
+	},
+	{
+		id: 'transformers',
+		cat: 'evidence',
+		q: 'Has ORMAS been run on a transformer or a large language model?',
+		a: [
+			'No. Every published ORMAS result is on fully-connected, convolutional and residual networks trained on CIFAR-10 or CIFAR-100. Transformers are a stated generalisation target, not a demonstrated result, and no large language model has been trained under ORMAS.',
+			'The two halves of a transformer port differ in cost. The monitoring half is a local readout on intermediate activations, already demonstrated on a non-graph backbone. The correction half is the expensive one, and read-only monitoring does not need it. Lead time over the loss curve is measured first; transformer scale follows, with its prediction written down before the run.',
+		],
+		link: { href: '/technology#not-established', label: 'What is not established' },
+	},
+	{
+		id: 'loss-spikes',
+		cat: 'evidence',
+		q: 'Does ORMAS detect loss spikes and divergence in LLM pre-training?',
+		a: [
+			'Not demonstrated. The evidence for the ORMAS per-component health signal comes from corruption-driven failure on CIFAR: components destroyed mid-run, label noise and weight perturbation. Loss spikes in large pre-training runs are hypothesised to arise from interactions between the optimiser state and specific batches, and whether the signal transfers to that kind of instability is an open question.',
+			'What is measured is narrower: two components destroyed mid-run were both named two steps after the damage. How far ahead of a visible move in the loss curve the signal fires is the next measurement.',
+		],
+		link: { href: '/compute#limits', label: 'The boundaries of the claim' },
 	},
 	{
 		id: 'scale',
@@ -300,9 +369,9 @@ export const faqs: FaqItem[] = [
 	{
 		id: 'kill-suite',
 		cat: 'evidence',
-		q: 'You mention an adversarial test suite that the earlier version failed. What was it?',
+		q: 'What was the adversarial test suite the earlier version of ORMAS failed?',
 		a: [
-			'42 runs across two backbone types, with an explicit pass/fail list written in advance. The earlier architecture failed four of them outright: it lost to a plain CNN at every noise level tested, recovered worse under weight-perturbation shock, never triggered its correction mechanism across the full set, and produced ablation arms indistinguishable from the full system.',
+			'42 runs across two backbone types, with an explicit pass/fail list written in advance. The earlier architecture failed four of them outright: it lost to a plain CNN at every noise level tested, recovered worse under weight-perturbation shock, never triggered its correction mechanism across the full set, and produced ablation arms (the same network with one mechanism removed) indistinguishable from the full system.',
 			'The logs were kept rather than deleted. The trainer was rewritten, the architecture reconstructed, and the suite that broke the first version became the standard the second had to clear.',
 			'The evidence base is adversarial rather than confirmatory, which is the answer to anyone asking whether the results were selected after the fact.',
 		],
@@ -322,7 +391,7 @@ export const faqs: FaqItem[] = [
 	{
 		id: 'phone-home',
 		cat: 'deploy',
-		q: 'Does it need to contact you to run? Licence checks, telemetry, updates?',
+		q: 'Does ORMAS need to contact Oxiedo to run? Licence checks, telemetry, updates?',
 		a: [
 			'No. Not for licence validation, not for telemetry, not for updates. It runs with no connection outward from the network.',
 			'This is the first question every security reviewer asks, and the answer determines whether the rest of the review happens at all.',
@@ -340,10 +409,10 @@ export const faqs: FaqItem[] = [
 	{
 		id: 'existing-models',
 		cat: 'deploy',
-		q: 'Can we apply this to models we have already trained?',
+		q: 'Can ORMAS be applied to models that have already been trained?',
 		a: [
 			'Not retroactively, and this is the honest constraint at the centre of the product. The account is generated during training. A model already trained under a standard architecture never produced the quantity, and nothing can recover it afterwards. That is precisely the problem ORMAS exists to solve, so it would be incoherent to claim otherwise.',
-			'What applies to an existing model is assessment: a trained checkpoint can be examined and reported on. Forward from that, models trained under ORMAS carry the record natively.',
+			'What applies to an existing model is a scoped assessment of a checkpoint, agreed per evaluation; attaching the health signal to a network not built under ORMAS is the wrapper-viability measurement, not yet run. Forward from that, models trained under ORMAS carry the record natively.',
 		],
 	},
 	{
@@ -364,6 +433,7 @@ export const faqs: FaqItem[] = [
 			'Read-only is the default posture, not a reduced tier. In that mode the network produces the full five layers of telemetry and changes nothing about itself.',
 			'Self-correction is enabled deliberately, by the licensee, once the telemetry has earned that decision. Nobody sensible allows an unproven system to modify weights inside a run that costs six figures, and the product does not ask them to.',
 		],
+		link: { href: '/faq#three-signals', label: 'The five telemetry layers' },
 	},
 	{
 		id: 'integration-effort',
@@ -379,7 +449,7 @@ export const faqs: FaqItem[] = [
 	{
 		id: 'what-you-receive',
 		cat: 'data',
-		q: 'What data do you receive?',
+		q: 'What data does Oxiedo receive?',
 		a: [
 			'Under a deployment licence, none. Not the training data, not the weights, not the telemetry, not the records. The software runs with no outbound route, so there is no transfer to govern.',
 			'This changes the legal analysis rather than merely softening it: where we do not receive, store, transmit or access personal data, no processing occurs on our behalf and no Article 28 relationship arises in respect of it.',
@@ -390,7 +460,7 @@ export const faqs: FaqItem[] = [
 	{
 		id: 'train-on-our-data',
 		cat: 'data',
-		q: 'Do you train on our data or use it to improve your product?',
+		q: 'Does Oxiedo train on customer data or use it to improve its product?',
 		a: [
 			'No, and under a deployment licence the question does not arise, because we never hold it. There is no telemetry channel, no opt-out to configure, and no setting to get wrong.',
 			'Where an evaluation places data with us temporarily, its use is limited to that evaluation in writing, and it is returned or destroyed on completion.',
@@ -438,7 +508,7 @@ export const faqs: FaqItem[] = [
 	{
 		id: 'copy-the-mechanism',
 		cat: 'data',
-		q: 'You are going to publish the mechanism. What stops a competitor building it?',
+		q: 'If the mechanism is published, what stops a competitor building it?',
 		a: [
 			'Nothing will stop them reproducing it once it is out, and that is intentional: a result nobody can check is worth nothing to a team deciding where to spend its compute.',
 			'What a reimplementation does not come with is the calibration behind the bound, the adversarial suite the architecture was hardened against, the archived experimental record, or a counterparty who will stand behind a number. A team licensing ORMAS is not buying source code. It is buying somebody who is accountable for it.',
@@ -491,7 +561,7 @@ export const faqs: FaqItem[] = [
 	{
 		id: 'gdpr-position',
 		cat: 'data',
-		q: 'Under GDPR, are you a controller or a processor?',
+		q: 'Under GDPR, is Oxiedo a controller or a processor?',
 		a: [
 			'Under a deployment licence, neither, in respect of the data. The licensee remains the controller. A processor is a party that processes personal data on behalf of a controller, and where we do not receive, store, transmit or access it, no such processing occurs.',
 			'For an evaluation sent to us, we are the licensee\'s processor and a DPA is executed before any transfer. For this website, we are the controller of what is submitted through it.',
@@ -533,7 +603,7 @@ export const faqs: FaqItem[] = [
 	{
 		id: 'soc2',
 		cat: 'data',
-		q: 'Do you hold SOC 2 or ISO 27001?',
+		q: 'Does Oxiedo hold SOC 2 or ISO 27001?',
 		a: [
 			'Neither yet, and both are planned. Claiming otherwise would be the fastest way to fail a diligence process that verifies certificates directly.',
 			'What is worth weighing is what those attestations cover. Both assess controls over data a vendor holds. Under a deployment licence we hold no licensee data, which is why most of a security questionnaire resolves structurally rather than by attestation.',
@@ -567,7 +637,7 @@ export const faqs: FaqItem[] = [
 		cat: 'commercial',
 		q: 'What exactly can we do for free?',
 		a: [
-			'Read the architecture, reproduce every experiment, teach from it, publish on it, and evaluate it against their own workload, including inside a commercial organisation deciding whether to buy. Evaluation access is available now under a short agreement; everything else follows the release.',
+			'Read the architecture, reproduce every experiment, teach from it, publish on it, and evaluate it against their own workload, including inside a commercial organisation deciding whether to buy. Evaluation access is available now under a short agreement; everything else follows the research release (the code and the full experimental archive; the preprint is already public).',
 			'What the free licence does not carry is production deployment, the calibrated bound, the assurance work, or a counterparty. An open licence has no counterparty: it cannot be named in a filing, it cannot stand behind a declaration, and there is nobody to hold to it.',
 			'The licence is a research licence, not an open source one. Open source has a specific meaning and this does not meet it: the restriction on production use is the point.',
 		],
@@ -596,7 +666,7 @@ export const faqs: FaqItem[] = [
 		cat: 'commercial',
 		q: 'What does pre-booking mean?',
 		a: [
-			'Reserving ORMAS as training infrastructure for a team\u2019s own runs, ahead of general availability. It wraps the training loop in one line, reports the health of every component at every step and names the part that broke; it starts read-only, on the team\u2019s own training infrastructure, with terms agreed per organisation and the integration shaped around the team\u2019s training stack while that is still possible.',
+			'Pre-booking ORMAS reserves it as training infrastructure for an ML team\u2019s own runs, ahead of general availability, through the pre-book form at oxiedo.com/contact. For a network defined under the ORMAS architecture, it wraps the training loop in one line, reports the health of every component at every step and names the part that broke; it starts read-only, on the team\u2019s own training infrastructure, with terms agreed per organisation and the integration shaped around the team\u2019s training stack while that is still possible.',
 			'Early teams influence what the production system prioritises, because the requirements are still open. There is no artificial limit on how many are accepted and no countdown attached to it.',
 		],
 		link: { href: '/contact?intent=pre-book#pre-book', label: 'Pre-book ORMAS for training' },
@@ -627,8 +697,7 @@ export const faqs: FaqItem[] = [
 		q: 'Who founded Oxiedo?',
 		a: [
 			'Oxiedo was founded by Rokib Al Dhin Raadh, its Founder & CEO and the inventor of ORMAS. He designed the architecture, wrote the code, ran all 383 controlled experiments, and is the sole author of the ORMAS preprint (Zenodo, 1 August 2026). Before ORMAS he ran a twelve-month AI-run e-commerce experiment.',
-			'Oxiedo builds and licenses ORMAS, a training architecture that makes a neural network account for itself as it trains. The first use is the training run that fails where nobody can see; the wider one is data that cannot be used today.',
-			'Rokib Al Dhin Raadh, founder and CEO, is accountable for the architecture: it was designed, built and adversarially tested under that name, and the counterparty a licensee contracts with is the party that wrote it. That accountability is the substance of the licence. A team licensing ORMAS is not buying a repository; it is buying somebody who will stand behind the result.',
+			'ORMAS is Oxiedo\u2019s training infrastructure for ML teams: a neural network training architecture in which every component reports its own health as it trains, so the part that broke is named at the step it broke and a failed run is diagnosed rather than rerun. The first use is the training run that fails where nobody can see; the wider one is data that cannot be used today.',
 			'Commercial, research and regulatory roles are open, and the careers page sets them out.',
 		],
 		link: { href: '/about#founder', label: 'About the founder' },
@@ -638,8 +707,8 @@ export const faqs: FaqItem[] = [
 		cat: 'company',
 		q: 'How much of this actually exists?',
 		a: [
-			'16,316 lines of ORMAS code across 85 files (around 37,000 including the experiment infrastructure), 383 controlled experiments across four architecture families, and 67 archived runs that regenerate from seed. The architecture is complete and the experimental programme is closed.',
-			'The right way to weigh that is not to take it on trust. Every run regenerates from seed, and the mechanism is released in full on publication, so the work is checkable rather than asserted.',
+			'16,316 lines of instrumentation across 85 files (around 37,000 including the experiment infrastructure), 383 controlled experiments across four architecture families, and 67 archived runs that regenerate from seed. The architecture is complete and the experimental programme is closed.',
+			'The right way to weigh that is not to take it on trust. Every run regenerates from seed, and the method is public in the preprint, with the code and the full experimental archive following in the research release, so the work is checkable rather than asserted.',
 		],
 	},
 	{
@@ -667,7 +736,7 @@ export const faqs: FaqItem[] = [
 		cat: 'company',
 		q: 'Why engage now rather than wait?',
 		a: [
-			'Because every established tool inspects a model that has already finished training, and an inspection performed afterwards is an approximation however long the vendor has been selling it. ORMAS produces the record as the model trains. That is a different answer to a problem every team already pays for, the compute spent on runs that fail, and teams that engage early shape the integration while the requirements are still open.',
+			'Because the tools in place today either watch the run from outside the model, as loss dashboards and experiment trackers do, or inspect the model after training has finished, as attribution methods do. ORMAS produces the record from inside the model as it trains. That is a different answer to a problem every team already pays for, the compute spent on runs that fail, and teams that engage early shape the integration while the requirements are still open.',
 			'What is normally opaque about a new architecture is not opaque here. The release commitment is written into the licence, every experiment regenerates from seed, every result where it loses is disclosed on this site, and the falsification test is specified in advance.',
 		],
 	},
@@ -692,11 +761,11 @@ export const faqs: FaqItem[] = [
 	},
 	{
 		id: 'the-name',
-		hidden: true,
 		cat: 'company',
-		q: 'Where does the name come from?',
+		q: 'What does ORMAS stand for, and how does it relate to Oxiedo?',
 		a: [
-			'ORMAS is the architecture. Oxiedo is the company that publishes and licenses it. The distinction matters in a contract, which is the only place it matters.',
+			'ORMAS is the training architecture. Oxiedo is the company that builds it. ORMAS is short for Orchestrated Repair and Monitoring with Architectural Self-correction.',
+			'\u201cOxiedo\u201d is a company name in artificial intelligence research, spelled as written; it is not a variant or misspelling of any pharmaceutical, medical or other brand.',
 		],
 	},
 	{

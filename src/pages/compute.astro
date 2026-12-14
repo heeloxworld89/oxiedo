@@ -48,7 +48,8 @@ const gets = [
 	},
 	{
 		title: 'One line around the training loop',
-		body: 'A context manager or callback, never a required base class. It runs inside the team\'s own environment, with nothing sent out.',
+		// Scoped 2026-12-14 (audit C-01): wrapper viability on /technology is not yet measured.
+		body: 'For a network defined under the ORMAS architecture, the training loop is wrapped in one line: a context manager or callback, never a required base class. Attaching it to a network that was not built that way is the wrapper-viability measurement, not yet run. It runs inside the team\'s own environment, with nothing sent out.',
 	},
 ];
 
@@ -68,11 +69,11 @@ const toc = [
 ---
 
 <Page
-	title="Training compute: runs that fail where nobody can see"
+	title="The cost of a failed training run, and how to diagnose it"
 	description="A broken training run is fixed today by a rerun. ORMAS names the failing component two steps after the damage, on CIFAR. What is measured, and what is next."
 	trail={trail}
 >
-	<PageBanner eyebrow="WHERE TRAINING COMPUTE GOES" title="Training runs that fail where nobody can see." trail={trail} />
+	<PageBanner eyebrow="WHERE TRAINING COMPUTE GOES" title="A training run that fails where nobody can see is paid for twice." trail={trail} />
 
 	<section class="section-tight container reveal">
 		<dl class="mk-summary">
@@ -259,6 +260,12 @@ const toc = [
 						</div>
 					))}
 				</div>
+				<p class="mk-section-lede">
+					The rest of the questions an ML team asks first, including
+					<a href="/faq#transformers">where transformer scale stands</a> and
+					<a href="/faq#overhead">what the instrumentation costs</a>, are answered in
+					<a href="/faq">the FAQ</a>.
+				</p>
 			</section>
 
 			<section class="mk-section" id="buyer">
@@ -268,11 +275,10 @@ const toc = [
 					<div><dt>Sits in</dt><dd>{m.buyer.sits}</dd></div>
 					<div><dt>Budget</dt><dd>{m.buyer.budget}</dd></div>
 					<div><dt>Trigger</dt><dd>{m.buyer.trigger}</dd></div>
+					{/* 2026-12-14 (audit C-02): was a <blockquote> with a <cite>, which answer engines
+					    lift as a testimonial. Nobody said it; it describes the trigger, so it is a row. */}
+					<div><dt>The question that starts it</dt><dd>{m.buyer.quote}</dd></div>
 				</dl>
-				<blockquote class="mk-quote">
-					<p>{m.buyer.quote}</p>
-					<cite>{m.buyer.title}</cite>
-				</blockquote>
 			</section>
 
 			<section class="mk-section mk-section--lit" id="internal">
@@ -328,6 +334,10 @@ const toc = [
 				<ul class="mk-limits">
 					{m.limits.map((l) => <li>{l}</li>)}
 				</ul>
+				<p class="mk-section-lede">
+					The full list sits beside the results on the technology page:
+					<a href="/technology#not-established">what is not established</a>.
+				</p>
 			</section>
 
 			<section class="mk-section mk-sources">
@@ -344,7 +354,7 @@ const toc = [
 				</details>
 				<p class="mk-sources-note">
 					Figures attributed to the ORMAS experiment programme are measured on CIFAR-10 and
-					CIFAR-100 across 383 controlled runs, and are labelled as such wherever they appear.
+					CIFAR-100 across 383 controlled experiments, and are labelled as such wherever they appear.
 					<a href="/technology"> The technology page</a> carries the conditions for each.
 				</p>
 			</section>

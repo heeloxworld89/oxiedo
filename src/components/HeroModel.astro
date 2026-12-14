@@ -156,7 +156,19 @@ interface Panel {
 	body: string;
 	meta: string;
 	href?: string;
+	linkLabel?: string;
 }
+
+// Each panel links to the /technology section that backs it, with its own anchor text
+// (2026-12-14, audit C-09: six identical "Read the page" links to the top of /technology).
+const CAP_LINK: Record<(typeof CAP_ORDER)[number], { href: string; label: string }> = {
+	ACCOUNT: { href: '/technology#architecture', label: 'How the record is produced' },
+	PROTECT: { href: '/technology#architecture', label: 'The architecture behind it' },
+	REPAIR: { href: '/technology#results', label: 'The recovery result and its conditions' },
+	DETECT: { href: '/technology#architecture', label: 'How a component reports its own health' },
+	ISOLATE: { href: '/technology#programme', label: 'What the next result has to show' },
+	SUPPRESS: { href: '/technology#programme', label: 'What the next result has to show' },
+};
 
 const CAP_TEXT: Record<(typeof CAP_ORDER)[number], { body: string; meta: string }> = {
 	ACCOUNT: {
@@ -189,10 +201,11 @@ const panels: Panel[] = CAP_ORDER.map((cap) => ({
 	id: `p-cap-${cap.toLowerCase()}`,
 	kind: 'capability' as const,
 	name: cap,
-	question: 'One of the six capabilities the bounded chain makes possible.',
+	question: 'One of the six capabilities the bounded chain (each node\'s own four-step learning path) makes possible.',
 	body: CAP_TEXT[cap].body,
 	meta: CAP_TEXT[cap].meta,
-	href: '/technology',
+	href: CAP_LINK[cap].href,
+	linkLabel: CAP_LINK[cap].label,
 }));
 
 const fmtDep = (d: number) => (0.34 + ((d + 1) / 2) * 0.66).toFixed(3);
@@ -312,7 +325,7 @@ const fmtDep = (d: number) => (0.34 + ((d + 1) / 2) * 0.66).toFixed(3);
 				<p class="hm-panel-q">{p.question}</p>
 				<p class="hm-panel-body">{p.body}</p>
 				<p class="hm-panel-meta">{p.meta}</p>
-				{p.href && <a class="hm-panel-link" href={p.href}>Read the page →</a>}
+				{p.href && <a class="hm-panel-link" href={p.href}>{p.linkLabel ?? 'Read the page'} →</a>}
 			</div>
 		))}
 	</div>
