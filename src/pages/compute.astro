@@ -17,6 +17,7 @@
 //   · The market illustration (SectorGraphic) is deliberately not used: it draws a gap between
 //     the alarm and the loss spike, which on this page would read as a measured lead time.
 import Page from '../layouts/Page.astro';
+import { PREBOOK } from '../data/prebook';
 import PageBanner from '../components/PageBanner.astro';
 import GetInTouch from '../components/GetInTouch.astro';
 import Eyebrow from '../components/Eyebrow.astro';
@@ -349,7 +350,7 @@ const toc = [
 			</section>
 
 			<div class="mk-cta">
-				<Button variant="primary" href="/contact?intent=pre-book#pre-book">Pre-book an evaluation</Button>
+				<Button variant="primary" href={PREBOOK.href}>{PREBOOK.cta}</Button>
 				<Button variant="secondary" href="/technology">Read the research</Button>
 			</div>
 		</div>

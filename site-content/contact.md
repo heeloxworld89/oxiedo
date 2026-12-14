@@ -2,7 +2,7 @@
 
 - **URL:** `/contact`
 - **Page title:** Contact: pre-book or ask — Oxiedo
-- **Meta description:** Five ways in: pre-book an evaluation, press, a data request, a falsification attempt, or anything else. Every message is read by a person and answered within a few days.
+- **Meta description:** Five ways in: pre-book ORMAS for training, press, a data request, a falsification attempt, or anything else. Every message is read by a person and answered within a few days.
 
 ---
 CONTACT
@@ -18,17 +18,17 @@ Five ways in. Pick the one that fits and the form changes to match. Four useful 
 - **If it does not fit** — We say so directly rather than sending a non-answer.
 - **What we do with it** — Answer it. Nothing submitted here is sold, shared or added to a marketing list.
 
-There is one licence and no price list. Terms are agreed per institution and written into the contract, which is why the figure is discussed here rather than read off a page.
+There is one licence and no price list. Terms are agreed per organisation and written into the contract, which is why the figure is discussed here rather than read off a page.
 
 [Read the research →](/technology)
 
 - Field: What can we help with?
 
-PRE-BOOK
+PRE-BOOK · TRAINING INFRASTRUCTURE
 
-#### Pre-book an evaluation
+#### Pre-book ORMAS for training runs
 
-An evaluation starts read-only, on the team’s own infrastructure, with nothing reaching us: the architecture watches a training run and names what breaks, and touches no weights. Pre-booking agrees terms now, ahead of general availability, and shapes the integration around the team’s training stack while that is still open.
+ORMAS is training infrastructure for ML teams: one line around the training loop, a health signal from every component at every step, and the part that broke named at the step it broke, so a failed run is diagnosed rather than rerun. It starts read-only, on the team’s own training infrastructure, with nothing leaving that environment and nothing touching the weights. Pre-booking reserves it for the team’s runs ahead of general availability, with terms agreed per organisation.
 
 - Field: Name, role and organisation *
 
@@ -106,7 +106,7 @@ Anything submitted here is held by us as controller, used to answer the message 
 
 #### Which form should we use?
 
-Pre-booking an evaluation is the one route to the product. Journalists, data requests and anyone bringing a falsification attempt each have their own, and everything else goes to the last. All five are read by a person.
+Pre-booking ORMAS for training is the one route to the product. Journalists, data requests and anyone bringing a falsification attempt each have their own, and everything else goes to the last. All five are read by a person.
 
 #### How long before someone replies?
 

@@ -277,11 +277,11 @@ This is not evasion. A published number would be wrong for nearly every reader o
 
 #### What does pre-booking mean?
 
-Agreeing evaluation and deployment terms now, ahead of general availability, and shaping the integration around the team’s own environment while that is still possible. An evaluation starts read-only.
+Reserving ORMAS as training infrastructure for a team’s own runs, ahead of general availability. It wraps the training loop in one line, reports the health of every component at every step and names the part that broke; it starts read-only, on the team’s own training infrastructure, with terms agreed per organisation and the integration shaped around the team’s training stack while that is still possible.
 
 Early teams influence what the production system prioritises, because the requirements are still open. There is no artificial limit on how many are accepted and no countdown attached to it.
 
-[Start a conversation →](/contact)
+[Pre-book ORMAS for training →](/contact?intent=pre-book#pre-book)
 
 #### Can we evaluate before committing?
 

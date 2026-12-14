@@ -34,6 +34,7 @@
 // the first five minutes, answered before they are asked, with the two limits
 // first.
 import Page from '../layouts/Page.astro';
+import { PREBOOK } from '../data/prebook';
 import Eyebrow from '../components/Eyebrow.astro';
 import Accordion from '../components/Accordion.astro';
 import ReplayDemo from '../components/ReplayDemo.astro';
@@ -428,13 +429,9 @@ const trail = [{ label: 'Home', href: '/' }, { label: 'The black box' }];
 				<a class="demo-cta-link" href="/contact?intent=other#other">Ask for access</a>
 			</article>
 			<article class="demo-cta">
-				<h3>Pre-book an evaluation</h3>
-				<p>
-					An evaluation starts read-only, on the team's own infrastructure, and pre-booking fixes
-					terms ahead of general availability. Early teams shape the baseline architecture
-					while the requirements are still open.
-				</p>
-				<a class="demo-cta-link" href="/contact?intent=pre-book#pre-book">Pre-book an evaluation</a>
+				<h3>{PREBOOK.heading}</h3>
+				<p>{PREBOOK.what}</p>
+				<a class="demo-cta-link" href={PREBOOK.href}>{PREBOOK.cta}</a>
 			</article>
 		</div>
 	</section>

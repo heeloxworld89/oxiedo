@@ -25,7 +25,7 @@ A training run breaks where nobody can see it. The loss curve moves only after t
 
 **ORMAS** opens the black box. Every component of the network reports its own health as it trains, so a failure is named by component, at the step it happened. We are building it so ML teams stop paying twice for the same training.
 
-[Pre-book ORMAS](/contact)
+[Pre-book ORMAS for training](/contact?intent=pre-book#pre-book)
 
 [Watch it heal itself](/black-box)
 
@@ -507,12 +507,14 @@ A network that can account for what it did to itself is useful beyond the traini
 
 [Read the manifesto](/manifesto)
 
-**PRE-BOOKING**
+**PRE-BOOKING · TRAINING INFRASTRUCTURE**
 
-### Pre-booking is the window in which the evaluation is still shaped around the teams that ask first.
+### ORMAS is training infrastructure. Pre-booking reserves it for a team's runs.
 
-An evaluation starts read-only, on the team's own infrastructure: the full signal is emitted and nothing touches the weights. There is no price list. Terms are agreed per organisation and written into the contract. There is no limit on how many are accepted and no countdown attached to it. The reason to move early is that the requirements are still open, not that places are scarce.
+ORMAS is training infrastructure for ML teams: one line around the training loop, a health signal from every component at every step, and the part that broke named at the step it broke, so a failed run is diagnosed rather than rerun.
+
+It starts read-only, on the team’s own training infrastructure, with nothing leaving that environment and nothing touching the weights. Pre-booking reserves it for the team’s runs ahead of general availability, with terms agreed per organisation. There is no price list and no limit on how many teams are accepted. The reason to move early is that the integration is still being shaped around the training stacks of the teams that ask first, not that places are scarce.
 
 Useful to bring: what is being trained, on what hardware, and what a failed run costs today.
 
-[Pre-book an evaluation](/contact?intent=pre-book#pre-book)
+[Pre-book ORMAS for training](/contact?intent=pre-book#pre-book)

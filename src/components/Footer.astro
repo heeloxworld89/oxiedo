@@ -24,6 +24,7 @@
 // site furniture, not a call to action. rel="me" is what lets X verify it back to this domain.
 import Button from './Button.astro';
 import Logo from './Logo.astro';
+import { PREBOOK } from '../data/prebook';
 
 // The footer is the sitemap. Every live route is reachable from here in one click.
 //
@@ -71,7 +72,7 @@ const groups = [
 				that names the part of itself that broke while it trains. We are opening the black box
 				of neural networks, so that training stops paying twice for the same compute.
 			</p>
-			<Button variant="primary" href="/contact">Pre-book ORMAS</Button>
+			<Button variant="primary" href={PREBOOK.href}>{PREBOOK.cta}</Button>
 		</div>
 
 		<nav class="footer-nav" aria-label="Footer">

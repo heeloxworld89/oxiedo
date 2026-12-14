@@ -25,7 +25,7 @@ const FORM_ENDPOINT = 'https://formsubmit.co/ajax/raadh@oxiedo.com';
 // Human-readable intent names, used in the subject line so a message is triageable from the inbox
 // list without opening it.
 const INTENTS: Record<string, string> = {
-	'pre-book': 'pre-booking an evaluation',
+	'pre-book': 'pre-booking ORMAS for training',
 	falsify: 'falsification specification',
 	press: 'press enquiry',
 	data: 'data protection request',

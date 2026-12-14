@@ -1,4 +1,5 @@
 ---
+import { PREBOOK } from '../data/prebook';
 // Closing contact block: dark band, headline left, card right.
 //
 // THIS NO LONGER RENDERS A FORM, changed 2026-09-07. It used to duplicate the whole intake form
@@ -28,14 +29,10 @@ const copy = {
 		submit: 'Start the conversation',
 	},
 	'pre-book': {
-		title: 'Pre-book an evaluation',
-		lede: 'One licence, no price list. An evaluation starts read-only, on the team\u2019s own infrastructure, and pre-booking fixes terms ahead of general availability.',
-		bring: [
-			'What is being trained, on what hardware, and at what scale',
-			'What a failed or degraded run currently costs',
-			'How a failure is diagnosed today',
-		],
-		submit: 'Pre-book an evaluation',
+		title: PREBOOK.heading,
+		lede: PREBOOK.how,
+		bring: [...PREBOOK.bring],
+		submit: PREBOOK.cta,
 	},
 	other: {
 		title: 'Start a conversation',

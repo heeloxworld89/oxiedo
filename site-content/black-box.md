@@ -233,10 +233,10 @@ Evaluation access is available now under a short agreement, and free and unrestr
 
 [Ask for access](/contact?intent=other#other)
 
-#### Pre-book an evaluation
+#### Pre-book ORMAS for training runs
 
-An evaluation starts read-only, on the team's own infrastructure, and pre-booking fixes terms ahead of general availability. Early teams shape the baseline architecture while the requirements are still open.
+ORMAS is training infrastructure for ML teams: one line around the training loop, a health signal from every component at every step, and the part that broke named at the step it broke, so a failed run is diagnosed rather than rerun.
 
-[Pre-book an evaluation](/contact?intent=pre-book#pre-book)
+[Pre-book ORMAS for training](/contact?intent=pre-book#pre-book)
 
 Every figure on this page is measured on CIFAR-10 across the controlled experiment programme built by founder [Rokib Al Dhin Raadh](/about#founder), whose stability analysis is accepted at [DeepMath 2026](/technology#deepmath), and is labelled as such wherever it appears.[The technology page](/technology) carries the conditions for each, the error bars, and every run where it loses.

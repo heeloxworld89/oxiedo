@@ -40,6 +40,7 @@ import Eyebrow from '../components/Eyebrow.astro';
 import FormField from '../components/FormField.astro';
 import Button from '../components/Button.astro';
 import Accordion from '../components/Accordion.astro';
+import { PREBOOK } from '../data/prebook';
 
 // NO EMAIL ADDRESS APPEARS ON THIS SITE, decided 2026-09-08. The only address available was on a
 // founder-owned domain that is not Oxiedo's, and an address whose domain does not match the site
@@ -87,10 +88,10 @@ interface Intent {
 const intents: Intent[] = [
 	{
 		id: 'pre-book',
-		label: 'Pre-book an evaluation',
-		eyebrow: 'PRE-BOOK',
-		heading: 'Pre-book an evaluation',
-		blurb: 'An evaluation starts read-only, on the team\u2019s own infrastructure, with nothing reaching us: the architecture watches a training run and names what breaks, and touches no weights. Pre-booking agrees terms now, ahead of general availability, and shapes the integration around the team\u2019s training stack while that is still open.',
+		label: PREBOOK.heading,
+		eyebrow: 'PRE-BOOK · TRAINING INFRASTRUCTURE',
+		heading: PREBOOK.heading,
+		blurb: `${PREBOOK.what} ${PREBOOK.how}`,
 		submit: 'Send',
 		fields: [
 			{ id: 'prebook-org', label: 'Name, role and organisation', required: true },
@@ -178,7 +179,7 @@ const routeCount = NUMBER_WORDS[intents.length] ?? String(intents.length);
 
 ---
 
-<Page title="Contact: pre-book or ask" description={`${routeCount} ways in: pre-book an evaluation, press, a data request, a falsification attempt, or anything else. Every message is read by a person and answered within a few days.`} trail={trail}>
+<Page title="Contact: pre-book or ask" description={`${routeCount} ways in: pre-book ORMAS for training, press, a data request, a falsification attempt, or anything else. Every message is read by a person and answered within a few days.`} trail={trail}>
 	<PageBanner
 		eyebrow="CONTACT"
 		title="Start with the problem, not the introduction."
@@ -203,7 +204,7 @@ const routeCount = NUMBER_WORDS[intents.length] ?? String(intents.length);
 			</dl>
 
 			<p class="contact-note">
-				There is one licence and no price list. Terms are agreed per institution and written into
+				There is one licence and no price list. Terms are agreed per organisation and written into
 				the contract, which is why the figure is discussed here rather than read off a page.
 			</p>
 
@@ -268,7 +269,7 @@ const routeCount = NUMBER_WORDS[intents.length] ?? String(intents.length);
 				    header said three while the lede said five. The count is now derived from
 				    the intents array rather than asserted, so it cannot drift again. */}
 				<p>
-					Pre-booking an evaluation is the one route to the product. Journalists, data requests
+					Pre-booking ORMAS for training is the one route to the product. Journalists, data requests
 					and anyone bringing a falsification attempt each have their own, and everything else
 					goes to the last. All {routeCount.toLowerCase()} are read by a person.
 				</p>

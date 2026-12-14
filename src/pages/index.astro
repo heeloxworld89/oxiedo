@@ -29,6 +29,7 @@ import Eyebrow from '../components/Eyebrow.astro';
 import TalkVideo from '../components/TalkVideo.astro';
 import HeroVisual from '../components/HeroVisual.astro';
 import Button from '../components/Button.astro';
+import { PREBOOK } from '../data/prebook';
 import ReplayDemo from '../components/ReplayDemo.astro';
 
 // WHAT AN ML TEAM GETS. Every line is a property already stated on the site (the AI Training
@@ -255,7 +256,7 @@ const frontierLearning = [
 					happened. We are building it so ML teams stop paying twice for the same training.
 				</p>
 				<div class="hero-cta-row">
-					<Button variant="primary" href="/contact">Pre-book ORMAS</Button>
+					<Button variant="primary" href={PREBOOK.href}>{PREBOOK.cta}</Button>
 					<Button variant="secondary" href="/black-box">Watch it heal itself</Button>
 				</div>
 				{/* The same announcement, placed under the buttons on narrow screens so it never pushes
@@ -686,15 +687,14 @@ const frontierLearning = [
 	<section class="band band--dark closing reveal">
 		<div class="section container">
 			<article class="closing-card closing-card--lead closing-card--solo">
-				<Eyebrow>PRE-BOOKING</Eyebrow>
-				<h2>Pre-booking is the window in which the evaluation is still shaped around the teams that ask first.</h2>
+				<Eyebrow>PRE-BOOKING · TRAINING INFRASTRUCTURE</Eyebrow>
+				<h2>ORMAS is training infrastructure. Pre-booking reserves it for a team's runs.</h2>
 
+				<p>{PREBOOK.what}</p>
 				<p>
-					An evaluation starts read-only, on the team's own infrastructure: the full signal is
-					emitted and nothing touches the weights. There is no price list. Terms are agreed per
-					organisation and written into the contract. There is no limit on how many are accepted
-					and no countdown attached to it. The reason to move early is that the requirements are
-					still open, not that places are scarce.
+					{PREBOOK.how} There is no price list and no limit on how many teams are accepted. The
+					reason to move early is that the integration is still being shaped around the training
+					stacks of the teams that ask first, not that places are scarce.
 				</p>
 
 				<p class="closing-card-terms">
@@ -702,7 +702,7 @@ const frontierLearning = [
 					today.
 				</p>
 
-				<Button variant="primary" href="/contact?intent=pre-book#pre-book">Pre-book an evaluation</Button>
+				<Button variant="primary" href={PREBOOK.href}>{PREBOOK.cta}</Button>
 			</article>
 		</div>
 	</section>

@@ -97,7 +97,7 @@ Nothing here was planned from the beginning. The work began as a research questi
 
   #### Licensing is open, and the next measurement is named
 
-  The architecture, the results and the reasoning are released in full on publication, and what is sold is not the research but a licence to the accountability it produces. Commercial evaluation is open to ML teams, starting read-only on their own infrastructure, and pre-bookings are being taken. The measurement that decides how much training compute this saves comes next: how far ahead of the global loss curve the per-component signal fires. Transformer scale follows it. Neither has been measured yet, and both are stated here before anyone has to ask.
+  The architecture, the results and the reasoning are released in full on publication, and what is sold is not the research but a licence to the accountability it produces. ORMAS is offered to ML teams as training infrastructure, starting read-only on their own training stack, and pre-bookings for training runs are being taken. The measurement that decides how much training compute this saves comes next: how far ahead of the global loss curve the per-component signal fires. Transformer scale follows it. Neither has been measured yet, and both are stated here before anyone has to ask.
 
 **ACCOUNTABILITY**
 
@@ -190,7 +190,7 @@ Where this stands today
 
 - **Built** — 16,316 lines across 85 files. 383 controlled experiments, four architecture families, 67 archived runs reproducible from seed.
 - **Evidence** — 383 controlled experiments across four architecture families, every run regenerating from seed.
-- **Stage** — The architecture is complete, commercial licensing is open, and pre-bookings are being taken.
+- **Stage** — The architecture is complete, and ORMAS is open for pre-booking as training infrastructure for ML teams.
 - **The binding constraint** — No clinical, biological, financial or defence data has ever touched this system. Every result is CIFAR-10 or CIFAR-100.
 - **What comes next** — The lead time of the per-component signal over the global loss curve, then transformer scale.
 

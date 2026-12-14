@@ -291,7 +291,7 @@ In a field whose central complaint is that vendors overstate their approximation
 
 Figures attributed to the ORMAS experiment programme are measured on CIFAR-10 and CIFAR-100 across 383 controlled runs, and are labelled as such wherever they appear.[The technology page](/technology) carries the conditions for each.
 
-[Pre-book an evaluation](/contact?intent=pre-book#pre-book)
+[Pre-book ORMAS for training](/contact?intent=pre-book#pre-book)
 
 [Read the research](/technology)
 
@@ -301,9 +301,9 @@ Every engagement starts with one specific problem: a run that died, a run that d
 
 We reply within a few days. Every message is read by a person.
 
-#### Pre-book an evaluation
+#### Pre-book ORMAS for training runs
 
-One licence, no price list. An evaluation starts read-only, on the team’s own infrastructure, and pre-booking fixes terms ahead of general availability.
+It starts read-only, on the team’s own training infrastructure, with nothing leaving that environment and nothing touching the weights. Pre-booking reserves it for the team’s runs ahead of general availability, with terms agreed per organisation.
 
 Useful to bring
 
@@ -313,4 +313,4 @@ Useful to bring
 
 - How a failure is diagnosed today
 
-[Pre-book an evaluation](/contact?intent=pre-book#pre-book)
+[Pre-book ORMAS for training](/contact?intent=pre-book#pre-book)
