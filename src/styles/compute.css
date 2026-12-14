@@ -1,0 +1,102 @@
+/* /compute: the two blocks that page adds to the market template's mk-* vocabulary.
+   Everything else on the page reuses components.css, so it reads as native. */
+
+/* ---- the boundary: measured / next ----
+   Sits above the argument. The measured cell is quiet; the next cell carries the ORMAS amber,
+   the same colour the site uses for "in build", because that is exactly what it is. */
+.cp-boundary {
+	border-top: 2px solid var(--accent-dark);
+	padding-top: var(--space-lg);
+}
+
+.cp-boundary-title {
+	font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+	font-size: var(--text-eyebrow);
+	font-weight: 500;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--text-muted);
+}
+
+.cp-boundary-grid {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: var(--space-md);
+	margin-top: var(--space-md);
+}
+
+.cp-boundary-cell {
+	min-width: 0;
+	padding: var(--space-lg);
+	background: var(--bg-surface);
+	border: 1px solid var(--border-hairline);
+	border-left: 3px solid var(--status-available);
+	border-radius: 2px;
+}
+
+.cp-boundary-cell--next {
+	border-left-color: var(--status-inbuild-on-dark);
+	background: var(--status-inbuild-soft);
+}
+
+.cp-boundary-label {
+	font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+	font-size: var(--text-eyebrow);
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--status-available);
+}
+
+.cp-boundary-cell--next .cp-boundary-label { color: var(--status-inbuild); }
+
+.cp-boundary-body {
+	margin-top: var(--space-sm);
+	line-height: 1.6;
+	color: var(--text-primary);
+	max-width: 62ch;
+}
+
+@media (min-width: 860px) {
+	.cp-boundary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg); }
+}
+
+/* ---- what a team gets ---- */
+.cp-gets {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: var(--space-lg);
+	margin-top: var(--space-xl);
+	padding: 0;
+	list-style: none;
+}
+
+.cp-gets-item {
+	min-width: 0;
+	padding-top: var(--space-md);
+	border-top: 1px solid var(--border-hairline);
+}
+
+.cp-gets-index {
+	font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+	font-size: var(--text-small);
+	color: var(--accent-dark);
+}
+
+.cp-gets-title {
+	margin-top: var(--space-xs);
+	font-size: 1.0625rem;
+	font-weight: 600;
+	color: var(--text-primary);
+}
+
+.cp-gets-body {
+	margin-top: var(--space-sm);
+	font-size: var(--text-small);
+	line-height: 1.65;
+	color: var(--text-secondary);
+	max-width: 58ch;
+}
+
+@media (min-width: 860px) {
+	.cp-gets { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl); }
+}

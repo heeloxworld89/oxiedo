@@ -1,0 +1,378 @@
+---
+// THE MANIFESTO. Written 2026-12-14.
+//
+// The broader picture, held in one place so the rest of the site can stay on one job. Every
+// other page leads with training compute; this one says why that is the first job and not the
+// only one: the black box, the two questions inside it, how far the work has come, why the
+// account matters beyond compute (locked data, the regulatory clocks, when the record is
+// written), and what we hold ourselves to.
+//
+// RULES THIS PAGE KEEPS.
+//   · Assembled from lines already on the site (/technology, /black-box, home WHY NOW and THE
+//     CATEGORY, /about HOW WE OPERATE). No figure appears here that is not sourced elsewhere.
+//   · We have NOT opened the black box. We are opening it. The open question ("what does it
+//     know?") is named as open, and the compute saving is stated as the aim, never a result.
+//   · The other jobs the architecture can do are directions in prose. They carry no product
+//     names and are not claimed as results.
+import Page from '../layouts/Page.astro';
+import PageBanner from '../components/PageBanner.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import Button from '../components/Button.astro';
+import '../styles/manifesto.css';
+
+const trail = [{ label: 'Home', href: '/' }, { label: 'Manifesto' }];
+
+const parts = [
+	{ id: 'black-box', n: 'I', label: 'The black box' },
+	{ id: 'now', n: 'II', label: 'What we work on now' },
+	{ id: 'progress', n: 'III', label: 'How far we have come' },
+	{ id: 'beyond', n: 'IV', label: 'Beyond compute' },
+	{ id: 'principles', n: 'V', label: 'What we hold ourselves to' },
+];
+
+const locked = [
+	{
+		title: 'Medicine',
+		body: 'A clinical model is frozen at authorisation, because updating it on the local population degrades what it knew about everyone else and because nobody can evidence what an update changed. Roughly 8% of authorised AI devices are permitted to change at all.',
+	},
+	{
+		title: 'Finance',
+		body: 'A model that cannot be audited component by component cannot be validated, and one that is not validated is not deployed. Institutions retrain on a schedule and book the destroyed prior-regime knowledge as a cost of doing business.',
+	},
+	{
+		title: 'Safety-critical systems',
+		body: 'Software entering a controlled environment must be able to account for its own behaviour. "It modified itself and we cannot say how" is not a finding that gets remediated. It ends the programme, and correctly so.',
+	},
+	{
+		title: 'Data owned by someone else',
+		body: 'Contracts increasingly require deletion of training data from model weights, with written attestation. The only exactly compliant method is retraining from scratch, and prevailing practice is to disclose that deletion is not feasible.',
+	},
+];
+
+const clocks = [
+	{
+		name: 'EU AI Act · Article 12',
+		when: 'Annex III applies from 2 December 2027',
+		body: 'High-risk AI systems must keep automatic, immutable records of events across the system lifecycle.',
+	},
+	{
+		name: 'SR 26-2 · SS1/23',
+		when: 'In force',
+		body: 'The interagency guidance that replaced SR 11-7 in April 2026 keeps the disciplines that matter: model inventory, independent validation and documented change control.',
+	},
+	{
+		name: 'GDPR · Article 17',
+		when: 'In force',
+		body: 'The right to erasure is being enforced against trained models, not only against databases.',
+	},
+];
+
+const principles = [
+	{
+		title: 'Publish the mechanism',
+		body: 'The architecture and every experiment behind it are released on publication and free for research from that day. Credibility here rests on results anyone can reproduce, which is why every experiment regenerates from seed. If the result is wrong, the field establishing that quickly is the better outcome.',
+	},
+	{
+		title: 'Watch before touching anything',
+		body: 'Read-only is the default posture, not a stripped tier. Nobody sensible lets an unproven system modify weights inside a run that costs six figures, and nothing we build asks them to.',
+	},
+	{
+		title: 'State the limit before it is found',
+		body: 'Every run where it loses is published: adversarial weight injection (−1.0 pp), a 100× weight explosion (−0.9 pp), and ResNet-18, where an uninstrumented network recovers slightly better (92.3% vs 91.6%). Being exact about our own limit is the position rather than a caveat on it.',
+	},
+	{
+		title: 'Focus',
+		body: 'One problem first: the training run that breaks where nobody can see. The wider horizon stays in view, on this page, and it is reached by doing the first job well rather than by announcing the rest.',
+	},
+];
+---
+
+<Page
+	title="Manifesto: opening the black box of neural networks"
+	description="Why we are opening the black box of neural networks, why training compute comes first, how far the work has come, and why the account matters beyond compute."
+	trail={trail}
+>
+	<PageBanner eyebrow="MANIFESTO" title="We are opening the black box of neural networks." trail={trail} />
+
+	<section class="section container reveal">
+		<div class="mf-opening">
+			<p class="mf-opening-statement">
+				A network that cannot say which part of it failed has to be trained again. We are building
+				one that can, so ML teams stop paying twice for the same training.
+			</p>
+			<p class="mf-opening-coda">
+				Transparency is how. Compute is where it pays first. Data that cannot be used today is where
+				it pays most.
+			</p>
+			<nav class="mf-index" aria-label="The five parts">
+				<ol>
+					{parts.map((p) => (
+						<li>
+							<a href={`#${p.id}`}>
+								<span class="mf-index-n">{p.n}</span>
+								{p.label}
+							</a>
+						</li>
+					))}
+				</ol>
+			</nav>
+		</div>
+	</section>
+
+	{/* I ───────────────────────────────────────────────────────────── */}
+	<section class="section container mf-part" id="black-box" aria-labelledby="mf-h-black-box">
+		<div class="mf-part-mark" aria-hidden="true">I</div>
+		<div class="mf-part-body">
+			<Eyebrow>THE BLACK BOX</Eyebrow>
+			<h2 class="mf-title" id="mf-h-black-box">A network that fails cannot say where.</h2>
+			<div class="mf-prose">
+				<p>
+					Neural networks fail opaquely, and not because anybody built them carelessly. Global
+					backpropagation diffuses every error signal across every parameter simultaneously, so
+					precise fault localisation is not difficult; it is mathematically unavailable. When a layer
+					dies mid-training, what a practitioner observes is a collapsed loss curve and no mechanism
+					whatsoever for identifying which component failed, when, or why.
+				</p>
+				<p>
+					This was never a tooling failure. The quantity was not being withheld. In a network where
+					every gradient touches every parameter, there is no component whose behaviour can be
+					isolated from the aggregate, so there is nothing for a question to be put to. The trail
+					does not go cold. It was never laid.
+				</p>
+				<p>
+					For a decade the field has attacked this as an inference problem, asking what a trained
+					network must have been doing. We treat it as a construction problem, and ask what a network
+					would have to be built like in order to be able to say.
+				</p>
+			</div>
+			<blockquote class="mf-pull">
+				<p>
+					Transparency is not something to recover from a finished network. It is something to build
+					into how the network trains.
+				</p>
+			</blockquote>
+			<div class="mf-prose">
+				<p>
+					One architectural decision, bounding each node's local gradient chain to exactly four
+					operations, keeps every component individually addressable for the whole run. The network
+					then writes its own account as it trains, rather than leaving a second procedure to estimate
+					one afterwards.
+				</p>
+			</div>
+		</div>
+	</section>
+
+	{/* II ──────────────────────────────────────────────────────────── */}
+	<section class="band band--surface section mf-band" id="now" aria-labelledby="mf-h-now">
+		<div class="container mf-part">
+			<div class="mf-part-mark" aria-hidden="true">II</div>
+			<div class="mf-part-body">
+				<Eyebrow>WHAT WE WORK ON NOW</Eyebrow>
+				<h2 class="mf-title" id="mf-h-now">First, the cost that is already on an invoice.</h2>
+				<div class="mf-prose">
+					<p>
+						Every organisation that builds with machine learning now trains models, from large
+						language models to small domain-specific builds, and every one of them pays for the
+						compute. A training run is the most expensive thing most AI organisations own, and it is
+						supervised by the one instrument that cannot see inside it. When a run breaks, the loss
+						curve, the gradient-norm chart and the checkpoint all report the same thing at the same
+						time: something went wrong. None of them names which part, or when it started. So the
+						only safe remedy is to discard everything since the last checkpoint and train it again.
+						The same training is paid for twice.
+					</p>
+					<p>
+						That is why we start here. The person who owns the training run does not need to be
+						convinced the problem exists: they lost money to it recently, they can name the run, and
+						they can find the invoice. The budget is compute, not governance and not compliance. A
+						component that names itself when it fails is worth something on the first run, without
+						waiting for a regulation or a contract to change.
+					</p>
+					<p>
+						The aim is precise. A run that breaks is diagnosed by component instead of rewound and
+						rerun, so a rollback is sized by the steps that did the harm rather than by the checkpoint
+						interval. That saving is the goal and the mechanism, not yet a result. How far ahead of the
+						loss curve the signal fires, which decides how much compute is saved, is the next
+						measurement.
+					</p>
+				</div>
+
+				<p class="mf-split-lede">
+					The black box was never one problem. It is two questions that were given one name.
+				</p>
+				<div class="mf-split">
+					<div class="mf-q">
+						<p class="mf-q-state">Where we have made progress</p>
+						<h3 class="mf-q-title">What did this model do to itself?</h3>
+						<p class="mf-q-body">
+							Which component failed. At which step. By how much. Inside what declared limit. This is
+							not a question about meaning. It is a question about accounting, and once each
+							component's learning path is bounded, the network answers it during training.
+						</p>
+					</div>
+					<div class="mf-q mf-q--open">
+						<p class="mf-q-state">Open</p>
+						<h3 class="mf-q-title">What does this model know?</h3>
+						<p class="mf-q-body">
+							What a given component encodes. Which concepts live where. Why this input produced that
+							output. Mechanistic interpretability works on this seriously, and it is genuinely hard.
+							Nothing we have built closes it, and we do not claim it.
+						</p>
+					</div>
+				</div>
+				<p class="mf-verdict">
+					So we have not opened the black box. We are opening it, starting with the question an
+					account can answer.
+				</p>
+			</div>
+		</div>
+	</section>
+
+	{/* III ─────────────────────────────────────────────────────────── */}
+	<section class="section container mf-part" id="progress" aria-labelledby="mf-h-progress">
+		<div class="mf-part-mark" aria-hidden="true">III</div>
+		<div class="mf-part-body">
+			<Eyebrow>HOW FAR WE HAVE COME</Eyebrow>
+			<h2 class="mf-title" id="mf-h-progress">Measured, with the boundary stated in the same place.</h2>
+			<div class="mf-prose">
+				<p>
+					Across 383 controlled experiments on four architecture families, every run reproducible from
+					seed, the network names its own failures. When two components were destroyed mid-run, both
+					were named two steps later. When a layer was surgically zeroed on a network that had reached
+					85.1%, it was diagnosed within one epoch and recovered to 80.3%, where a parameter-matched
+					standard network stayed at 10.0% on every seed. Through a sequential task shift with no
+					replay buffer, it retained 94.6% of the first task against 47.3% for a standard ResNet-18.
+					The stability analysis behind it is accepted for a poster at DeepMath 2026.
+				</p>
+				<p>
+					Every one of those results is on CIFAR-10 or CIFAR-100. Transformers are a stated target,
+					not a demonstrated result. Three published runs finish behind the baseline, and all three
+					are named next to the wins. The conditions for every figure, and every run where it loses,
+					are on <a href="/technology">the technology page</a>.
+				</p>
+			</div>
+		</div>
+	</section>
+
+	{/* IV ──────────────────────────────────────────────────────────── */}
+	<section class="band band--dark section mf-band" id="beyond" aria-labelledby="mf-h-beyond">
+		<div class="container mf-part">
+			<div class="mf-part-mark" aria-hidden="true">IV</div>
+			<div class="mf-part-body">
+				<Eyebrow>BEYOND COMPUTE</Eyebrow>
+				<h2 class="mf-title" id="mf-h-beyond">Transparency is the advantage nobody else has.</h2>
+				<div class="mf-prose">
+					<p>
+						Compute is where the account pays first. It is not where it pays most. A network that can
+						account for itself does not make a better prediction. It makes the prediction admissible,
+						and it makes the data behind the prediction releasable.
+					</p>
+					<p>
+						Opacity is the single property standing between deep learning and every domain that
+						requires an account of a decision before it will accept the decision. Not a performance
+						ceiling, but an admissibility one. Each of the bodies of data below is closed for the same
+						reason, and it is an accounting gate rather than a capability one.
+					</p>
+				</div>
+
+				<div class="mf-locked">
+					{locked.map((l) => (
+						<div class="mf-locked-item">
+							<h3 class="mf-locked-title">{l.title}</h3>
+							<p class="mf-locked-body">{l.body}</p>
+						</div>
+					))}
+				</div>
+
+				<h3 class="mf-subtitle">The clocks</h3>
+				<div class="mf-prose">
+					<p>
+						Accounting for what a model did with its training data is becoming statutory, with dates
+						attached. Three separate regimes now require of a trained model something standard
+						architectures cannot produce.
+					</p>
+				</div>
+				<ul class="mf-clocks">
+					{clocks.map((c) => (
+						<li class="mf-clock">
+							<p class="mf-clock-name">{c.name}</p>
+							<p class="mf-clock-when">{c.when}</p>
+							<p class="mf-clock-body">{c.body}</p>
+						</li>
+					))}
+				</ul>
+				<div class="mf-prose">
+					<p>
+						An architecture cannot be retrofitted into a model that has already been trained. An
+						institution that begins the architecture question after the date is not late by a quarter;
+						it is late by a training cycle.
+					</p>
+				</div>
+
+				<h3 class="mf-subtitle">When the record is written</h3>
+				<div class="mf-prose">
+					<p>
+						The market for governing models splits on one question: when was the record written?
+						Model-risk management is bought today from vendors who begin work after the run has
+						finished, on a model that has already made up its mind. They do that job well, and they
+						are complements rather than casualties. None of them claims to account for what training
+						did to the model, and none was built to be present while it happened. A method that starts
+						after the run has ended cannot produce that record, however well it is built. It is a
+						property of when the work happens, not a verdict on how well it is done.
+					</p>
+				</div>
+
+				<h3 class="mf-subtitle">Other jobs for the same account</h3>
+				<div class="mf-prose">
+					<p>
+						A part that has a name can be watched while it trains, protected when it starts to fail,
+						corrected inside a limit declared in advance, tied back to the data that produced it, and
+						taken out when a contract says it has to go. Several directions follow from that, and we
+						describe them as directions rather than as products. The same account could separate
+						mislabelled data from data that is merely hard. It could keep a signed, timestamped record
+						of every change a model made to itself, diffable against the version last approved. It
+						could remove a named source's contribution without retraining from scratch, record each
+						party's contribution to a federated model before the averaging step destroys it, and
+						bound a retrain inside a limit declared in advance.
+					</p>
+					<p>
+						None of these is claimed as a result today. Each waits on the same thing the compute work
+						is building: a network that keeps its own account.
+					</p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	{/* V ───────────────────────────────────────────────────────────── */}
+	<section class="section container mf-part" id="principles" aria-labelledby="mf-h-principles">
+		<div class="mf-part-mark" aria-hidden="true">V</div>
+		<div class="mf-part-body">
+			<Eyebrow>WHAT WE HOLD OURSELVES TO</Eyebrow>
+			<h2 class="mf-title" id="mf-h-principles">Four commitments, each checkable against the rest of this site.</h2>
+			<ol class="mf-principles">
+				{principles.map((p, i) => (
+					<li class="mf-principle">
+						<span class="mf-principle-n tabular">{String(i + 1).padStart(2, '0')}</span>
+						<h3 class="mf-principle-title">{p.title}</h3>
+						<p class="mf-principle-body">{p.body}</p>
+					</li>
+				))}
+			</ol>
+		</div>
+	</section>
+
+	<section class="section container reveal">
+		<div class="mf-close">
+			<p class="mf-close-statement">
+				The claim is not that a network can now be read. It is that a network can keep its own
+				account as it trains, and that the account is worth something on the first run.
+			</p>
+			<p class="mf-close-sign">Oxiedo · December 2026</p>
+			<div class="mf-close-actions">
+				<Button variant="primary" href="/contact">Start a conversation</Button>
+				<Button variant="tertiary" href="/compute">Where training compute goes</Button>
+				<Button variant="tertiary" href="/technology">The research</Button>
+			</div>
+		</div>
+	</section>
+</Page>

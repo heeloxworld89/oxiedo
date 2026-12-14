@@ -82,7 +82,7 @@ export const markets: Record<string, MarketDeep> = {
 		thesis:
 			'A training run is the most expensive thing most AI organisations own, and it is supervised by the one instrument that cannot see inside it.',
 		situation: [
-			'The economics of this market are unusual: the buyer does not need to be convinced the problem exists. They lost money to it recently, they can name the run, and they can find the invoice. What they have never had is an instrument that tells them anything smaller than "the run is in trouble."',
+			'The economics here are unusual: the buyer does not need to be convinced the problem exists. They lost money to it recently, they can name the run, and they can find the invoice. What they have never had is an instrument that tells them anything smaller than "the run is in trouble."',
 			'The standard operating picture for a large training job is a loss curve on a dashboard, a gradient-norm chart beside it, and checkpointing at some interval chosen as a compromise between storage cost and how much work is acceptable to lose. When something goes wrong, all three report the same thing at the same time: something went wrong. None of them names which part, or when it started.',
 			'That gap is not a tooling oversight. In a standard network every error signal reaches every parameter on every step, so there is no component whose behaviour can be isolated from the aggregate. The information required to answer "which part?" is not being withheld. It was never separable.',
 		],
@@ -123,7 +123,7 @@ export const markets: Record<string, MarketDeep> = {
 			},
 			{
 				title: 'The failure is invisible until it is expensive',
-				body: 'Silent degradation is worse than a crash. A crashed job restarts. A job that keeps running while quietly getting worse consumes its full compute budget and produces a model that has to be thrown away — which is the mechanism behind the estimate that a large share of frontier compute goes to experiments that never ship anything.',
+				body: 'Silent degradation is worse than a crash. A crashed job restarts. A job that keeps running while quietly getting worse consumes its full compute budget and produces a model that has to be thrown away, which is the mechanism behind the estimate that a large share of frontier compute goes to experiments that never ship anything.',
 			},
 		],
 		incumbents: [
@@ -151,15 +151,15 @@ export const markets: Record<string, MarketDeep> = {
 			},
 			{
 				title: 'The alarm names a component, a step and a magnitude',
-				body: 'Instead of "the loss moved at step 40,200", the record reads: node 1, dead, step 39,493; node 2, dead, step 39,493. That is an object an operator can act on. In the measured case the two components had been destroyed at step 39,491, and both were named two steps later.',
+				body: 'Instead of a curve that has moved, the record reads: node 1, dead, step 39,493; node 2, dead, step 39,493. That is an object an operator can act on. In the measured case, on CIFAR, the two components had been destroyed at step 39,491, and both were named two steps later. How far ahead of the loss curve that signal fires on a large run is the next measurement.',
 			},
 			{
 				title: 'Eight named conditions, each with a declared ceiling',
-				body: 'A component can go dead, oscillate, saturate, stagnate, explode, lose confidence, lose gradient, or fail unclassified. Each has a name, a trigger condition, and a declared limit on how much may be changed in response — stated as a fraction of that component\'s own weight rather than as a global constant.',
+				body: 'A component can go dead, oscillate, saturate, stagnate, explode, lose confidence, lose gradient, or fail unclassified. Each has a name, a trigger condition, and a declared limit on how much may be changed in response, stated as a fraction of that component\'s own weight rather than as a global constant.',
 			},
 			{
-				title: 'Read-only is a supported mode, and it is where most teams start',
-				body: 'The diagnostics run with corrections switched off entirely. The full signal is emitted and the architecture touches nothing. Nobody sensible lets an unproven system modify weights inside a run costing hundreds of thousands of dollars, and the product does not ask them to.',
+				title: 'Read-only is a supported mode, and it is where an evaluation starts',
+				body: 'The diagnostics run with corrections switched off entirely. The full signal is emitted and the architecture touches nothing. Nobody sensible lets an unproven system modify weights inside a run costing hundreds of thousands of dollars, and nothing here asks them to.',
 			},
 		],
 		regulatory: [],
@@ -174,6 +174,7 @@ export const markets: Record<string, MarketDeep> = {
 			'Every published ORMAS result is on CIFAR-10 or CIFAR-100. No frontier-scale run has been instrumented.',
 			'The architecture has been demonstrated on fully-connected, CNN and ResNet families. Transformers are a stated generalisation target, not a demonstrated result.',
 			'Our evidence for the health signal comes from corruption-driven failure. Whether it transfers cleanly to optimiser-driven instability is an open question, and a frontier engineer will raise it inside five minutes.',
+			'How far ahead of a visible move in the loss curve the per-component signal fires has not been measured. That lead time decides how much compute a run saves, and it is the next measurement, so the saving is stated as the aim rather than as a result.',
 		],
 		reframe: {
 			claim: 'The question is not whether a failing run can be detected. It is how small a fault can be detected, and how early.',
@@ -186,7 +187,7 @@ export const markets: Record<string, MarketDeep> = {
 			},
 			{
 				q: 'What does the instrumentation cost us in throughput?',
-				a: 'The honest answer is that the full system carries a measured overhead of 1.35× on a graph backbone, and that most of it is gradient surgery that monitoring does not need. The read-only path runs none of that. Its wall-clock cost has been characterised as negligible in the technical account and has not been separately benchmarked, so it is a measurement we will run against the customer configuration rather than quote.',
+				a: 'The honest answer has two numbers. The full system carries a measured wall-clock overhead of 1.35× on a graph backbone and 2.16× on a CNN, and the gap between the two is unfused Python loops rather than algorithmic complexity. Most of it is gradient surgery that monitoring does not need, and the read-only path runs none of that. Its wall-clock cost has been characterised as negligible in the technical account and has not been separately benchmarked, so it is a measurement we will run against the team\'s own configuration rather than quote. Anyone sizing a large run should assume the full figure until that measurement exists.',
 			},
 			{
 				q: 'This has never been run on a transformer.',
@@ -201,7 +202,7 @@ export const markets: Record<string, MarketDeep> = {
 			{
 				role: 'The person who signs',
 				needs: 'A number they can defend',
-				line: 'One avoided incident at two hours of recovery is $16,000–$24,000. The licence is priced against that, and the arithmetic does not require believing anything we say.',
+				line: 'The cost of a failed run is already on an invoice the team can find. The licence is priced against that figure, the team\'s own rather than ours, so the arithmetic does not require believing anything we say.',
 			},
 			{
 				role: 'The infrastructure lead',
@@ -216,7 +217,7 @@ export const markets: Record<string, MarketDeep> = {
 			{
 				role: 'Security',
 				needs: 'To know nothing leaves',
-				line: 'Runs inside the customer environment. No hosted tier, no metering, no telemetry egress.',
+				line: 'Runs inside the team\'s own environment. No hosted tier, no metering, no telemetry egress.',
 			},
 		],
 		replayScenario: 'dead-layer-lesion',
@@ -228,7 +229,6 @@ export const markets: Record<string, MarketDeep> = {
 			'Evaluation access under the research licence, so the team can run the mechanism before any contract exists',
 		],
 		notFor: [
-			'Teams whose runs cost less than about $10,000. The arithmetic does not work, and we say so.',
 			'The dozen frontier labs who build their own infrastructure. A research partnership serves both sides better than a licence fee.',
 			'Anyone looking for a replacement for their experiment tracker. This is not that, and it composes with whichever tracker is already in place.',
 		],
