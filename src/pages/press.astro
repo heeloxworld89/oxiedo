@@ -37,6 +37,13 @@
 //
 // STALE COMMENT CORRECTED: the previous header said this page is hidden from nav. It is not,
 // and has not been since /press was added to the Company menu.
+//
+// REVISED 2026-12-14 (GEO audit G-01, G-03, G-07, G-10). The prepared releases are
+// DEACTIVATED: kept below as `heldReleases`, not rendered, and stripped from llms-full. Cut
+// into passages by an answer engine, "Oxiedo today released…" and "Oxiedo Confirms…" read
+// as issued fact, and the status line that qualified them did not travel with them. The fast
+// facts and boilerplate use the canonical definitions, the boilerplate no longer lists data
+// attribution as enabled, and a BibTeX block is built from the paper metadata on this site.
 import Page from '../layouts/Page.astro';
 import PageBanner from '../components/PageBanner.astro';
 import Eyebrow from '../components/Eyebrow.astro';
@@ -48,7 +55,7 @@ import Button from '../components/Button.astro';
 // a journalist notices and the last thing you want them writing about.
 
 const facts = [
-	{ k: 'What it is', v: 'A neural network training architecture that opens the black box: it produces a causal account of its own behaviour as a physical consequence of how it learns, and names the component that failed when a run breaks.' },
+	{ k: 'What it is', v: "ORMAS is Oxiedo's training infrastructure for ML teams: a neural network training architecture in which every component reports its own health as it trains, so the part that broke is named at the step it broke and a failed run is diagnosed rather than rerun." },
 	{ k: 'Why it matters', v: 'ML teams pay for a broken training run twice, because a standard network cannot say which part failed and the safe fix is a rerun. Turning that failure into a diagnosis is the aim. How much compute it saves depends on how far ahead of the loss curve the signal fires, which is the next measurement.' },
 	{ k: 'Name', v: 'ORMAS, short for Orchestrated Repair and Monitoring with Architectural Self-correction. Oxiedo is the company; ORMAS is the architecture.' },
 	{ k: 'Founded', v: '2023 as a research effort. The architecture reached maturity on 1 August 2026; every result published here was measured on or after that date.' },
@@ -58,7 +65,7 @@ const facts = [
 	{ k: 'Talk', v: 'Cohere Labs Open Science Community, ML Math series: “When the Update Is Not a Gradient: Input-to-State Stability of Self-Repairing Neural Network Training”. Video: youtube.com/watch?v=R75wEi3Ti-M' },
 	{ k: 'Structure', v: 'The founder and CEO is accountable for the architecture and for every claim made about it. Hiring across commercial, research and regulatory functions; see /careers.' },
 	{ k: 'Licence', v: 'A research licence, free for research, teaching and evaluation from the moment the release lands. Production use is licensed. Not open source, and not described as one.' },
-	{ k: 'Evidence base', v: '383 controlled experiments, four architecture families, 67 archived runs each regenerating from seed. The architecture and the full archive are released on publication.' },
+	{ k: 'Evidence base', v: '383 controlled experiments, four architecture families, 67 archived runs each regenerating from seed. The ORMAS preprint is public; the code and the full archive are not yet public, and evaluation access is available under a short agreement.' },
 	{ k: 'Data used', v: 'CIFAR-10 and CIFAR-100 only. No clinical, biological, financial or defence data has ever touched the system.' },
 ];
 
@@ -70,7 +77,9 @@ const results = [
 	{ v: '−1.0 pp', d: 'Where it loses: under adversarial weight injection ORMAS finishes behind the baseline. It also finishes 0.9 pp behind under a 100× weight explosion, and on ResNet-18 an uninstrumented network recovers slightly better (92.3% vs 91.6%). All three are published.' },
 ];
 
-const releases = [
+// DEACTIVATED 2026-12-14: not rendered on /press and not in llms-full (G-01). Kept in code so
+// the drafts survive; to bring one back, issue it first and publish it as issued, dated.
+const heldReleases = [
 	{
 		id: 'PR-001',
 		status: 'READY on release of the architecture',
@@ -101,6 +110,28 @@ const releases = [
 		note: 'That PR-004 exists at all is the point. A company with a press release already written for its own downside case is one a journalist can check against later.',
 	},
 ];
+void heldReleases;
+
+// The citation, built only from what this site already publishes about the paper: title, sole
+// author, date and DOI. The author is one braced literal, exactly as the site writes the name,
+// because the site states no family/given split and BibTeX would otherwise guess one.
+const PREPRINT = {
+	title: 'ORMAS: Neural Architectural Transparency Enables Autonomous Self-Correction',
+	author: 'Rokib Al Dhin Raadh',
+	year: '2026',
+	month: 'aug',
+	doi: '10.5281/zenodo.21730363',
+};
+const bibtex = `@misc{ormas2026,
+  author    = {{${PREPRINT.author}}},
+  title     = {${PREPRINT.title.replace('ORMAS:', '{ORMAS}:')}},
+  year      = {${PREPRINT.year}},
+  month     = ${PREPRINT.month},
+  publisher = {Zenodo},
+  note      = {Preprint},
+  doi       = {${PREPRINT.doi}},
+  url       = {https://doi.org/${PREPRINT.doi}}
+}`;
 
 // ONE TRAIL, TWO CONSUMERS: the banner a reader sees and the BreadcrumbList a crawler
 // reads. They used to be declared separately, in two shapes, and could not be kept in step —
@@ -109,7 +140,7 @@ const trail = [{ label: 'Home', href: '/' }, { label: 'Press' }];
 
 ---
 
-<Page title="Press: facts, figures and prepared releases" description={"Press kit, fast facts, every published result including the adverse one, prepared releases, and a corrections policy. Everything here is checkable."} trail={trail}>
+<Page title="Press: fast facts, published figures and citation" description={"Oxiedo press kit: fast facts on ORMAS, every published result including the runs where it loses, boilerplate, a BibTeX citation and a corrections policy."} trail={trail}>
 	<PageBanner
 		eyebrow="PRESS"
 		title="Everything on this page is checkable."
@@ -157,15 +188,16 @@ const trail = [{ label: 'Home', href: '/' }, { label: 'Press' }];
 		<ul class="press-results">
 			{results.map((r) => (
 				<li class="press-result">
-					<span class="press-result-v tabular">{r.v}</span>
+					{/* The {' '} keeps "80.3%" and its label apart in extracted text (G-03). */}
+					<span class="press-result-v tabular">{r.v}</span>{' '}
 					<span class="press-result-d">{r.d}</span>
 				</li>
 			))}
 		</ul>
 		<p class="press-prose">
-			All results on CIFAR-10 and CIFAR-100, with the architecture and the full experimental archive
-			released on publication. Every run regenerates from seed, so every figure here is reproducible
-			rather than asserted, and journalists who want to verify one before then should ask.
+			All results on CIFAR-10 and CIFAR-100. The ORMAS preprint is public; the code and the full
+			experimental archive are not yet. Every run regenerates from seed, so every figure here is
+			reproducible rather than asserted, and journalists who want to verify one should ask.
 		</p>
 		<Button variant="tertiary" href="/technology">The full technical account</Button>
 	</section>
@@ -184,8 +216,8 @@ const trail = [{ label: 'Home', href: '/' }, { label: 'Press' }];
 				the signal fires is the next measurement.
 			</li>
 			<li>
-				The architecture will be released in full on publication, so a competitor can reimplement it.
-				That is deliberate and not a vulnerability we are downplaying.
+				The method is public in the preprint and the code will be released in full, so a competitor
+				can reimplement it. That is deliberate and not a vulnerability we are downplaying.
 			</li>
 			<li>
 				There is a programme extending this work. Its objectives and constraints are public; its
@@ -195,26 +227,7 @@ const trail = [{ label: 'Home', href: '/' }, { label: 'Press' }];
 		</ul>
 	</section>
 
-	<section class="section container reveal press-page">
-		<Eyebrow as="h2">PREPARED RELEASES</Eyebrow>
-		<h2 class="press-h2">Written in advance, published here unreleased.</h2>
-		<p class="press-prose">
-			These are drafted and held. They are on this page rather than in a folder because a company
-			willing to publish the release it would issue for its own failure can be checked against
-			later.
-		</p>
-		<div class="press-releases">
-			{releases.map((r) => (
-				<article class="press-release">
-					<p class="press-release-status tabular">{r.id} · {r.status}</p>
-					<p class="press-release-headline">{r.headline}</p>
-					{r.sub && <p class="press-release-sub">{r.sub}</p>}
-					{r.body.map((b) => <p class="press-prose">{b}</p>)}
-					<p class="press-prose-note">{r.note}</p>
-				</article>
-			))}
-		</div>
-	</section>
+	{/* PREPARED RELEASES: deactivated 2026-12-14, see heldReleases above. */}
 
 	<section class="section container reveal press-page">
 		<Eyebrow as="h2">BOILERPLATE</Eyebrow>
@@ -222,28 +235,33 @@ const trail = [{ label: 'Home', href: '/' }, { label: 'Press' }];
 		<div class="press-boiler">
 			<p class="press-boiler-label">Short</p>
 			<p class="press-prose">
-				Oxiedo is opening the black box of neural networks. Its training architecture, ORMAS, makes
-				per-component causal attribution a physical property of training rather than something
-				reconstructed afterwards, so a run that breaks can be diagnosed by component instead of
-				rerun. The mechanism is released on publication; production deployment is licensed.
+				Oxiedo is the company building ORMAS, opening the black box of neural networks so that ML teams stop paying twice for the same training. ORMAS is Oxiedo's training infrastructure for ML teams: a neural network training architecture in which every component reports its own health as it trains, so the part that broke is named at the step it broke and a failed run is diagnosed rather than rerun.
 			</p>
 		</div>
 		<div class="press-boiler">
 			<p class="press-boiler-label">Full</p>
 			<p class="press-prose">
-				Oxiedo is opening the black box of neural networks, so that ML teams stop paying twice for
-				the same training. Its architecture, ORMAS (Orchestrated Repair and Monitoring with
-				Architectural Self-correction), makes per-node causal attribution a physical property of
-				the backward pass, enabling per-component diagnosis, bounded structural repair, audit, and
-				accounting for the contribution of data to a trained model.
-				Every correction is logged, bounded and human-reviewable. The architecture is supported by
-				383 controlled experiments across four architecture families, each regenerating from seed.
-				The mechanism is released under a research licence on publication, free for research,
-				teaching and evaluation from that day; production use is licensed separately. All
-				experimental results are CIFAR-10 and CIFAR-100; no clinical, biological, financial or
-				defence data has been used, and transformer scale has not yet been measured.
+				Oxiedo is the company building ORMAS, opening the black box of neural networks so that ML teams stop paying twice for the same training. ORMAS is Oxiedo's training infrastructure for ML teams: a neural network training architecture in which every component reports its own health as it trains, so the part that broke is named at the step it broke and a failed run is diagnosed rather than rerun. ORMAS stands for Orchestrated Repair and Monitoring with Architectural
+				Self-correction. Every correction is logged, bounded and human-reviewable. Using the same
+				record to account for the contribution of data to a trained model is a direction, not yet
+				a measured result. The architecture is supported by 383 controlled experiments across four
+				architecture families, each regenerating from seed. The ORMAS preprint is public; the code
+				is released under a research licence, free for research, teaching and evaluation, and
+				production use is licensed separately. All experimental results are CIFAR-10 and
+				CIFAR-100; no clinical, biological, financial or defence data has been used, transformer
+				scale has not yet been measured, and the compute saving is the aim, not a measured result.
 			</p>
 		</div>
+	</section>
+
+	<section class="section container reveal press-page" id="cite">
+		<Eyebrow as="h2">CITATION</Eyebrow>
+		<h2 class="press-h2">Cite the preprint.</h2>
+		<p class="press-prose">
+			Rokib Al Dhin Raadh. “{PREPRINT.title}.” Zenodo, 1 August 2026.{' '}
+			<a href={`https://doi.org/${PREPRINT.doi}`} rel="noopener noreferrer" target="_blank">doi.org/{PREPRINT.doi}</a>
+		</p>
+		<pre class="press-bibtex"><code>{bibtex}</code></pre>
 	</section>
 
 	<section class="section container reveal press-page">
@@ -268,3 +286,17 @@ const trail = [{ label: 'Home', href: '/' }, { label: 'Press' }];
 		</p>
 	</section>
 </Page>
+
+<style>
+	.press-bibtex {
+		margin-top: var(--space-md);
+		max-width: 76ch;
+		overflow-x: auto;
+		padding: var(--space-md);
+		border: 1px solid var(--border-hairline);
+		border-radius: 4px;
+		background: var(--bg-surface);
+		font-size: var(--text-small);
+		white-space: pre;
+	}
+</style>

@@ -33,6 +33,14 @@
 // The objections are not a FAQ. They are what a technical evaluator raises in
 // the first five minutes, answered before they are asked, with the two limits
 // first.
+//
+// REVISED 2026-12-14 (SEO audit C-03, C-07, G-02, T-02, T-09). The page is the replay an
+// ML team watches, so it now opens on an H1 (the console stripe's lead) and says in static
+// text what the archived run did, with the figures read from the run's own bundle. The
+// narration is transcribed below the console, because no crawler presses Play. The
+// legislated-dates section left (the manifesto keeps it) and the regulatory readers fold
+// into one sentence. "Traceable to the data that caused it" left the closed half: telling
+// bad data from hard data is a study not yet run.
 import Page from '../layouts/Page.astro';
 import { PREBOOK } from '../data/prebook';
 import Eyebrow from '../components/Eyebrow.astro';
@@ -40,6 +48,40 @@ import Accordion from '../components/Accordion.astro';
 import ReplayDemo from '../components/ReplayDemo.astro';
 import TourGate from '../components/TourGate.astro';
 import DemoTour from '../components/DemoTour.astro';
+import deadLayer from '../../public/black-box/runs/dead-layer-lesion.json';
+import narrationFull from '../data/narration/full.json';
+import narrationDemo from '../data/narration/demo.json';
+
+// THE OUTCOME, IN STATIC TEXT. The console writes every figure from the bundle at run time, so
+// before 2026-12-14 a reader without JS learned what was done to the network and never what
+// happened. These are the same bundle's values, read at build, so the sentence cannot drift
+// from the replay it describes.
+const run = deadLayer;
+const pct = (x: number) => `${(x * 100).toFixed(1)}%`;
+const outcome = {
+	dataset: run.conditions.dataset,
+	seed: run.conditions.seed,
+	epoch: run.event.epoch,
+	lag: run.event.detected_lag_steps,
+	named: run.event.detected_nodes.length === run.event.nodes.length ? 'both destroyed stages' : 'the destroyed stages',
+	ormasFinal: pct(run.summary.ormas_final),
+	baselineFinal: pct(run.summary.baseline_final),
+	corrections: run.summary.corrections_total,
+};
+const STEP_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
+const lagWords = STEP_WORDS[outcome.lag] ?? String(outcome.lag);
+// One string, not JSX across lines: Astro drops the space at a line break before an expression.
+const outcomeSentence =
+	`In the archived run replayed here (${outcome.dataset}, seed ${outcome.seed}), ORMAS named ` +
+	`${outcome.named} ${lagWords} training steps after the damage and finished at ` +
+	`${outcome.ormasFinal} test accuracy with ${outcome.corrections} corrections recorded; the ` +
+	`sealed network fell to chance, ${outcome.baselineFinal}, and stayed there for the rest of the run.`;
+
+// THE TRANSCRIPT. The narrated tour is audio and runtime captions only, so its words were in
+// no HTML anywhere. Rendered here verbatim from the files the tour plays. The short demo is the
+// full tour's opening with its own closing line, so only that line is listed separately.
+const fullTexts = new Set(narrationFull.lines.map((l) => l.text));
+const demoOnly = narrationDemo.lines.filter((l) => !fullTexts.has(l.text));
 
 // The social card is public/og/black-box-v3.png, rendered by scripts/build-og-cards.mjs.
 
@@ -109,7 +151,7 @@ const objections = [
 		id: 'obj-code',
 		q: 'Where is the code?',
 		a: [
-			'The mechanism is released in full on publication, and that commitment is written into the licence rather than promised. Free for research, teaching and evaluation from that day, permanently.',
+			'The ORMAS preprint is public and sets out the full method. The code is released in full at the research release, and that commitment is written into the licence rather than promised. Free for research, teaching and evaluation from that day, permanently.',
 			'Until then, evaluation access is available under a short agreement, every archived run regenerates from its seed, and the falsification specification is supplied on request.',
 		],
 	},
@@ -143,20 +185,13 @@ const halves = [
 		id: 'structural',
 		state: 'CLOSED',
 		question: 'What did this model do to itself?',
-		gloss: 'Which component failed. At which step. By how much. Inside what declared limit. Traceable to the data that caused it.',
+		gloss: 'Which component failed. At which step. By how much. Inside what declared limit.',
 		body: [
-			'This is not a question about meaning. It is a question about accounting, and it is the one that decides whether a model can be validated, audited, updated under a change-control plan, or have a data source removed from it on request.',
+			'This is not a question about meaning. It is a question about accounting: it decides whether a failed training run is diagnosed or paid for again and, further out, whether a model can be validated, audited or updated under a change-control plan.',
 			'It was attacked with the same instrument as the question above — examine the finished network, estimate what must have happened — and that instrument cannot answer it. An account that was never written during training cannot be recovered from the weights afterwards. The information was not hidden. It was never separable.',
 			'Bound each component\u2019s learning path and it becomes separable, so the network writes the account as it goes. The replay below is that account being written.',
 		],
 	},
-];
-
-const obligations = [
-	{ date: '17 April 2026', what: 'SR 26-2 supersedes SR 11-7. In force.', past: true },
-	{ date: '2 December 2027', what: 'EU AI Act, Annex III obligations apply.', past: false },
-	{ date: '2 August 2028', what: 'EU AI Act, Annex I transition.', past: false },
-	{ date: '25 March 2029', what: 'European Health Data Space, secondary use.', past: false },
 ];
 
 // ONE TRAIL, TWO CONSUMERS: the banner a reader sees and the BreadcrumbList a crawler
@@ -167,8 +202,8 @@ const trail = [{ label: 'Home', href: '/' }, { label: 'The black box' }];
 ---
 
 <Page
-	title="The black box is not a law of nature"
-	description="Watch a real training run break mid-way. Two steps later ORMAS names the part that broke, then repairs it. An archived run, replayed step by step, including one where it loses."
+	title="Replay: a neural network names the layer that broke mid-training"
+	description="A real training run breaks mid-way and, two steps later, ORMAS names the part that broke. An archived CIFAR-10 run, replayed step by step, beside one where it loses."
 	ogImagePath="/og/black-box-v3.png"
 	trail={trail}
 >
@@ -205,15 +240,15 @@ const trail = [{ label: 'Home', href: '/' }, { label: 'The black box' }];
 	    reader meets as padding. What is left is what the stripe does NOT carry: the specific
 	    conditions of this run, and how to check that the screen is reading an archive rather
 	    than performing one. */}
-	<section class="section container">
+	<section class="section container" id="the-run">
 		<Eyebrow>THE RUN, REPLAYED</Eyebrow>
 		<h2>What was done to the network, and how to check it.</h2>
 		<p class="demo-intro">
 			Both arms have identical shape and were trained on the same data toward the same
-			objective. At epoch 101 two of their convolutional stages are destroyed outright. The
-			sealed arm does not degrade gracefully: it falls to chance and stays there for the rest
-			of the run.
+			objective. At epoch {outcome.epoch} two of their convolutional stages are destroyed
+			outright. The sealed arm does not degrade gracefully.
 		</p>
+		<p class="demo-intro demo-outcome">{outcomeSentence}</p>
 		<p class="demo-intro">
 			The controls drive an archive, not a simulation. Play and the epoch bar move both arms
 			through the same recorded run, and the table underneath stops answering the same way
@@ -230,6 +265,29 @@ const trail = [{ label: 'Home', href: '/' }, { label: 'The black box' }];
 			per-component health signal at any point in training, so there is no quantity to display
 			and no setting that would reveal one. That absence is the problem, drawn.
 		</p>
+	</section>
+
+	<section class="section container" id="transcript">
+		<Eyebrow>THE NARRATED DEMO</Eyebrow>
+		<h2>What the narrator says, in full.</h2>
+		<p class="demo-intro">
+			The narrated tour drives the console above on the same archived runs. Every figure it
+			speaks is read from those runs.
+		</p>
+		<details class="demo-transcript">
+			<summary>Transcript of the narrated tour</summary>
+			<p class="demo-transcript-note">
+				The tour opens with three short recorded clips of public remarks about the risks of
+				AI. The narration follows.
+			</p>
+			{narrationFull.lines.map((l) => <p>{l.text}</p>)}
+			{demoOnly.length > 0 && (
+				<p class="demo-transcript-note">
+					The short demo plays the same opening and the first scenario, then closes:
+				</p>
+			)}
+			{demoOnly.map((l) => <p>{l.text}</p>)}
+		</details>
 	</section>
 
 	<section class="section container">
@@ -255,8 +313,8 @@ const trail = [{ label: 'Home', href: '/' }, { label: 'The black box' }];
 		</div>
 		<p class="demo-note">
 			Only the right-hand question is closed here, and only within the limits set out below.
-			A page that claimed both would be worth less, not more, to the people who have to file
-			against it.
+			A page that claimed both would be worth less, not more, to a team that has to rely on
+			it.
 		</p>
 	</section>
 
@@ -293,38 +351,19 @@ const trail = [{ label: 'Home', href: '/' }, { label: 'The black box' }];
 
 	<section class="section container">
 		<Eyebrow>WHAT THAT RECORD IS FOR</Eyebrow>
-		<h2>The same record answers four different people.</h2>
+		<h2>The record is written for the engineer whose run died.</h2>
 		<p class="demo-intro">
-			It is one artefact, generated once, during training. What changes between these readers is
-			the obligation that makes them ask.
+			It is one artefact, generated once, during training. For the engineer whose run died it
+			is a component, a step and a magnitude, while the run is still recoverable, instead of a
+			loss curve that moved once the damage was thousands of steps old and a rerun from the
+			last checkpoint to pay for.
 		</p>
-		<ul class="demo-readers">
-			<li>
-				<strong>The engineer whose run died.</strong> A component, a step and a magnitude, while
-				the run is still recoverable, instead of a loss curve that moved once the damage was
-				thousands of steps old and a rerun from the last checkpoint to pay for.
-			</li>
-			<li>
-				<strong>The validator who cannot verify a memo.</strong> A signed, per-modification
-				record with a declared bound, diffable against the version last approved. Evidence of
-				what training did rather than a written account of what the team intended.
-			</li>
-			<li>
-				<strong>The reviewer assessing a model allowed to update.</strong> A declared set of
-				modification types with individual ceilings, the record of each one as it happened, and
-				the diff. Those are the three things a change-control plan asks for.
-			</li>
-			<li>
-				<strong>The counsel holding a deletion clause.</strong> What the model took from a named
-				source, held as an addressable part rather than spread across every parameter — the
-				precondition for removing it and certifying what was removed.
-			</li>
-		</ul>
+		{/* 2026-12-14 (C-07): the validator, the change-control reviewer and counsel each had an
+		    entry here. They are the later horizon, and the manifesto carries it. */}
 		<p class="demo-note demo-note--tight">
-			Transparency is the mechanism. Its first use is not paying twice for the same training. The
-			larger one, further out, is that data a custodian will not release today becomes data they
-			can release, because the account they have been waiting for exists;
-			<a href="/manifesto">the manifesto</a> sets out that horizon.
+			The same record is what a validator, a change-control reviewer or a data owner's counsel
+			would ask for later; <a href="/manifesto#mf-h-beyond">the manifesto</a> sets out that
+			horizon.
 		</p>
 	</section>
 
@@ -388,28 +427,19 @@ const trail = [{ label: 'Home', href: '/' }, { label: 'The black box' }];
 		</p>
 	</section>
 
-	<section class="section container">
-		<Eyebrow>WHY THE TIMING MATTERS</Eyebrow>
-		<h2>The obligations arrive on legislated dates, not forecast ones.</h2>
-		<ul class="demo-dates">
-			{obligations.map((o) => (
-				<li class={`demo-date${o.past ? ' demo-date--past' : ''}`}>
-					<span class="demo-date-when">{o.date}</span>
-					<span class="demo-date-what">{o.what}</span>
-				</li>
-			))}
-		</ul>
-		<p class="demo-note demo-note--tight">
-			An architecture cannot be retrofitted into a model that has already been trained. An
-			institution that begins the architecture question after the date is not late by a quarter;
-			it is late by a training cycle.
-		</p>
-	</section>
+	{/* WHY THE TIMING MATTERS left 2026-12-14 (C-07): legislated dates on the ML-team replay
+	    page, and its closing lines were verbatim on /manifesto, whose "The clocks" keeps them. */}
 
 	<section class="section container">
 		<Eyebrow>THREE WAYS ON</Eyebrow>
 		<h2>Start with the problem already on the table.</h2>
+		{/* Pre-book first since 2026-12-14: it is the site's one call to action for ML teams. */}
 		<div class="demo-ctas">
+			<article class="demo-cta">
+				<h3>{PREBOOK.heading}</h3>
+				<p>{PREBOOK.what}</p>
+				<a class="demo-cta-link" href={PREBOOK.href}>{PREBOOK.cta}</a>
+			</article>
 			<article class="demo-cta">
 				<h3>Run the falsification specification</h3>
 				<p>
@@ -427,11 +457,6 @@ const trail = [{ label: 'Home', href: '/' }, { label: 'The black box' }];
 					infrastructure, with nothing reaching us.
 				</p>
 				<a class="demo-cta-link" href="/contact?intent=other#other">Ask for access</a>
-			</article>
-			<article class="demo-cta">
-				<h3>{PREBOOK.heading}</h3>
-				<p>{PREBOOK.what}</p>
-				<a class="demo-cta-link" href={PREBOOK.href}>{PREBOOK.cta}</a>
 			</article>
 		</div>
 	</section>
@@ -526,20 +551,20 @@ const trail = [{ label: 'Home', href: '/' }, { label: 'The black box' }];
 	.demo-half--structural { border-color: color-mix(in srgb, var(--chart-ormas) 40%, transparent); }
 	.demo-half--structural .demo-half-state { color: var(--chart-ormas); font-weight: 700; }
 
-	.demo-readers, .demo-limits {
+	.demo-limits {
 		list-style: none;
 		padding: 0;
 		margin: var(--space-lg) 0 0;
 		max-width: 76ch;
 	}
-	.demo-readers li, .demo-limits li {
+	.demo-limits li {
 		padding: var(--space-md) 0;
 		border-bottom: 1px solid var(--border-hairline);
 		font-size: var(--text-small);
 		line-height: var(--lh-body);
 		color: var(--text-secondary);
 	}
-	.demo-readers li strong, .demo-limits li strong { color: var(--text-primary); }
+	.demo-limits li strong { color: var(--text-primary); }
 
 	/* The open half carries no accent: identical weight to its neighbour is the
 	   point, and only the state chip distinguishes them. */
@@ -564,22 +589,31 @@ const trail = [{ label: 'Home', href: '/' }, { label: 'The black box' }];
 
 	.demo-objections { margin-top: var(--space-lg); }
 
-	.demo-dates { list-style: none; padding: 0; margin: var(--space-lg) 0 0; }
-	.demo-date {
-		display: grid;
-		grid-template-columns: 11rem 1fr;
-		gap: var(--space-md);
-		padding: var(--space-sm) 0;
+	/* The outcome is the page's answer, so it reads in the primary colour. */
+	.demo-outcome { color: var(--text-primary); }
+
+	/* The transcript is closed by default: it is in the DOM for crawlers and screen readers
+	   (WCAG 1.2.1 for the audio) without adding a screen of prose under the console. */
+	.demo-transcript {
+		max-width: 68ch;
+		margin-top: var(--space-lg);
+		border-top: 1px solid var(--border-hairline);
 		border-bottom: 1px solid var(--border-hairline);
+		padding: var(--space-md) 0;
+	}
+	.demo-transcript summary {
+		cursor: pointer;
 		font-size: var(--text-small);
-	}
-	.demo-date-when {
-		font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-		color: var(--text-primary);
 		font-weight: 600;
+		color: var(--text-primary);
 	}
-	.demo-date-what { color: var(--text-secondary); }
-	.demo-date--past .demo-date-when { color: var(--text-muted); }
+	.demo-transcript p {
+		margin: var(--space-sm) 0 0;
+		font-size: var(--text-small);
+		line-height: var(--lh-body);
+		color: var(--text-secondary);
+	}
+	.demo-transcript p.demo-transcript-note { color: var(--text-muted); font-style: italic; }
 
 	.demo-ctas {
 		display: grid;
@@ -609,7 +643,4 @@ const trail = [{ label: 'Home', href: '/' }, { label: 'The black box' }];
 		line-height: var(--lh-body);
 	}
 
-	@media (max-width: 600px) {
-		.demo-date { grid-template-columns: 1fr; gap: 2px; }
-	}
 </style>

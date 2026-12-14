@@ -187,7 +187,9 @@ const HOOK_CLIPS = ['hinton', 'coxon', 'musk'];
 	</div>
 
 	<div class="dt-curtain" data-dt-curtain hidden aria-hidden="true">
-		<p class="dt-curtain-note" data-dt-curtain-note hidden>Loading the narration…</p>
+		{/* The words come from CSS (::before), not the HTML, so a crawler that runs no JS never
+		    reads a loading notice as the page (2026-12-14, G-02). director.ts only toggles it. */}
+		<p class="dt-curtain-note" data-dt-curtain-note hidden></p>
 	</div>
 
 	<section class="dt-end" data-dt-end hidden aria-labelledby="dt-end-title">
@@ -544,6 +546,7 @@ const HOOK_CLIPS = ['hinton', 'coxon', 'musk'];
 		color: var(--dt-dim);
 		animation: dt-breathe 1.6s ease-in-out infinite;
 	}
+	.dt-curtain-note::before { content: 'Loading the narration…'; }
 	.dt-vignette {
 		position: fixed;
 		inset: 0;

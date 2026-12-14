@@ -111,18 +111,25 @@ const SCENARIOS = [
 	    tight. .rp-plain still renders everywhere else the component is used. */}
 	{app && (
 		<div class="rp-orient">
-			<p class="rp-orient-line">
+			{/* THE LEAD IS THE PAGE'S H1 (2026-12-14, SEO audit C-03/T-02). /black-box had no
+			    H1, so crawlers and chunkers opened the page on console chrome. The lead was
+			    already the first visible text; it is now marked up as what it is, and the two
+			    parts sit inline so the stripe looks as it did. App mode only: the embeds on /
+			    and /technology sit under those pages' own H1s. */}
+			<div class="rp-orient-line">
 				{/* The {' '} are load-bearing. Astro drops the whitespace at an element→text line
 				    boundary, so `…sealed network</b>` followed by `on the left` on the next line
 				    rendered as "sealed networkon the left". A margin on the element papers over
 				    the gap visually but leaves the word joined for a screen reader and for
 				    select-and-copy, so the space is a real space. */}
-				<strong>Two neural networks, the same data, the same damage.</strong>{' '}
-				<b class="rp-orient-open">ORMAS</b>, on the right, names which parts broke — two
-				steps later — and repairs itself. The <b class="rp-orient-sealed">sealed network</b>{' '}
-				on the left cannot say anything about it, and never will. Every figure is read
-				from one archived training run.
-			</p>
+				<h1 class="rp-orient-title">Two neural networks, the same data, the same damage.</h1>{' '}
+				<p class="rp-orient-body">
+					<b class="rp-orient-open">ORMAS</b>, on the right, names which parts broke — two
+					steps later — and repairs itself. The <b class="rp-orient-sealed">sealed network</b>{' '}
+					on the left cannot say anything about it, and never will. Every figure is read
+					from one archived training run.
+				</p>
+			</div>
 		</div>
 	)}
 
@@ -153,7 +160,9 @@ const SCENARIOS = [
 					>{s.label}</button>
 				))}
 			</div>
-			<p class="rp-appbar-run" data-conditions-app>Loading the archived run…</p>
+			{/* Empty in the HTML: the island writes the run's conditions, or the loading and
+			    failure notices, so a crawler that runs no JS never reads those as the page. */}
+			<p class="rp-appbar-run" data-conditions-app></p>
 		</header>
 	)}
 
@@ -204,7 +213,7 @@ const SCENARIOS = [
 				<p class="rp-title" data-title>—</p>
 			)}
 		</div>
-		<p class="rp-run" data-conditions>Loading the archived run…</p>
+		<p class="rp-run" data-conditions></p>
 	</header>
 
 	{/* PLAIN LANGUAGE, FIRST. Everything else in this component is written for somebody who
@@ -212,15 +221,13 @@ const SCENARIOS = [
 	    instrumentation and no reason to press anything, which is what was reported. Two
 	    sentences, no jargon, above the diagram rather than below it. */}
 	{/* Shown only when the run cannot be fetched. Static markup with no display rule of its
-	    own, so reset.css's [hidden] governs it. */}
+	    own, so reset.css's [hidden] governs it. The elements stay static for the scoped
+	    styles, but their words are written by setFailed(): in the HTML they were the most
+	    quotable sentence on the replay for any crawler that runs no JS (2026-12-14, G-02). */}
 	<div class="rp-failed" data-failed hidden role="alert">
-		<p class="rp-failed-title">The archived run did not load.</p>
-		<p class="rp-failed-body">
-			Every figure on this screen is read from a file in the experiment archive, and that
-			file did not arrive. Nothing here is computed in the browser, so there is nothing to
-			show until it does.
-		</p>
-		<button type="button" class="rp-btn rp-btn--primary" data-retry>Try again</button>
+		<p class="rp-failed-title" data-failed-title></p>
+		<p class="rp-failed-body" data-failed-body></p>
+		<button type="button" class="rp-btn rp-btn--primary" data-retry></button>
 	</div>
 
 	{/* Non-app only — in app mode the orientation stripe above the product bar carries this. */}
@@ -281,7 +288,9 @@ const SCENARIOS = [
 				<span data-guide-count></span><span data-guide-where></span>
 				<span class="rp-guide-live" data-guide-live></span>
 			</p>
-			<h4 class="rp-guide-title" data-guide-title></h4>
+			{/* A popover caption, not document structure, and empty until the guide opens: a
+			    <p>, so the static HTML carries no empty heading (2026-12-14, T-14). */}
+			<p class="rp-guide-title" data-guide-title></p>
 			<p class="rp-guide-body" data-guide-body></p>
 		</div>
 		<div class="rp-guide-foot">
@@ -1067,6 +1076,15 @@ const SCENARIOS = [
 			if (appRun) appRun.textContent = msg;
 			const box = root.querySelector('[data-failed]');
 			if (box) (box as HTMLElement).hidden = !on;
+			if (on) {
+				const set = (sel: string, text: string) => {
+					const el = root.querySelector(sel);
+					if (el) el.textContent = text;
+				};
+				set('[data-failed-title]', 'The archived run did not load.');
+				set('[data-failed-body]', 'Every figure on this screen is read from a file in the experiment archive, and that file did not arrive. Nothing here is computed in the browser, so there is nothing to show until it does.');
+				set('[data-retry]', 'Try again');
+			}
 			if (on) root.dispatchEvent(new CustomEvent('replay:failed', { detail: { reason } }));
 		}
 
@@ -2171,7 +2189,14 @@ const SCENARIOS = [
 		line-height: 1.5;
 		color: var(--fg-mid);
 	}
-	.rp-orient-line strong {
+	/* The H1 and the sentence after it read as one line, as the <strong> lead did. The H1
+	   takes none of the site's display type: this is a console stripe, not a banner. */
+	.rp-orient-title,
+	.rp-orient-body { display: inline; margin: 0; }
+	.rp-orient-title {
+		font-family: inherit;
+		line-height: inherit;
+		letter-spacing: normal;
 		color: var(--fg);
 		font-weight: 700;
 		font-size: 15px;
@@ -2403,7 +2428,7 @@ const SCENARIOS = [
 		color: var(--chart-ormas);
 		margin: 0 0 3px;
 	}
-	.rp-guide-title { margin: 0 0 4px; font-size: var(--text-body); line-height: 1.25; }
+	.rp-guide-title { margin: 0 0 4px; font-size: var(--text-body); line-height: 1.25; font-weight: 700; }
 	.rp-guide-body {
 		margin: 0;
 		font-size: var(--text-small);

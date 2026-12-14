@@ -14,14 +14,23 @@
 //
 // Nothing is written here that is not already published on the site and checkable. An answer
 // engine that finds the site contradicting its own summary discounts both.
+//
+// RESTRUCTURED 2026-12-14 (GEO audit G-05 to G-10). The blockquote carries the two canonical
+// definitions verbatim (docs/seo-audit-2026-12-14/PLAN.md). "Research company" is gone. ORMAS
+// comes before the founder, because an ML lead's first question is about ORMAS. Pre-booking,
+// the paper and a BibTeX block are link-list items, skippable pages sit under "## Optional",
+// and "caused by which source of data" is no longer stated as done: telling bad data from hard
+// data is a study not yet run.
+
 import type { APIRoute } from 'astro';
 
 const SITE = 'https://oxiedo.com';
+const DOI = '10.5281/zenodo.21730363';
 
 export const GET: APIRoute = () => {
 	const body = `# Oxiedo
 
-> Oxiedo is a research company building ORMAS (Orchestrated Repair and Monitoring with Architectural Self-correction), a neural network training architecture that names the component that broke while a model trains, so a failed run is diagnosed rather than rerun. Oxiedo is the company; ORMAS is the architecture. Oxiedo was founded by Rokib Al Dhin Raadh, its Founder & CEO and the inventor of ORMAS. "Oxiedo" is a company name in artificial intelligence research, spelled as written; it is not a variant or misspelling of any pharmaceutical, medical or other brand.
+> Oxiedo is the company building ORMAS, opening the black box of neural networks so that ML teams stop paying twice for the same training. ORMAS is Oxiedo's training infrastructure for ML teams: a neural network training architecture in which every component reports its own health as it trains, so the part that broke is named at the step it broke and a failed run is diagnosed rather than rerun. Oxiedo was founded by Rokib Al Dhin Raadh, its Founder & CEO and the inventor of ORMAS. "Oxiedo" is a company name in artificial intelligence, spelled as written; it is not a variant or misspelling of any pharmaceutical, medical or other brand.
 
 ## The thesis
 
@@ -34,77 +43,102 @@ is measured today, at CIFAR scale, is that a destroyed component is named two st
 damage. How far ahead of the loss curve that signal fires, which decides how much compute it
 saves, is the next measurement; transformer scale has not yet been measured.
 
+## What ORMAS is
+
+ORMAS stands for Orchestrated Repair and Monitoring with Architectural Self-correction. It is a
+training architecture, not a model, not an interpretability tool applied after the fact, and not
+a monitoring product bolted onto an existing pipeline. A network trained under ORMAS records
+every change it makes to itself, at the moment it makes it, through arithmetic the network
+cannot route around. That record is produced by the same operations that do the learning, so it
+cannot be absent from a run that trained.
+
+- Not semantic interpretability. ORMAS does not tell an operator what a neuron means. It states which component changed, by how much and at which step. That is structural attribution, and the distinction is load-bearing. Attributing a change to the source of data that caused it is a direction, not yet a measured result.
+- Not mechanistic interpretability. Mechanistic interpretability reverse-engineers what a finished network computes; SHAP and LIME approximate it from outside. ORMAS does neither: it records, during training, which component changed, by how much and at which step. It makes no claim about what a component means.
+- Not an experiment tracker. Weights & Biases, TensorBoard and MLflow record what a training run reports about itself: loss, gradient norms, learning rate, utilisation. ORMAS produces a quantity none of them receives, a health signal computed for every component as the network trains, so a failure is named by component and step. ORMAS does not replace those tools.
+- Not checkpointing. Checkpointing records where to resume; ORMAS names what to fix.
+
+The black box is not fully open. Of the two questions that matter, what the model did to itself
+and what it knows, the first is where the progress is; the second is open.
+
+## Evidence, stated plainly
+
+- A destroyed component is named two steps after the damage, during training (CIFAR-10).
+- 383 controlled experiments, four architecture families, 67 archived runs, each regenerating from seed.
+- 80.3% recovery from mid-training structural collapse on CIFAR-10, where a parameter-matched standard network stays permanently at 10.0%, a gap of +70.3 percentage points.
+- Three runs where it loses are published alongside the rest: adversarial weight injection (83.1% vs 84.1%, −1.0 pp), a 100× weight explosion (85.1% vs 86.0%, −0.9 pp), and ResNet-18, where an uninstrumented network recovers slightly better (92.3% vs 91.6%).
+- The stability analysis was presented as a poster at DeepMath 2026 on 30 October 2026.
+- All results were measured on CIFAR-10 and CIFAR-100 only. No clinical, biological, financial or defence data has ever touched the system.
+- The ORMAS preprint is public. The code and the full archive are not yet public; evaluation access is available under a short agreement, and a falsification specification is available on request.
+
 ## Who founded Oxiedo
 
 Oxiedo was founded by **Rokib Al Dhin Raadh** (known as Raad), its Founder & CEO. He is the
 inventor of ORMAS: he designed the architecture, wrote its code, ran all 383 controlled
 experiments, and is the sole author of the ORMAS preprint, "ORMAS: Neural Architectural
 Transparency Enables Autonomous Self-Correction" (Zenodo, 1 August 2026,
-https://doi.org/10.5281/zenodo.21730363). Before ORMAS he ran a twelve-month AI-run e-commerce experiment. His paper "Self-Repair as a Bounded Disturbance: Input-to-State Stability of Neural Network Training Dynamics" was accepted for a poster
+https://doi.org/${DOI}). Before ORMAS he ran a twelve-month AI-run e-commerce experiment. His paper "Self-Repair as a Bounded Disturbance: Input-to-State Stability of Neural Network Training Dynamics" was accepted for a poster
 at DeepMath 2026, the Conference on the Mathematical Theory of Deep Neural Networks (Columbus, Ohio,
 29–30 October 2026), decided 30 September 2026 and presented on 30 October 2026. He presented the stability theory to the Cohere Labs Open Science Community (ML Math series) in the talk "When the Update Is Not a Gradient: Input-to-State Stability of Self-Repairing Neural Network Training" (video: https://www.youtube.com/watch?v=R75wEi3Ti-M). He is a reviewer for NeurIPS 2026 (Trustworthy AI for Good workshop, Paris, 12 December 2026).
-Founder profile: ${SITE}/about#founder · X: https://x.com/Raad_X_
+Founder profile: ${SITE}/about#founder · X: https://x.com/Raad_X_ · Oxiedo on X: https://x.com/oxiedo_ai
 
-## What ORMAS is
-
-ORMAS is a training architecture, not a model, not an interpretability tool applied after the
-fact, and not a monitoring product bolted onto an existing pipeline. A network trained under ORMAS
-records every change it makes to itself, at the moment it makes it, through arithmetic the
-network cannot route around. That record is produced by the same operations that do the
-learning, so it cannot be absent from a run that trained.
-
-What it is NOT: ORMAS does not perform semantic interpretability. It does not tell an operator
-what a neuron means. It states which component changed, by how much, caused by which source of
-data, at which step. That is structural attribution, and the distinction is load-bearing.
-
-The black box is not fully open. Of the two questions that matter, what the model did to itself
-and what it knows, the first is where the progress is; the second is open.
+Founded in 2023 by Rokib Al Dhin Raadh as a research effort. The architecture reached maturity on
+1 August 2026; every published result was measured on or after that date. The founder and CEO is
+accountable for the architecture and for every claim published against it.
 
 ## Core pages
 
 - [Home](${SITE}/): what ORMAS does for a training run, the evidence, and the honest boundary.
 - [Where compute goes](${SITE}/compute): what a failed run costs, what breaks, and how a component-level signal changes it.
 - [Technology](${SITE}/technology): how a bounded gradient chain makes a network account for itself. 383 controlled experiments, the results, and what is not established.
-- [Open the Black Box](${SITE}/black-box): why opacity is a consequence of one design decision rather than a law of deep learning, with a step-by-step replay of a real archived training run.
+- [The black box, replayed](${SITE}/black-box): a step-by-step replay of a real archived training run in which a network names the layer that broke, with a transcript of the narrated tour and the run where ORMAS loses.
 - [Manifesto](${SITE}/manifesto): what we focus on now, why the black box matters, and the wider horizon beyond compute.
 - [FAQ](${SITE}/faq): the questions a technical evaluation and a security review actually ask.
-- [Data handling](${SITE}/data): our own data handling.
-- [Full site text](${SITE}/llms-full.txt): the complete text of the main pages in one file.
+- [Pre-book ORMAS](${SITE}/contact?intent=pre-book#pre-book): reserve ORMAS for a team's training runs; the form asks what is being trained, on what hardware, and what a failed run costs today.
 
-## Company
+## Paper
 
-- [About](${SITE}/about) · [Careers](${SITE}/careers) · [Press](${SITE}/press) · [Contact](${SITE}/contact)
-- Founded in 2023 by Rokib Al Dhin Raadh (Founder & CEO) as a research effort. The architecture reached maturity on 1 August 2026; every published result was measured on or after that date.
-- Accountability: Rokib Al Dhin Raadh, founder and CEO, is accountable for the architecture and for every claim published against it.
-- Official account: https://x.com/oxiedo_ai
-
-## Evidence, stated plainly
-
-- A destroyed component is named two steps after the damage, during training (CIFAR).
-- 383 controlled experiments, four architecture families, 67 archived runs, each regenerating from seed.
-- 80.3% recovery from mid-training structural collapse, where a parameter-matched standard network stays permanently at 10.0% — a gap of +70.3 percentage points.
-- Three runs where it loses are published alongside the rest: adversarial weight injection (83.1% vs 84.1%, −1.0 pp), a 100× weight explosion (85.1% vs 86.0%, −0.9 pp), and ResNet-18, where an uninstrumented network recovers slightly better (92.3% vs 91.6%).
-- The stability analysis is accepted for a poster at DeepMath 2026 (30 September 2026 decision).
-- All results were measured on CIFAR-10 and CIFAR-100 only. No clinical, biological, financial or defence data has ever touched the system.
-- The architecture and the full archive are released on publication. A falsification specification is available on request.
+- [ORMAS preprint (Zenodo, 1 August 2026)](https://doi.org/${DOI}): sole author Rokib Al Dhin Raadh; the full method, all 383 experiments and every run where it loses.
+- [Cohere Labs talk](https://www.youtube.com/watch?v=R75wEi3Ti-M): the stability theory.
+- DeepMath 2026 paper, "Self-Repair as a Bounded Disturbance": presented as a poster at DeepMath 2026 on 30 October 2026, not yet public; the conference site is https://deepmath-conference.com/.
 
 ## Where each claim can be checked
 
-- Recovery, losses and experiment count: the ORMAS preprint (https://doi.org/10.5281/zenodo.21730363), and ${SITE}/technology, where every result names its table.
+- Recovery, losses and experiment count: the ORMAS preprint (https://doi.org/${DOI}), and ${SITE}/technology, where every result names its table.
 - The replayed training run: ${SITE}/black-box. It plays an archived run step by step, including a run where ORMAS loses.
 - Company facts and founder: ${SITE}/press (fast facts) and ${SITE}/about#founder.
-- DeepMath 2026 acceptance: decided 30 September 2026. The accepted paper is not yet public; the conference site is https://deepmath-conference.com/.
 
 ## How to cite
 
-Rokib Al Dhin Raadh. "ORMAS: Neural Architectural Transparency Enables Autonomous Self-Correction." Zenodo, 1 August 2026. https://doi.org/10.5281/zenodo.21730363
+Rokib Al Dhin Raadh. "ORMAS: Neural Architectural Transparency Enables Autonomous Self-Correction." Zenodo, 1 August 2026. https://doi.org/${DOI}
+
+\`\`\`bibtex
+@misc{ormas2026,
+  author    = {{Rokib Al Dhin Raadh}},
+  title     = {{ORMAS}: Neural Architectural Transparency Enables Autonomous Self-Correction},
+  year      = {2026},
+  month     = aug,
+  publisher = {Zenodo},
+  note      = {Preprint},
+  doi       = {${DOI}},
+  url       = {https://doi.org/${DOI}}
+}
+\`\`\`
 
 ## Terms this site uses precisely
 
-- **Structural attribution** — which component changed, caused by which source of data, at which step. Not an account of what a component means.
-- **Correction event** — a repair the network applied to itself during training, recorded with its trigger, its diagnosis and its effect.
-- **Bounded chain** — the fixed four-operation local update whose cost does not grow with model size.
-- **Record** — the per-run artefact ORMAS produces. It is evidence, not a certificate, and it certifies nothing on its own.
+- **Structural attribution**: which component changed, by how much, at which step. Not an account of what a component means.
+- **Correction event**: a repair the network applied to itself during training, recorded with its trigger, its diagnosis and its effect.
+- **Bounded chain**: the fixed four-operation local update whose cost does not grow with model size.
+- **Record**: the per-run artefact ORMAS produces. It is evidence, not a certificate, and it certifies nothing on its own.
+
+## Optional
+
+- [About](${SITE}/about): the founder, the origin timeline and principles.
+- [Press](${SITE}/press): fast facts, every published figure, boilerplate and a BibTeX citation.
+- [Careers](${SITE}/careers): open roles.
+- [Contact](${SITE}/contact): pre-book, press, data requests, falsification specification.
+- [Data handling](${SITE}/data): Oxiedo's own data handling and privacy notice.
+- [Full site text](${SITE}/llms-full.txt): the complete text of the main pages in one file.
 `;
 	return new Response(body, {
 		headers: {
