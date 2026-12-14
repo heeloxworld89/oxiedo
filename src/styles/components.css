@@ -9123,7 +9123,8 @@ main > section:last-child.band--dark {
 	font-weight: 700;
 	font-size: 1.0625rem;
 	color: var(--accent-dark);
-	white-space: nowrap;
+	line-height: 1.35;
+	overflow-wrap: anywhere;
 }
 
 .ab-timeline h3 {
@@ -9141,13 +9142,14 @@ main > section:last-child.band--dark {
 	max-width: 68ch;
 }
 
-/* 8rem fitted "2023" and "Now" but not "30 September 2026", which ran straight into its own
-   title (fixed 2026-12-14). 12rem holds the longest date in the mono face with room to spare. */
+/* A fixed column with a nowrap date let "30 September 2026" run into its own title whenever the
+   mono face rendered wider than planned (fallback font, browser zoom). The date now wraps inside
+   its column ("30 September" / "2026") and the gap keeps it clear of the title at any width. */
 @media (min-width: 760px) {
 	.ab-timeline li {
-		grid-template-columns: 12rem minmax(0, 1fr);
-		gap: var(--space-xl);
-		align-items: baseline;
+		grid-template-columns: minmax(0, 9.5rem) minmax(0, 1fr);
+		column-gap: clamp(2rem, 4vw, 4rem);
+		align-items: start;
 	}
 }
 
