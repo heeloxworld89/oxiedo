@@ -1,0 +1,359 @@
+---
+// WHERE TRAINING COMPUTE GOES. Written 2026-12-14.
+//
+// The long-form case for the compute thesis, rebuilt from the AI Training market page
+// (data/markets.ts `ai-training`). The market template (sectors/[id].astro) still reads the same
+// entry, so the shared text is edited there, once, and this page adds only what has to differ:
+//
+//   · No sector framing and no market navigation. This is the one problem the site leads with,
+//     not one of five.
+//   · No feature names. The capability is described as what it is: a per-component health
+//     signal, and the record it writes.
+//   · The compute saving is the AIM, never a result. What is measured is that a destroyed
+//     component is named two steps after the damage, on CIFAR. How far ahead of the loss curve
+//     the signal fires, which is what decides how much compute is saved, is the next measurement
+//     (8.4 GPU-hours on /technology, not yet run). The boundary block near the top says so
+//     before anything else on the page can be read as a claim.
+//   · The market illustration (SectorGraphic) is deliberately not used: it draws a gap between
+//     the alarm and the loss spike, which on this page would read as a measured lead time.
+import Page from '../layouts/Page.astro';
+import PageBanner from '../components/PageBanner.astro';
+import GetInTouch from '../components/GetInTouch.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import Button from '../components/Button.astro';
+import { markets } from '../data/markets';
+import '../styles/compute.css';
+
+const m = markets['ai-training'];
+const headline = m.evidence[0];
+const question = 'Is this run failing, and where?';
+
+const trail = [{ label: 'Home', href: '/' }, { label: 'Compute' }];
+
+// What a team running the architecture gets, without a product name on any of it. Each line is
+// already stated elsewhere on the site (/technology, /black-box, the market text above).
+const gets = [
+	{
+		title: 'A health signal for every component',
+		body: 'Emitted at every step as a byproduct of the arithmetic, measured against that component\'s own baseline. An alarm names the component, the diagnosis, the step and the magnitude, rather than the run.',
+	},
+	{
+		title: 'The record',
+		body: 'Every event and every correction with its component, diagnosis, step, magnitude and declared ceiling, written during training rather than reconstructed afterwards. Exported as JSONL, a webhook, or into the experiment tracker already in place.',
+	},
+	{
+		title: 'Read-only by default',
+		body: 'Full diagnostics with corrections switched off, so the first engagement modifies nothing. Repair inside a declared limit is a separate decision, taken later, if at all.',
+	},
+	{
+		title: 'One line around the training loop',
+		body: 'A context manager or callback, never a required base class. It runs inside the team\'s own environment, with nothing sent out.',
+	},
+];
+
+const toc = [
+	{ id: 'situation', label: 'Where training stands' },
+	{ id: 'evidence', label: 'What it costs' },
+	{ id: 'failures', label: 'What breaks' },
+	{ id: 'incumbents', label: 'What is used today' },
+	{ id: 'mechanism', label: 'What ORMAS does' },
+	{ id: 'gets', label: 'What a team gets' },
+	{ id: 'objections', label: 'The objections' },
+	{ id: 'buyer', label: 'Who buys it' },
+	{ id: 'internal', label: 'Making the case' },
+	{ id: 'proof', label: 'What can be shown' },
+	{ id: 'limits', label: 'What we do not claim' },
+];
+---
+
+<Page
+	title="Training compute: runs that fail where nobody can see"
+	description="A broken training run is fixed today by a rerun. ORMAS names the failing component two steps after the damage, on CIFAR. What is measured, and what is next."
+	trail={trail}
+>
+	<PageBanner eyebrow="WHERE TRAINING COMPUTE GOES" title="Training runs that fail where nobody can see." trail={trail} />
+
+	<section class="section-tight container reveal">
+		<dl class="mk-summary">
+			<div class="mk-summary-cell">
+				<dt>The question</dt>
+				<dd>{question}</dd>
+			</div>
+			<div class="mk-summary-cell">
+				<dt>What forces it</dt>
+				<dd>No regulator. The compute budget the failed run came out of.</dd>
+			</div>
+			<div class="mk-summary-cell mk-summary-cell--figure">
+				<dt>The number</dt>
+				<dd>
+					<span class="mk-summary-figure tabular">{headline.figure}</span>
+					<span class="mk-summary-unit">{headline.unit}</span>
+					<span class="mk-summary-note">{headline.note}</span>
+				</dd>
+			</div>
+		</dl>
+	</section>
+
+	<section class="section-tight container">
+		<div class="mk-intro">
+			<div>
+				<p class="mk-question">{question}</p>
+				<p class="mk-thesis">{m.thesis}</p>
+			</div>
+			<div class="mk-reframe">
+				<p class="mk-reframe-claim">{m.reframe.claim}</p>
+				<p class="mk-reframe-body">{m.reframe.body}</p>
+			</div>
+		</div>
+	</section>
+
+	{/* THE BOUNDARY, before the argument. The whole page is a case for saving compute, and the
+	    saving itself is not yet measured; a reader should meet that fact here, not at the end. */}
+	<section class="section-tight container" aria-labelledby="cp-boundary-title">
+		<div class="cp-boundary">
+			<h2 class="cp-boundary-title" id="cp-boundary-title">What is measured, and what is next</h2>
+			<div class="cp-boundary-grid">
+				<div class="cp-boundary-cell">
+					<p class="cp-boundary-label">Measured</p>
+					<p class="cp-boundary-body">
+						Two components destroyed mid-run, both named two steps after the damage: component,
+						diagnosis, step and magnitude, in an archived run on CIFAR that regenerates from its seed.
+					</p>
+				</div>
+				<div class="cp-boundary-cell cp-boundary-cell--next">
+					<p class="cp-boundary-label">Next</p>
+					<p class="cp-boundary-body">
+						How far ahead of a visible move in the loss curve that signal fires. The lead time decides
+						how much compute a run saves, so the saving is stated here as the aim, not as a result. It
+						is the next measurement, sized at 8.4 GPU-hours and not yet run; transformer scale follows it.
+					</p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<div class="section container detail-layout">
+		<aside class="detail-rail">
+			<nav class="feature-toc" aria-label="On this page">
+				<p class="detail-rail-label">ON THIS PAGE</p>
+				<ol>
+					{toc.map((t, i) => (
+						<li>
+							<a href={`#${t.id}`}>
+								<span class="feature-toc-index tabular">{String(i + 1).padStart(2, '0')}</span>
+								{t.label}
+							</a>
+						</li>
+					))}
+				</ol>
+			</nav>
+		</aside>
+
+		<div class="detail-main">
+			<section class="mk-section" id="situation">
+				<Eyebrow>WHERE TRAINING STANDS</Eyebrow>
+				<div class="mk-prose">
+					{m.situation.map((para) => <p>{para}</p>)}
+				</div>
+			</section>
+
+			<section class="mk-section" id="evidence">
+				<Eyebrow>WHAT IT COSTS</Eyebrow>
+				<h2 class="section-title">The numbers large training runs already publish about themselves.</h2>
+				<div class="mk-evidence">
+					{m.evidence.map((e) => (
+						<div class="mk-evidence-item">
+							<p class="mk-evidence-figure tabular">{e.figure}</p>
+							<p class="mk-evidence-unit">{e.unit}</p>
+							<p class="mk-evidence-note">{e.note}</p>
+						</div>
+					))}
+				</div>
+			</section>
+
+			<section class="mk-section" id="failures">
+				<Eyebrow>WHAT BREAKS</Eyebrow>
+				<h2 class="section-title">Four things that go wrong, and why none of them is a tooling problem.</h2>
+				<ol class="mk-list">
+					{m.failures.map((f, i) => (
+						<li class="mk-list-item">
+							<span class="mk-list-index tabular">{String(i + 1).padStart(2, '0')}</span>
+							<div>
+								<h3>{f.title}</h3>
+								<p>{f.body}</p>
+							</div>
+						</li>
+					))}
+				</ol>
+			</section>
+
+			<section class="mk-section" id="incumbents">
+				<Eyebrow>WHAT IS USED TODAY</Eyebrow>
+				<h2 class="section-title">The current answers, and what each one genuinely does.</h2>
+				<p class="mk-section-lede">
+					These are not strawmen. Each is used because it works at the job it was built for. The
+					question is what remains unanswered afterwards.
+				</p>
+				<div class="mk-incumbents">
+					{m.incumbents.map((c) => (
+						<div class="mk-incumbent">
+							<h3>{c.title}</h3>
+							<p>{c.body}</p>
+						</div>
+					))}
+				</div>
+			</section>
+
+			<section class="mk-section mk-section--lit" id="mechanism">
+				<Eyebrow>WHAT ORMAS DOES</Eyebrow>
+				<h2 class="section-title">A health signal for every component, at every step, while the run is still recoverable.</h2>
+				<ol class="mk-list">
+					{m.mechanism.map((x, i) => (
+						<li class="mk-list-item">
+							<span class="mk-list-index tabular">{String(i + 1).padStart(2, '0')}</span>
+							<div>
+								<h3>{x.title}</h3>
+								<p>{x.body}</p>
+							</div>
+						</li>
+					))}
+				</ol>
+			</section>
+
+			<section class="mk-section" id="gets">
+				<Eyebrow>WHAT A TEAM GETS</Eyebrow>
+				<h2 class="section-title">One capability, described as what it does.</h2>
+				<p class="mk-section-lede">
+					The aim is that a run which breaks is diagnosed by component instead of rewound and rerun,
+					so a rollback is sized by the steps that did the harm rather than by the checkpoint interval.
+					Whether that means hundreds of steps instead of thousands on a large run depends on the lead
+					time above, which is the next measurement.
+				</p>
+				<ul class="cp-gets">
+					{gets.map((g, i) => (
+						<li class="cp-gets-item">
+							<span class="cp-gets-index tabular">{String(i + 1).padStart(2, '0')}</span>
+							<h3 class="cp-gets-title">{g.title}</h3>
+							<p class="cp-gets-body">{g.body}</p>
+						</li>
+					))}
+				</ul>
+			</section>
+
+			<section class="mk-section" id="objections">
+				<Eyebrow>THE OBJECTIONS</Eyebrow>
+				<h2 class="section-title">Four objections, answered before they are raised.</h2>
+				<p class="mk-section-lede">
+					A repeated objection is a gap in what we have explained, not a nuisance. These are the
+					four we expect from an ML team, in the words an ML lead actually uses.
+				</p>
+				<div class="mk-objections">
+					{m.objections.map((o, i) => (
+						<div class="mk-objection">
+							<p class="mk-objection-q">
+								<span class="mk-objection-mark tabular">{String(i + 1).padStart(2, '0')}</span>
+								{o.q}
+							</p>
+							<p class="mk-objection-a">{o.a}</p>
+						</div>
+					))}
+				</div>
+			</section>
+
+			<section class="mk-section" id="buyer">
+				<Eyebrow>WHO BUYS IT</Eyebrow>
+				<h2 class="section-title">{m.buyer.title}</h2>
+				<dl class="mk-buyer">
+					<div><dt>Sits in</dt><dd>{m.buyer.sits}</dd></div>
+					<div><dt>Budget</dt><dd>{m.buyer.budget}</dd></div>
+					<div><dt>Trigger</dt><dd>{m.buyer.trigger}</dd></div>
+				</dl>
+				<blockquote class="mk-quote">
+					<p>{m.buyer.quote}</p>
+					<cite>{m.buyer.title}</cite>
+				</blockquote>
+			</section>
+
+			<section class="mk-section mk-section--lit" id="internal">
+				<Eyebrow>MAKING THE CASE</Eyebrow>
+				<h2 class="section-title">Nobody signs this alone.</h2>
+				<p class="mk-section-lede">
+					Nothing at this size is bought by one person. These are the lines for the other four,
+					in the terms each of them is actually measured on.
+				</p>
+				<div class="mk-internal">
+					{m.internalCase.map((c) => (
+						<div class="mk-internal-item">
+							<p class="mk-internal-role">{c.role}</p>
+							<p class="mk-internal-needs">{c.needs}</p>
+							<p class="mk-internal-line">{c.line}</p>
+						</div>
+					))}
+				</div>
+			</section>
+
+			<section class="mk-section" id="proof">
+				<Eyebrow>WHAT CAN BE SHOWN</Eyebrow>
+				<h2 class="section-title">What an evaluation can see before any contract.</h2>
+				<p class="mk-section-lede">
+					What we can put in front of an evaluation is the following, and most of it needs no
+					contract first.
+				</p>
+				<ul class="mk-proof">
+					{m.proof.map((x) => <li>{x}</li>)}
+				</ul>
+
+				<p class="mk-proof-replay">
+					The first two of those are on the page now, from an archived run:
+					<a href={`/black-box?scenario=${m.replayScenario ?? 'dead-layer-lesion'}`}>the alarm output and
+					the record it writes</a>, with the run identifier and seed on screen.
+				</p>
+
+				<div class="mk-notfor">
+					<p class="mk-notfor-label">Not a fit where</p>
+					<ul>
+						{m.notFor.map((x) => <li>{x}</li>)}
+					</ul>
+				</div>
+			</section>
+
+			<section class="mk-section" id="limits">
+				<Eyebrow>WHAT WE DO NOT CLAIM</Eyebrow>
+				<h2 class="section-title">The boundaries, stated rather than discovered.</h2>
+				<p class="mk-section-lede">
+					In a field whose central complaint is that vendors overstate their approximations,
+					stating our own limit precisely is the position rather than a caveat on it.
+				</p>
+				<ul class="mk-limits">
+					{m.limits.map((l) => <li>{l}</li>)}
+				</ul>
+			</section>
+
+			<section class="mk-section mk-sources">
+				<details class="mk-sources-disclosure">
+					<summary>
+						<span class="mk-sources-label">Sources for the external figures on this page</span>
+						<span class="mk-sources-count">{m.sources.length}</span>
+					</summary>
+					<ul>
+						{m.sources.map((s) => (
+							<li><a href={s.url} rel="noopener noreferrer" target="_blank">{s.label}</a></li>
+						))}
+					</ul>
+				</details>
+				<p class="mk-sources-note">
+					Figures attributed to the ORMAS experiment programme are measured on CIFAR-10 and
+					CIFAR-100 across 383 controlled runs, and are labelled as such wherever they appear.
+					<a href="/technology"> The technology page</a> carries the conditions for each.
+				</p>
+			</section>
+
+			<div class="mk-cta">
+				<Button variant="primary" href="/contact?intent=pre-book#pre-book">Pre-book an evaluation</Button>
+				<Button variant="secondary" href="/technology">Read the research</Button>
+			</div>
+		</div>
+	</div>
+
+	<GetInTouch variant="pre-book" heading="Training something expensive?" />
+</Page>
