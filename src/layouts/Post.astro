@@ -1,20 +1,47 @@
 ---
 // ui_ux/06 §2. 65ch measure, centred. Telemetry blocks (used inside post body content) inset
 // full-bleed to the measure's edges plus 24px — handled by .post-body :global(.telemetry-block).
+//
+// WIRED FOR SEARCH 2026-12-14, before the first post exists. A post used to get only a title,
+// so it would have shipped with the site-wide default description and no Article dates. It now
+// takes its description from the collection's teaser and emits a BlogPosting node that points
+// at the shared entities. No breadcrumb node: there is no visible trail on a post, and
+// check-schema.mjs fails a BreadcrumbList that nothing on the page matches.
 import Page from './Page.astro';
 
 export interface Props {
 	title: string;
+	description: string;
 	date: Date;
 	readTime: string;
 	category: string;
 }
 
-const { title, date, readTime, category } = Astro.props;
+const { title, description, date, readTime, category } = Astro.props;
 const formattedDate = date.toISOString().slice(0, 10).replace(/-/g, '.');
+const isoDate = date.toISOString().slice(0, 10);
+
+// Mirrors SITE and the @id scheme in src/layouts/Base.astro — change them together.
+const SITE = 'https://oxiedo.com';
+const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', SITE).href;
+
+const postLd = {
+	'@type': 'BlogPosting',
+	'@id': `${canonical}#article`,
+	headline: title,
+	description,
+	datePublished: isoDate,
+	dateModified: isoDate,
+	articleSection: category,
+	inLanguage: 'en',
+	author: { '@id': `${SITE}/#founder` },
+	publisher: { '@id': `${SITE}/#organization` },
+	mainEntityOfPage: { '@id': `${canonical}#webpage` },
+	isPartOf: { '@id': `${SITE}/#website` },
+};
 ---
 
-<Page title={title}>
+<Page title={title} description={description} schema={postLd}>
 	<article class="section container post">
 		<p class="post-meta tabular">
 			{formattedDate} · {category} · {readTime}

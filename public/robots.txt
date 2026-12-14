@@ -21,11 +21,13 @@ Allow: /
 # `User-agent: *` above already permits every one of these, and these blocks change nothing
 # functionally. They are here for two reasons that are not about permission.
 #
-# FIRST, GOOGLE-EXTENDED IS NOT COVERED BY THE WILDCARD IN THE WAY IT LOOKS. It is a control
-# token, not a crawler: Googlebot fetches the page under `*`, and Google-Extended decides
-# separately whether Gemini and the grounding layer of AI Overviews may use what was fetched.
-# A site that says nothing is treated as permitting it, but saying it outright removes the
-# question — and this is the surface on which the company is currently being misidentified.
+# FIRST, GOOGLE-EXTENDED IS A CONTROL TOKEN, NOT A CRAWLER. Googlebot fetches the page under
+# `*`; Google-Extended decides separately whether what was fetched may be used to train Gemini
+# models and to ground answers in Gemini Apps and Vertex AI. It does NOT affect Google Search,
+# AI Overviews or AI Mode: those follow Googlebot and the snippet controls (nosnippet,
+# data-nosnippet, max-snippet). Corrected 2026-12-14: this comment used to say the group
+# governed AI Overviews, which Google's crawler documentation contradicts. A misreading of the
+# name in an AI Overview is fixed by what the pages say, not by anything in this file.
 #
 # SECOND, EXPLICIT IS PROTECTION AGAINST A FUTURE EDIT. The moment anyone adds a `Disallow:`
 # under `*` — for a staging path, an asset directory, anything — every unnamed agent inherits
@@ -46,8 +48,13 @@ Allow: /
 User-agent: ChatGPT-User
 Allow: /
 
-# Anthropic: ClaudeBot crawls, Claude-User fetches on a person's behalf.
+# Anthropic: ClaudeBot collects training data, Claude-SearchBot indexes for search results in
+# Claude, Claude-User fetches a page a person asked about. anthropic-ai is a legacy token that
+# Anthropic no longer documents; it is kept for older parsers and costs nothing.
 User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
 Allow: /
 
 User-agent: Claude-User
@@ -56,7 +63,7 @@ Allow: /
 User-agent: anthropic-ai
 Allow: /
 
-# Google's AI surfaces. Governs Gemini and AI Overview grounding, not Googlebot's crawl.
+# Google: Gemini training and Gemini grounding only. Not Search, AI Overviews or AI Mode.
 User-agent: Google-Extended
 Allow: /
 
@@ -67,14 +74,23 @@ Allow: /
 User-agent: Perplexity-User
 Allow: /
 
-# Apple Intelligence and Siri summaries.
+# Apple: Applebot-Extended controls whether pages Applebot has crawled may train Apple's
+# foundation models. It does not crawl. Siri and Spotlight results come from Applebot itself.
 User-agent: Applebot-Extended
 Allow: /
 
-# Meta, Amazon, ByteDance, Mistral, Common Crawl. Common Crawl is the one that matters most
-# for a new name: it is the substrate a large share of open training corpora are built from,
-# so an absence there propagates for years.
+# DuckDuckGo: DuckAssistBot fetches pages for DuckAssist answers.
+User-agent: DuckAssistBot
+Allow: /
+
+# Meta (meta-externalagent crawls; meta-externalfetcher fetches a page a person asked about),
+# Amazon, ByteDance, Mistral (MistralAI-User fetches on a person's behalf) and Common Crawl.
+# Common Crawl matters most for a new name: a large share of open training corpora are built
+# from it, so an absence there propagates for years.
 User-agent: meta-externalagent
+Allow: /
+
+User-agent: meta-externalfetcher
 Allow: /
 
 User-agent: Amazonbot

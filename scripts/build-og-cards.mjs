@@ -51,8 +51,12 @@ const cards = [
 		sub: 'Input-to-State Stability of Neural Network Training Dynamics. Rokib Al Dhin Raadh, Oxiedo.',
 		stats: [['29–30 Oct', '2026'], ['Columbus', 'Ohio, USA'], ['DeepMath', 'Mathematical Theory of Deep Neural Networks']],
 	},
+	// INACTIVE since 2026-12-14, with the /invest page. Kept, not deleted, but never rendered:
+	// the old cards were removed from public/og/ so the URLs return 404 and drop out of image
+	// and link-preview caches. Do not re-enable without reactivating /invest.
 	{
 		name: 'invest',
+		inactive: true,
 		tag: 'Pre-seed',
 		title: 'The round, and its limits.',
 		sub: 'Neural networks that report what broke while they train, and fix it. Every number sourced, every limit stated.',
@@ -136,7 +140,7 @@ ${motif}
 mkdirSync(resolve(root, 'public/og'), { recursive: true });
 const browser = await chromium.launch();
 const tab = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
-for (const c of cards) {
+for (const c of cards.filter((c) => !c.inactive)) {
 	await tab.setContent(page(c), { waitUntil: 'load' });
 	await tab.evaluate(() => document.fonts.ready);
 	const out = resolve(root, `public/og/${c.name}-v${OG_VERSION}.png`);

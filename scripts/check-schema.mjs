@@ -13,6 +13,9 @@
 //      one bad answer out of it.
 //
 // The checks below are exactly the two classes of failure that produced those.
+//
+// 2026-12-14 audit additions: one page node per URL (/faq had a WebPage AND a FAQPage), the
+// 404 page is read too (it declared itself canonical at /404), and the sitemap lists posts.
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join, relative } from 'node:path';
@@ -31,12 +34,29 @@ function pages(dir = DIST, out = []) {
 	return out;
 }
 
+// dist/404.html is not an index.html, so the walk above never saw it. Read it on purpose.
+const NOT_FOUND = join(DIST, '404.html');
+const routeOf = (file) =>
+	file === NOT_FOUND ? '/404' : '/' + relative(DIST, file).replace(/index\.html$/, '').replace(/\/$/, '');
+
 const failures = [];
 const files = pages();
 if (files.length === 0) failures.push('dist/ has no pages — run the build first');
+try {
+	statSync(NOT_FOUND);
+	files.push(NOT_FOUND);
+} catch {
+	failures.push('dist/404.html was not built');
+}
 
 // Nodes every page must carry, so that a reference to any of them resolves from anywhere.
 const REQUIRED = ['Organization', 'WebSite', 'WebPage', 'ImageObject', 'Service', 'Person'];
+
+// Every type that describes the page itself. A URL is one page, so it gets exactly one of these.
+// FAQPage counts: /faq may declare its page as a FAQPage instead of a WebPage, not as well.
+const PAGE_TYPES = ['WebPage', 'AboutPage', 'ContactPage', 'CollectionPage', 'FAQPage', 'QAPage', 'ProfilePage', 'ItemPage'];
+const typesOf = (n) => (Array.isArray(n['@type']) ? n['@type'] : [n['@type']]);
+const isPageNode = (n) => typesOf(n).some((t) => PAGE_TYPES.includes(t));
 
 let refCount = 0;
 let trailCount = 0;
@@ -51,8 +71,17 @@ const decode = (s) =>
 		.replace(/&#39;|&apos;/g, "'");
 
 for (const file of files) {
-	const route = '/' + relative(DIST, file).replace(/index\.html$/, '').replace(/\/$/, '');
+	const route = routeOf(file);
 	const html = readFileSync(file, 'utf8');
+	const is404 = file === NOT_FOUND;
+
+	// 0. THE 404 IS NOT A PAGE OF THE SITE. noindex, and no canonical: a canonical on the page
+	//    every unknown URL is served would declare /404 the preferred version of all of them.
+	if (is404) {
+		if (!/<meta name="robots" content="noindex/.test(html)) failures.push('/404: no noindex robots meta');
+		if (/<link rel="canonical"/.test(html)) failures.push('/404: emits a canonical link');
+	}
+
 	const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
 
 	// 1. EXACTLY ONE BLOCK. Not "at least one" — the whole point of the @graph is that a crawler
@@ -74,13 +103,26 @@ for (const file of files) {
 		continue;
 	}
 
-	// WebPage subtypes (AboutPage, ContactPage, CollectionPage) count as the WebPage node.
-	const SUBTYPES = { AboutPage: 'WebPage', ContactPage: 'WebPage', CollectionPage: 'WebPage' };
-	const types = graph
-		.flatMap((n) => (Array.isArray(n['@type']) ? n['@type'] : [n['@type']]))
-		.map((t) => SUBTYPES[t] ?? t);
+	// WebPage subtypes (AboutPage, FAQPage, …) count as the WebPage node.
+	const types = graph.flatMap(typesOf).map((t) => (PAGE_TYPES.includes(t) ? 'WebPage' : t));
 	for (const t of REQUIRED) {
+		// The 404 may drop its page node altogether; it is not a page of the site.
+		if (is404 && t === 'WebPage') continue;
 		if (!types.includes(t)) failures.push(`${route}: missing a ${t} node`);
+	}
+
+	// 1b. ONE PAGE NODE PER URL. Two (a WebPage and a FAQPage, say) describe one URL as two
+	//     pages, and a consumer has to guess which one the questions, dates and trail belong to.
+	const pageNodes = graph.filter(isPageNode);
+	if (pageNodes.length > 1) {
+		failures.push(
+			`${route}: ${pageNodes.length} page nodes (${pageNodes.map((n) => typesOf(n).join('/')).join(', ')}), expected exactly 1`,
+		);
+	}
+	for (const n of pageNodes) {
+		if (!String(n['@id']).startsWith(`${SITE}${route === '' ? '/' : route}#`)) {
+			failures.push(`${route}: page node ${n['@id']} is not on this URL`);
+		}
 	}
 
 	// 2. NO DUPLICATE @id. Two nodes claiming one id is the drift failure above, caught at the
@@ -118,7 +160,7 @@ for (const file of files) {
 	//    way a whole section of a site collapses into one entity.
 	const expected = `${SITE}${route === '' ? '/' : route}#webpage`;
 	const page = graph.find((n) => String(n['@id']).endsWith('#webpage'));
-	if (page && page['@id'] !== expected) {
+	if (page && page['@id'] !== expected && !is404) {
 		failures.push(`${route}: WebPage @id is ${page['@id']}, expected ${expected}`);
 	}
 
@@ -190,11 +232,14 @@ try {
 			continue;
 		}
 		const block = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
-		const page = JSON.parse(block[1])['@graph'].find((n) => String(n['@id']).endsWith('#webpage'));
-		if (page?.dateModified !== mod) {
-			failures.push(
-				`${route || '/'}: sitemap says lastmod ${mod}, WebPage says dateModified ${page?.dateModified}`,
-			);
+		const nodes = JSON.parse(block[1])['@graph'];
+		// Found by type, not by a #webpage suffix, so a FAQPage page node is read the same way.
+		const page = nodes.find(isPageNode);
+		// A post's date lives on its BlogPosting; the layout's page node has no lastmod entry.
+		const article = nodes.find((n) => n.mainEntityOfPage?.['@id'] === page?.['@id']);
+		const modified = page?.dateModified ?? article?.dateModified;
+		if (modified !== mod) {
+			failures.push(`${route || '/'}: sitemap says lastmod ${mod}, the page says dateModified ${modified}`);
 		}
 	}
 } catch (err) {
@@ -206,7 +251,7 @@ try {
 for (const file of files) {
 	const html = readFileSync(file, 'utf8');
 	if (!/name="robots" content="noindex/.test(html)) continue;
-	const route = '/' + relative(DIST, file).replace(/index\.html$/, '').replace(/\/$/, '');
+	const route = routeOf(file);
 	const xml = readFileSync(sitemapPath, 'utf8');
 	if (xml.includes(`<loc>${SITE}${route}</loc>`)) {
 		failures.push(`${route}: is noindex but is listed in the sitemap`);
