@@ -70,7 +70,7 @@ const clocks = [
 const principles = [
 	{
 		title: 'Publish the mechanism',
-		body: 'The architecture and every experiment behind it are released on publication and free for research from that day. Credibility here rests on results anyone can reproduce, which is why every experiment regenerates from seed. If the result is wrong, the field establishing that quickly is the better outcome.',
+		body: 'The preprint is public, and the research release that follows it, the code and every experiment behind it, is free for research from that day. Credibility here rests on results anyone can reproduce, which is why every experiment regenerates from seed. If the result is wrong, the field establishing that quickly is the better outcome.',
 	},
 	{
 		title: 'Watch before touching anything',
@@ -89,7 +89,7 @@ const principles = [
 
 <Page
 	title="Manifesto: opening the black box of neural networks"
-	description="Why we are opening the black box of neural networks, why training compute comes first, how far the work has come, and why the account matters beyond compute."
+	description="Oxiedo's manifesto: why we are opening the black box of neural networks, why training compute comes first, how far the work has come, and what lies beyond it."
 	trail={trail}
 >
 	<PageBanner eyebrow="MANIFESTO" title="We are opening the black box of neural networks." trail={trail} />
@@ -126,12 +126,12 @@ const principles = [
 			<Eyebrow>THE BLACK BOX</Eyebrow>
 			<h2 class="mf-title" id="mf-h-black-box">A network that fails cannot say where.</h2>
 			<div class="mf-prose">
+				{/* Cut 2026-12-14 (audit C-13): the long form of this paragraph is on /technology,
+				    verbatim. One sentence here, and the link below carries the rest. */}
 				<p>
-					Neural networks fail opaquely, and not because anybody built them carelessly. Global
-					backpropagation diffuses every error signal across every parameter simultaneously, so
-					precise fault localisation is not difficult; it is mathematically unavailable. When a layer
-					dies mid-training, what a practitioner observes is a collapsed loss curve and no mechanism
-					whatsoever for identifying which component failed, when, or why.
+					Neural networks fail opaquely, and not because anybody built them carelessly: global
+					backpropagation diffuses every error signal across every parameter at once, so precise
+					fault localisation is mathematically unavailable.
 				</p>
 				<p>
 					This was never a tooling failure. The quantity was not being withheld. In a network where
@@ -153,10 +153,11 @@ const principles = [
 			</blockquote>
 			<div class="mf-prose">
 				<p>
-					One architectural decision, bounding each node's local gradient chain to exactly four
-					operations, keeps every component individually addressable for the whole run. The network
-					then writes its own account as it trains, rather than leaving a second procedure to estimate
-					one afterwards.
+					ORMAS, the training architecture Oxiedo builds, rests on one architectural decision:
+					bounding each node's local gradient chain to exactly four operations, which keeps every
+					component individually addressable for the whole run. The network then writes its own
+					account as it trains, rather than leaving a second procedure to estimate one afterwards.
+					<a href="/technology#architecture">The bounded chain, in full</a>, is on the technology page.
 				</p>
 			</div>
 		</div>
@@ -179,6 +180,8 @@ const principles = [
 						time: something went wrong. None of them names which part, or when it started. So the
 						only safe remedy is to discard everything since the last checkpoint and train it again.
 						The same training is paid for twice.
+						<a href="/compute#evidence">The figures large runs publish about themselves</a> are on
+						the compute page.
 					</p>
 					<p>
 						That is why we start here. The person who owns the training run does not need to be
@@ -241,7 +244,7 @@ const principles = [
 					85.1%, it was diagnosed within one epoch and recovered to 80.3%, where a parameter-matched
 					standard network stayed at 10.0% on every seed. Through a sequential task shift with no
 					replay buffer, it retained 94.6% of the first task against 47.3% for a standard ResNet-18.
-					The stability analysis behind it is accepted for a poster at DeepMath 2026.
+					The stability analysis behind it was presented as a poster at DeepMath 2026.
 				</p>
 				<p>
 					Every one of those results is on CIFAR-10 or CIFAR-100. Transformers are a stated target,

@@ -8,6 +8,10 @@
 // form. The label, the destination and the one-paragraph description now live here, so they
 // cannot drift apart again.
 //
+// 2026-12-14 (audit C-01, G-07): `what` opens with the canonical ORMAS phrasing and scopes the
+// one-line integration to a network defined under the ORMAS architecture. Attaching it to any
+// other network is the wrapper-viability measurement, which has not been run.
+//
 // What may be said: it wraps the training loop, emits a per-component health signal, names the
 // part that broke, runs read-only on the team's own infrastructure first. What may NOT be said:
 // that it saves a measured amount of compute. That is the aim; lead time over the loss curve is
@@ -21,7 +25,7 @@ export const PREBOOK = {
 	heading: 'Pre-book ORMAS for training runs',
 	/** What is being reserved, in one sentence. */
 	what:
-		'ORMAS is training infrastructure for ML teams: one line around the training loop, a health signal from every component at every step, and the part that broke named at the step it broke, so a failed run is diagnosed rather than rerun.',
+		'ORMAS is Oxiedo’s training infrastructure for ML teams: a network defined under its architecture, one line around the training loop, a health signal from every component at every step, and the part that broke named at the step it broke, so a failed run is diagnosed rather than rerun.',
 	/** How it starts and on what terms. */
 	how:
 		'It starts read-only, on the team’s own training infrastructure, with nothing leaving that environment and nothing touching the weights. Pre-booking reserves it for the team’s runs ahead of general availability, with terms agreed per organisation.',

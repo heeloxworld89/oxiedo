@@ -137,7 +137,7 @@ export const markets: Record<string, MarketDeep> = {
 			},
 			{
 				title: 'Experiment trackers',
-				body: 'Weights & Biases and MLflow record what happened to a run: loss, accuracy, learning rate, utilisation, artefacts. Excellent at that job. They observe the training process from outside it, so they cannot record events that were never emitted in the first place.',
+				body: 'Weights & Biases, TensorBoard and MLflow record what happened to a run: loss, accuracy, learning rate, utilisation, artefacts. Excellent at that job. They observe the training process from outside it, so they cannot record events that were never emitted in the first place.',
 			},
 			{
 				title: 'Gradient clipping and spike mitigation',
@@ -168,7 +168,9 @@ export const markets: Record<string, MarketDeep> = {
 			sits: 'Infrastructure or research engineering, inside a team doing large fine-tunes, continued pre-training, or a domain-specific build.',
 			budget: 'Compute. Not governance, not compliance. It is the same budget line the failed run came out of.',
 			trigger: 'A run that died, or degraded silently, and could not be explained afterwards.',
-			quote: 'We lost four days and we still do not know what happened at step forty thousand.',
+			// 2026-12-14 (audit C-02): a description of the trigger, not a quotation. Nobody said
+			// it, so /compute renders it as a labelled line, never as a blockquote with a cite.
+			quote: 'A run lost days of compute, and nobody can say what happened at step 40,000.',
 		},
 		limits: [
 			'Every published ORMAS result is on CIFAR-10 or CIFAR-100. No frontier-scale run has been instrumented.',
@@ -178,7 +180,7 @@ export const markets: Record<string, MarketDeep> = {
 		],
 		reframe: {
 			claim: 'The question is not whether a failing run can be detected. It is how small a fault can be detected, and how early.',
-			body: 'Every tool in this category answers at the level of the run. Compare them on resolution instead: what is the smallest unit the instrument can name, and how long after the fault does it name it? A loss curve resolves to the whole model, after the aggregate moves. This resolves to a component, at the step it happened.',
+			body: 'Every tool in this category answers at the level of the run. Compare them on resolution instead: what is the smallest unit the instrument can name, and how long after the fault does it name it? A loss curve resolves to the whole model, after the aggregate moves. ORMAS resolves to a component, at the step it happened.',
 		},
 		objections: [
 			{
@@ -207,7 +209,7 @@ export const markets: Record<string, MarketDeep> = {
 			{
 				role: 'The infrastructure lead',
 				needs: 'To know it will not become their problem',
-				line: 'One line around the training loop. A context manager or callback, never a required base class, and read-only by default so nothing touches weights.',
+				line: 'For a network defined under the ORMAS architecture, one line around the training loop: a context manager or callback, never a required base class, and read-only by default so nothing touches weights.',
 			},
 			{
 				role: 'The research lead',

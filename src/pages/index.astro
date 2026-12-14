@@ -35,7 +35,7 @@ import ReplayDemo from '../components/ReplayDemo.astro';
 // WHAT AN ML TEAM GETS. Every line is a property already stated on the site (the AI Training
 // material, /black-box, /technology). The overhead figures are the measured ones for the full
 // system; the read-only path has not been benchmarked on its own, and the copy says so.
-const gets = [
+const gets: Array<{ title: string; body: string; link?: { href: string; label: string } }> = [
 	{
 		title: 'A health signal for every component, every step',
 		body: 'Each component carries its own bounded learning path, so it reports its own health as a by-product of the arithmetic the network is already doing. Nothing samples it, and no observer computes it from outside.',
@@ -50,11 +50,15 @@ const gets = [
 	},
 	{
 		title: 'One line around the training loop',
-		body: 'A context manager or callback, never a required base class. The signal exports to JSONL, a webhook, or the experiment tracker already in place.',
+		// Scoped 2026-12-14 (audit C-01): the one-line claim holds for a network defined under
+		// the ORMAS architecture. Attaching to any other network is the unrun wrapper-viability
+		// measurement on /technology.
+		body: 'For a network defined under the ORMAS architecture, the training loop is wrapped in one line: a context manager or callback, never a required base class. Attaching it to a network that was not built that way is the wrapper-viability measurement, not yet run. The signal exports to JSONL, a webhook, or the experiment tracker already in place.',
 	},
 	{
 		title: 'The same model',
 		body: 'Same architecture, same inference cost, no change to the serving path. Training overhead for the full system is measured at 1.35× on a graph backbone and 2.16× on a CNN; the read-only path has not been separately benchmarked.',
+		link: { href: '/faq#overhead', label: 'What the instrumentation costs in compute' },
 	},
 	{
 		title: 'On the team\'s own infrastructure',
@@ -148,7 +152,7 @@ const alternatives = [
 		body: 'Explain why a finished model made one particular prediction. These answer a different question well. They were never built to observe a model being trained, and do not claim to be.',
 	},
 	{
-		name: 'Weights & Biases · MLflow',
+		name: 'Weights & Biases · TensorBoard · MLflow',
 		body: 'Excellent at recording what happened to a training run. They cannot record what happened inside the model.',
 	},
 	{
@@ -214,7 +218,7 @@ const frontierLearning = [
 
 <Page
 	title="Oxiedo: open the black box, stop paying twice for training"
-	description="ORMAS opens the black box of neural networks so ML teams stop paying twice for training: a failed run is diagnosed by component, not rerun."
+	description="Oxiedo is the company building ORMAS, opening the black box of neural networks so that ML teams stop paying twice for the same training. Pre-booking is open."
 >
 	{/* 1. HERO. The headline is kept verbatim (the founder's hook line). Beneath it, three
 	     measured figures; beside it, the compute thesis in three beats. */}
@@ -227,20 +231,24 @@ const frontierLearning = [
 					<span class="hero-news-text">DeepMath 2026 · poster · the stability theory behind ORMAS</span>
 					<span class="hero-news-arrow" aria-hidden="true">→</span>
 				</a>
-				<Eyebrow>ORMAS · OPENING THE BLACK BOX OF NEURAL NETWORKS</Eyebrow>
-				<h1 class="hero-headline">
-					AI that can see inside itself, and fix what it finds.
+				{/* THE H1 CARRIES THE THESIS, 2026-12-14 (audit T-10, C-04). The heading used to be the
+				    hook line alone, which names no training, network or ML team. The thesis now sits
+				    in the eyebrow position as the first half of the same <h1>, and the founder's hook
+				    keeps its display treatment as the second half. One heading, both lines visible. */}
+				<h1 class="hero-h1">
+					<span class="eyebrow hero-h1-kicker">We are opening the black box of neural networks, so ML teams stop paying twice for the same training.</span>{' '}
+					<span class="hero-headline">AI that can see inside itself, and fix what it finds.</span>
 				</h1>
 				{/* THE PROOF ROW. Three measured figures, each the evidence for one verb in the
 				    headline. Hidden below 1024px, where the columns stack. */}
 				<ul class="hero-proof">
-					<li><span class="hero-proof-figure tabular">+70.3</span><span class="hero-proof-label">points recovered after a layer was destroyed mid-training</span></li>
-					<li><span class="hero-proof-figure tabular">94.6%</span><span class="hero-proof-label">kept after learning a new task, with no replay</span></li>
+					<li><span class="hero-proof-figure tabular">+70.3</span><span class="hero-proof-label">percentage points recovered on CIFAR after a layer was destroyed mid-training (baseline stays at 10.0%)</span></li>
+					<li><span class="hero-proof-figure tabular">94.6%</span><span class="hero-proof-label">of the first task kept after learning a second, with no replay (baseline 47.3%)</span></li>
 					<li><span class="hero-proof-figure tabular">383</span><span class="hero-proof-label">controlled experiments, each reproducible from seed</span></li>
 				</ul>
 			</div>
 			<div class="hero-lede">
-				<p class="hero-subhead">Break it mid-training. It names what broke.</p>
+				<p class="hero-subhead">Break an ORMAS network mid-training. It names what broke.</p>
 				{/* THE THREE BEATS: the qualifier, the problem (a run breaks where nobody can see,
 				    so the remedy is a rerun), and the answer (the component is named, at the step).
 				    The saving is stated as what the work is for, never as a result. */}
@@ -257,7 +265,7 @@ const frontierLearning = [
 				</p>
 				<div class="hero-cta-row">
 					<Button variant="primary" href={PREBOOK.href}>{PREBOOK.cta}</Button>
-					<Button variant="secondary" href="/black-box">Watch it heal itself</Button>
+					<Button variant="secondary" href="/black-box">Watch it name what broke</Button>
 				</div>
 				{/* The same announcement, placed under the buttons on narrow screens so it never pushes
 				    them off the first screen. Above the headline from 1024px up. */}
@@ -281,8 +289,8 @@ const frontierLearning = [
 				<p class="hero-trust-label">Where the research stands</p>
 				<ul class="hero-trust-list">
 					<li><a href="/black-box">Measured · a destroyed component named two steps later, on CIFAR</a></li>
-					<li><a href="/technology">Next · lead time over the loss curve</a></li>
-					<li><a href="/technology">Then · transformer scale</a></li>
+					<li><a href="/compute#cp-boundary-title">Next · lead time over the loss curve</a></li>
+					<li><a href="/faq#transformers">Then · transformer scale</a></li>
 				</ul>
 			</div>
 		</div>
@@ -309,6 +317,7 @@ const frontierLearning = [
 						<p class="deliverable-n tabular">{String(i + 1).padStart(2, '0')}</p>
 						<h3>{g.title}</h3>
 						<p>{g.body}</p>
+						{g.link && <p><a href={g.link.href}>{g.link.label}</a></p>}
 					</div>
 				))}
 			</div>
@@ -583,11 +592,11 @@ const frontierLearning = [
 		</div>
 
 		<p class="evidence-qualifier">
-			Its stability analysis is accepted for a poster at <a href="/technology#deepmath">DeepMath 2026</a>.
+			Its stability analysis was presented as a poster at <a href="/technology#deepmath">DeepMath 2026</a> on 30 October 2026.
 			383 controlled experiments across four architecture families, designed, built and run by
 			founder <a href="/about#founder">Rokib Al Dhin Raadh</a>. All results on CIFAR-10 and
 			CIFAR-100. <a href="/technology">The technology page</a> carries the full conditions, the error
-			bars, and every run where it loses.
+			bars, and <a href="/technology#where-it-loses">every run where it loses</a>.
 		</p>
 	</section>
 
@@ -608,7 +617,7 @@ const frontierLearning = [
 				</p>
 				<ul class="home-talk-points">
 					<li>Cohere Labs Open Science Community, ML Math series.</li>
-					<li>The same analysis is accepted for a poster at <a href="/technology#deepmath">DeepMath 2026</a>.</li>
+					<li>The same analysis was presented as a poster at <a href="/technology#deepmath">DeepMath 2026</a>.</li>
 					<li>The run it explains is replayable: <a href="/black-box">watch it heal itself</a>.</li>
 				</ul>
 			</div>
@@ -707,3 +716,31 @@ const frontierLearning = [
 		</div>
 	</section>
 </Page>
+
+<style>
+	/* The two-part hero <h1> (2026-12-14). The kicker keeps the eyebrow's look, in sentence case
+	   so a full sentence stays readable; the hook keeps the display headline's look. */
+	.hero-h1 {
+		font-size: inherit;
+		line-height: inherit;
+	}
+	.hero-h1 .hero-h1-kicker {
+		display: flex;
+		align-items: baseline;
+		max-width: 62ch;
+		line-height: 1.5;
+		text-transform: none;
+		letter-spacing: 0.04em;
+	}
+	/* The eyebrow bullet as generated content, so the glyph stays out of the heading's text. */
+	.hero-h1 .hero-h1-kicker::before {
+		content: '▪' / '';
+		font-size: 10px;
+		color: var(--text-on-dark);
+		opacity: 0.7;
+	}
+	.hero-h1 .hero-headline {
+		display: block;
+		line-height: var(--lh-display);
+	}
+</style>

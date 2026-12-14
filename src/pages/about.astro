@@ -94,19 +94,19 @@ const timeline = [
 	{
 		year: '30 September 2026',
 		title: 'Accepted at DeepMath 2026',
-		body: 'The stability analysis behind ORMAS, “Self-Repair as a Bounded Disturbance: Input-to-State Stability of Neural Network Training Dynamics”, is accepted for a poster at DeepMath 2026, the Conference on the Mathematical Theory of Deep Neural Networks, held in Columbus, Ohio on 29–30 October; it is presented on 30 October. It is the first time the work has been reviewed and accepted outside the company.',
+		body: 'The stability analysis behind ORMAS, “Self-Repair as a Bounded Disturbance: Input-to-State Stability of Neural Network Training Dynamics”, is accepted for a poster at DeepMath 2026, the Conference on the Mathematical Theory of Deep Neural Networks, held in Columbus, Ohio on 29–30 October; it was presented there on 30 October. It is the first time the work has been reviewed and accepted outside the company.',
 	},
 	{
 		year: 'Now',
 		title: 'Open for pre-booking, with the next measurement named',
-		body: 'The architecture, the results and the reasoning are released in full on publication. What is licensed is ORMAS as training infrastructure for ML teams, starting read-only on their own training stack, and pre-bookings for training runs are being taken. The next measurement decides how much training compute this saves: how far ahead of the global loss curve the per-component signal fires. Transformer scale follows it. Neither has been measured yet, and both are stated here before anyone has to ask.',
+		body: 'The preprint is public; the code and the full experimental archive follow in the research release. What is licensed is ORMAS as training infrastructure for ML teams, starting read-only on their own training stack, and pre-bookings for training runs are being taken. The next measurement decides how much training compute this saves: how far ahead of the global loss curve the per-component signal fires. Transformer scale follows it. Neither has been measured yet, and both are stated here before anyone has to ask.',
 	},
 ];
 
 // THE FOUNDER SECTION. Facts only, each one checkable: the role, what he built, the paper he
 // wrote, and where to find him. Age stays absent, as the note at the top of this file records.
 const founderFacts = [
-	{ k: 'Built', v: 'ORMAS: the architecture, 16,316 lines of code, and all 383 controlled experiments' },
+	{ k: 'Built', v: 'ORMAS: the architecture, 16,316 lines of instrumentation, and all 383 controlled experiments' },
 	{ k: 'Paper', v: 'Sole author, <a href="https://doi.org/10.5281/zenodo.21730363" rel="noopener noreferrer" target="_blank">ORMAS: Neural Architectural Transparency Enables Autonomous Self-Correction</a> (preprint, 1 August 2026)' },
 	{ k: 'Accepted', v: '<a href="/technology#deepmath">Self-Repair as a Bounded Disturbance: Input-to-State Stability of Neural Network Training Dynamics</a>, poster at DeepMath 2026' },
 	{ k: 'Talk', v: '<a href="https://www.youtube.com/watch?v=R75wEi3Ti-M" rel="noopener noreferrer" target="_blank">When the Update Is Not a Gradient</a>, Cohere Labs Open Science Community' },
@@ -115,7 +115,7 @@ const founderFacts = [
 	{ k: 'On X', v: '<a href="https://x.com/Raad_X_" rel="me noopener" target="_blank">@Raad_X_</a>' },
 ];
 const founderBio = [
-	'Rokib Al Dhin Raadh founded Oxiedo and leads it as CEO. He is the inventor of ORMAS, the training architecture the company licenses: a neural network that records every change it makes to itself while it trains, names the part that broke, and repairs it.',
+	'Rokib Al Dhin Raadh founded Oxiedo and leads it as CEO. He is the inventor of ORMAS, Oxiedo’s training infrastructure for ML teams: a neural network that records every change it makes to itself while it trains, names the part that broke, and repairs it.',
 	'He started on the question in 2023: can a neural network give a truthful account of what it does to itself, while it does it? He spent 2024 and 2025 on research, the first attempt failing against its own destruction suite, and reached the first working version on 11 July 2026. He designed the architecture, wrote the code, ran every experiment and wrote the paper, which has been public since 1 August 2026. On 30 September 2026 his paper on the stability theory behind it was accepted for a poster at DeepMath 2026, the Conference on the Mathematical Theory of Deep Neural Networks.',
 	'He is the person who signs the licence and answers for every claim on this site. Every published result, including every run where it loses, regenerates from seed, so it can be checked rather than taken on trust, and a correction is issued under the same name as the claim it corrects.',
 ];
@@ -127,7 +127,8 @@ const what = [
 	{
 		n: '01',
 		title: 'What Oxiedo is',
-		body: 'A company opening the black box of neural networks. It builds ORMAS, training infrastructure that makes every component of a network report its own health as it trains, so the part that broke is named at the step it broke.',
+		// The canonical definitions from docs/seo-audit-2026-12-14/PLAN.md, verbatim (G-07).
+		body: 'Oxiedo is the company building ORMAS, opening the black box of neural networks so that ML teams stop paying twice for the same training. ORMAS is Oxiedo’s training infrastructure for ML teams: a neural network training architecture in which every component reports its own health as it trains, so the part that broke is named at the step it broke and a failed run is diagnosed rather than rerun.',
 	},
 	{
 		n: '02',
@@ -144,7 +145,7 @@ const what = [
 const principles = [
 	{
 		title: 'Publish the mechanism, licence the accountability',
-		body: 'The architecture and every experiment behind it are released on publication and free for research from that day. The intention is to contribute a fact to this field rather than an opinion: measured, reproducible, and checkable by anyone who cares to check it, which is why every experiment regenerates from seed. Credibility here rests on results anyone can reproduce, and a permanently closed method is worth less to a validator, not more. If the result is wrong, the field establishing that quickly is the better outcome.',
+		body: 'The preprint is public, and the research release that follows it, the code and every experiment behind it, is free for research from that day. The intention is to contribute a fact to this field rather than an opinion: measured, reproducible, and checkable by anyone who cares to check it, which is why every experiment regenerates from seed. Credibility here rests on results anyone can reproduce, and a permanently closed method is worth less to a validator, not more. If the result is wrong, the field establishing that quickly is the better outcome.',
 	},
 	{
 		title: 'Watch before touching anything',
@@ -179,7 +180,7 @@ const failBlockHtml = failLines
 	.join('\n');
 
 const standing = [
-	{ k: 'Built', v: '16,316 lines across 85 files. 383 controlled experiments across four architecture families, 67 archived runs reproducible from seed.' },
+	{ k: 'Built', v: '16,316 lines of instrumentation across 85 files. 383 controlled experiments across four architecture families, 67 archived runs reproducible from seed.' },
 	{ k: 'Stage', v: 'The architecture is complete, and ORMAS is open for pre-booking as training infrastructure for ML teams.' },
 	{ k: 'The binding constraint', v: 'Every result is CIFAR-10 or CIFAR-100. Transformers are a stated target, not a demonstrated result, and no production data has touched this system.' },
 	{ k: 'What comes next', v: 'The lead time of the per-component signal over the global loss curve, then transformer scale.' },
@@ -192,10 +193,12 @@ const trail = [{ label: 'Home', href: '/' }, { label: 'About' }];
 
 ---
 
-<Page title="About Oxiedo: founded by Rokib Al Dhin Raadh" description={"Oxiedo was founded by Rokib Al Dhin Raadh, its CEO and the inventor of ORMAS. The founder, the origin of the research, how the company operates, and the work on opening the black box of neural networks."} ogImagePath="/og/about-v3.png" trail={trail}>
+<Page title="About Oxiedo: founded by Rokib Al Dhin Raadh" description={"Oxiedo was founded by Rokib Al Dhin Raadh, inventor of ORMAS: the origin of the research, how the company works, and opening the black box of neural networks."} ogImagePath="/og/about-v3.png" trail={trail}>
+	{/* H1 changed 2026-12-14 (audit C-04, T-13): it was identical to the /manifesto H1. This
+	    page's intent is the company and its founder, so the heading names both. */}
 	<PageBanner
 		eyebrow="ABOUT"
-		title="We are opening the black box of neural networks."
+		title="Oxiedo, founded by Rokib Al Dhin Raadh to open the black box of neural networks."
 		trail={trail}
 	/>
 

@@ -58,6 +58,7 @@
 // inventing either on a page that makes legal commitments would be worse than showing them
 // pending.
 import Page from '../layouts/Page.astro';
+import lastmod from '../data/lastmod.json';
 import PageBanner from '../components/PageBanner.astro';
 import Eyebrow from '../components/Eyebrow.astro';
 import Accordion from '../components/Accordion.astro';
@@ -144,9 +145,15 @@ const sectors = [
 // see the `trail` prop in layouts/Page.astro for what that cost.
 const trail = [{ label: 'Home', href: '/' }, { label: 'Data handling' }];
 
+// LAST UPDATED, read from the same table as the sitemap and the JSON-LD dateModified
+// (2026-12-14, audit G-16). A hand-typed "September 2026" disagreed with both.
+const lastUpdated = new Date(`${lastmod['/data']}T00:00:00Z`).toLocaleDateString('en-GB', {
+	day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
+});
+
 ---
 
-<Page title="Data handling: three modes, separated in law" description={"Three modes with distinct legal shapes. Under a deployment licence we receive nothing, so no Article 28 relationship arises and no BAA is required."} trail={trail}>
+<Page title="Data handling: three modes, separated in law" description={"How Oxiedo handles data, in three modes with distinct legal shapes. Under a deployment licence it receives nothing, so no Article 28 relationship arises."} trail={trail}>
 	<PageBanner
 		eyebrow="DATA HANDLING"
 		title="In the ordinary case we never receive the data at all."
@@ -173,7 +180,7 @@ const trail = [{ label: 'Home', href: '/' }, { label: 'Data handling' }];
 			<div class="dh-meta">
 				<dl>
 					<div><dt>Version</dt><dd>1.0</dd></div>
-					<div><dt>Last updated</dt><dd>September 2026</dd></div>
+					<div><dt>Last updated</dt><dd>{lastUpdated}</dd></div>
 					<div><dt>Entity</dt><dd>The controller is the Oxiedo contracting entity, named in full in any agreement and before any data reaches us</dd></div>
 					<div><dt>Governing law</dt><dd>UK GDPR and the Data Protection Act 2018 apply to that controller as home law. EU GDPR applies under Article 3(2) for data subjects in the Union; the governing law of any engagement is set in its own contract</dd></div>
 				</dl>
