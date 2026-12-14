@@ -74,8 +74,8 @@ for (const file of files) {
 		continue;
 	}
 
-	// WebPage subtypes (AboutPage, ContactPage, CollectionPage) count as the WebPage node.
-	const SUBTYPES = { AboutPage: 'WebPage', ContactPage: 'WebPage', CollectionPage: 'WebPage' };
+	// WebPage subtypes (AboutPage, ContactPage, CollectionPage, FAQPage) count as the WebPage node.
+	const SUBTYPES = { AboutPage: 'WebPage', ContactPage: 'WebPage', CollectionPage: 'WebPage', FAQPage: 'WebPage' };
 	const types = graph
 		.flatMap((n) => (Array.isArray(n['@type']) ? n['@type'] : [n['@type']]))
 		.map((t) => SUBTYPES[t] ?? t);

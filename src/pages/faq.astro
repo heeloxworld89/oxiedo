@@ -39,19 +39,17 @@ const categories = faqCategories.filter((c) => countFor(c.id) > 0);
 // FAQPage. This used to be emitted from its own <script> block further down the
 // file, which is the exact mistake Base.astro's graph comment warns against: two
 // ld+json blocks on one page parse as two unrelated entities, so nothing tied
-// these 30 questions to the page, the site or the company that answers them. It
-// now goes through the `schema` prop and lands in the single @graph.
+// these 30 questions to the page, the site or the company that answers them.
+// 2026-12-14: it was then a second page node (#faqpage) beside Base's #webpage,
+// both claiming this URL. Base now types the page node itself as FAQPage (with
+// dateModified, breadcrumb and about → ORMAS), and this file adds only the
+// questions, through `pageNode`.
 //
 // It will not produce a rich result. Google restricted FAQ rich results to
 // government and health sites in August 2023 and has not reversed it. The
 // markup stays because it is the cleanest machine-readable question-and-answer
 // pairing on the site, and that is what an answer engine quotes from.
-const jsonLd = {
-	'@type': 'FAQPage',
-	'@id': 'https://oxiedo.com/faq#faqpage',
-	url: 'https://oxiedo.com/faq',
-	isPartOf: { '@id': 'https://oxiedo.com/#website' },
-	about: { '@id': 'https://oxiedo.com/#ormas' },
+const faqPageNode = {
 	mainEntity: faqs.map((f) => ({
 		'@type': 'Question',
 		name: f.q,
@@ -69,7 +67,7 @@ const trail = [{ label: 'Home', href: '/' }, { label: 'FAQ' }];
 <Page
 	title="FAQ: ORMAS, compute and the evidence"
 	description={"The questions an ML team asks about ORMAS: what it does to a training run, what is measured and what is not, how it runs, and the uncomfortable ones, answered without hedging."}
-	schema={jsonLd}
+	pageNode={faqPageNode}
 	trail={trail}
 >
 	<PageBanner

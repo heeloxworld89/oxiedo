@@ -8,6 +8,7 @@
 // in motion.css, which disables the transition entirely rather than fading fast.
 import { ClientRouter } from 'astro:transitions';
 import lastmod from '../data/lastmod.json';
+import { PREBOOK } from '../data/prebook';
 import '../styles/tokens.css';
 import '../styles/reset.css';
 import '../styles/base.css';
@@ -32,13 +33,16 @@ export interface Props {
 	breadcrumbs?: Array<{ name: string; path: string }>;
 	/** Any additional JSON-LD entity for this page. Merged into the same @graph. */
 	schema?: Record<string, unknown> | Array<Record<string, unknown>>;
+	/** Extra properties for this page's own WebPage node (e.g. /faq's mainEntity), so a page
+	 *  adds to its one page node instead of declaring a second one for the same URL. */
+	pageNode?: Record<string, unknown>;
 	/** Absolute-from-root path to a page-specific social card, e.g. the replay
 	 *  cards under /black-box/cards. Falls back to the site card. Pass a PNG or JPEG:
 	 *  Twitter does not reliably render SVG. */
 	ogImagePath?: string;
 }
 
-const { title, description, indexable = true, breadcrumbs, schema, ogImagePath } = Astro.props;
+const { title, description, indexable = true, breadcrumbs, schema, pageNode, ogImagePath } = Astro.props;
 
 // SITE — confirmed by the founder 2026-09-08: oxiedo.com is owned. Canonicals, Open Graph URLs
 // and the sitemap are all built from this, and src/pages/sitemap.xml.ts holds the same constant —
@@ -47,10 +51,19 @@ const { title, description, indexable = true, breadcrumbs, schema, ogImagePath }
 const SITE = 'https://oxiedo.com';
 
 const pageTitle = title.toLowerCase().includes('oxiedo') ? title : `${title} — Oxiedo`;
-const desc =
-	description ??
-	'ORMAS is a neural network training architecture that names the component that broke while a model trains, so a failed run is diagnosed rather than rerun. Per-component attribution is a physical property of training, not something reconstructed afterwards.';
+// THE CANONICAL DEFINITIONS (docs/seo-audit-2026-12-14/PLAN.md), used verbatim wherever the site
+// defines either name. Engines reconcile entity descriptions; one string repeated beats several
+// paraphrases. Change them in PLAN.md first, then everywhere at once.
+const OXIEDO_DEFINITION =
+	'Oxiedo is the company building ORMAS, opening the black box of neural networks so that ML teams stop paying twice for the same training.';
+const ORMAS_DEFINITION =
+	"ORMAS is Oxiedo's training infrastructure for ML teams: a neural network training architecture in which every component reports its own health as it trains, so the part that broke is named at the step it broke and a failed run is diagnosed rather than rerun.";
+const desc = description ?? ORMAS_DEFINITION;
 const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', SITE).href;
+// /404 is served at every unknown URL, so it is not a page with an address: no canonical, no
+// og:url and no WebPage node (2026-12-14). Other noindex pages (/insights before its first post)
+// keep their node: they are real URLs that become indexable later.
+const isNotFound = Astro.url.pathname.replace(/\/$/, '') === '/404';
 // Per-page cards are rendered by scripts/build-og-cards.mjs into public/og/. The version
 // suffix is in the filename because X and LinkedIn cache a card by URL for weeks: a
 // redesigned card at the same URL keeps previewing as the old one.
@@ -86,8 +99,11 @@ const orgLd = {
 	'@id': ORG_ID,
 	name: 'Oxiedo',
 	url: SITE,
-	description:
-		'Oxiedo is a research company founded by Rokib Al Dhin Raadh, building ORMAS, a neural network training architecture that names the part of itself that broke while it trains, so ML teams can diagnose a failed run instead of paying to rerun it.',
+	description: `${OXIEDO_DEFINITION} Oxiedo was founded by Rokib Al Dhin Raadh, its Founder & CEO and the inventor of ORMAS.`,
+	// Not consumed by Google as documented; cheap, valid, and read by other JSON-LD parsers. The
+	// drug-brand denial stays in llms.txt only: marked-up text should reflect visible copy.
+	disambiguatingDescription:
+		'Oxiedo is an artificial intelligence company that builds ORMAS, a neural network training architecture for ML teams.',
 	foundingDate: '2023',
 	// REQUIRED, and it was missing entirely. Google's organisation result does
 	// not render a logo it has to infer from a favicon; the property has to name
@@ -143,31 +159,36 @@ const logoLd = {
 // drifted apart, which is the whole failure mode: a crawler reconciling two
 // different descriptions of one name concludes it is looking at two things, or
 // at one thing the site cannot describe consistently. Every page now carries
-// the same node, so 26 pages corroborate one architecture instead of two pages
+// the same node, so every page corroborates one architecture instead of two pages
 // each asserting their own.
 // TYPED AS Service, NOT SoftwareApplication (changed 2026-10-01). Google treats every
 // SoftwareApplication as a candidate app listing and raises an error when its offer has no
-// price, on all 26 pages this graph is on. ORMAS has no price list and is not an app anyone
-// downloads: what Oxiedo sells is a licence, per institution, which is what a Service is.
+// price, on every page this graph is on. ORMAS has no price list and is not an app anyone
+// downloads. 2026-12-14: the offer is pre-booking of training infrastructure, taken from
+// data/prebook.ts so the markup and the visible call to action share one source.
 const ormasLd = {
 	'@type': 'Service',
 	'@id': ORMAS_ID,
 	name: 'ORMAS',
 	alternateName: 'Orchestrated Repair and Monitoring with Architectural Self-correction',
-	serviceType: 'Neural network training architecture, licensed per organisation',
+	serviceType: 'Training infrastructure for ML teams',
 	category: 'Machine learning training architecture',
-	description:
-		'A neural network training architecture that attributes what happens during training to individual components as it trains, so when a run breaks it names the part that failed and the run can be diagnosed instead of paid for twice. Measured at CIFAR scale; transformer scale is not yet measured.',
+	// The canonical sentence, not PREBOOK.what: that one carries the "one line around the training
+	// loop" integration claim, which is scoped on the page and cannot be scoped inside a string.
+	description: `${ORMAS_DEFINITION} Measured at CIFAR scale; transformer scale is not yet measured.`,
 	url: `${SITE}/technology`,
 	provider: { '@id': ORG_ID },
+	// Not "including LLMs": the site states frontier-scale LLM pre-training is not supported.
+	audience: { '@type': 'Audience', audienceType: 'ML teams training neural networks' },
 	subjectOf: [{ '@id': `${SITE}/#ormas-preprint` }, { '@id': `${SITE}/#deepmath-2026` }],
-	// NO aggregateRating and NO price: there are zero customers and the licence fee is agreed
-	// per institution. A fabricated rating is a manual action.
+	// NO aggregateRating and NO price: there are zero customers and terms are agreed per
+	// organisation. A fabricated rating is a manual action.
 	offers: {
 		'@type': 'Offer',
-		category: 'Licence, agreed per organisation',
+		name: PREBOOK.cta,
+		category: 'Pre-booking ahead of general availability, terms agreed per organisation',
 		availability: 'https://schema.org/PreOrder',
-		url: `${SITE}/contact`,
+		url: new URL(PREBOOK.href, SITE).href,
 		priceSpecification: {
 			'@type': 'PriceSpecification',
 			description: 'Agreed per organisation and written into the contract. No price list.',
@@ -185,9 +206,10 @@ const founderLd = {
 	alternateName: 'Raad',
 	jobTitle: 'Founder & CEO',
 	description:
-		'Rokib Al Dhin Raadh is the founder and CEO of Oxiedo and the inventor of ORMAS, a neural network training architecture that records every change it makes to itself as it trains. He designed the architecture, built it, ran its 383 controlled experiments and is the sole author of the ORMAS preprint. His paper on its stability theory is accepted for a poster at DeepMath 2026.',
+		'Rokib Al Dhin Raadh is the founder and CEO of Oxiedo and the inventor of ORMAS, a neural network training architecture that records every change it makes to itself as it trains. He designed the architecture, built it, ran its 383 controlled experiments and is the sole author of the ORMAS preprint. His paper on its stability theory was presented as a poster at DeepMath 2026.',
 	url: `${SITE}/about#founder`,
 	worksFor: { '@id': ORG_ID },
+	affiliation: { '@id': ORG_ID },
 	knowsAbout: ['Neural network training', 'Machine learning interpretability', 'Self-correcting neural networks', 'Continual learning'],
 	sameAs: ['https://x.com/Raad_X_'],
 };
@@ -199,6 +221,9 @@ const paperLd = {
 	'@id': PAPER_ID,
 	headline: 'ORMAS: Neural Architectural Transparency Enables Autonomous Self-Correction',
 	author: { '@id': FOUNDER_ID },
+	// The organisation on whose behalf the author worked: a direct paper → Oxiedo edge, so the
+	// DOI record corroborates the company and not only, via worksFor, the founder.
+	sourceOrganization: { '@id': ORG_ID },
 	datePublished: '2026-08-01',
 	url: 'https://zenodo.org/records/21730363',
 	sameAs: 'https://doi.org/10.5281/zenodo.21730363',
@@ -212,24 +237,25 @@ const paperLd = {
 	about: { '@id': ORMAS_ID },
 };
 
-// Accepted for a poster at DeepMath 2026 (decision, 30 September 2026).
+// Presented as a poster at DeepMath 2026 on 30 October 2026 (accepted 30 September 2026).
 const deepmathLd = {
 	'@type': 'ScholarlyArticle',
 	'@id': `${SITE}/#deepmath-2026`,
 	headline: 'Self-Repair as a Bounded Disturbance: Input-to-State Stability of Neural Network Training Dynamics',
 	author: { '@id': FOUNDER_ID },
-	url: 'https://deepmath-conference.com/',
-	// Accepted, not published: the paper is not public yet, so there is no datePublished and no
-	// link to the text. Replace url with the paper's own page once DeepMath releases it.
-	creativeWorkStatus: 'Accepted for a poster presentation',
-	dateCreated: '2026-09-30',
+	sourceOrganization: { '@id': ORG_ID },
+	// The work's own section on this site, not the conference homepage: a CreativeWork's url is
+	// the work. The text is not public, so there is no datePublished and no dateCreated (the old
+	// value was the decision date). Replace url with the paper's own page once DeepMath releases it.
+	url: `${SITE}/technology#deepmath`,
+	creativeWorkStatus: 'Presented as a poster at DeepMath 2026, 30 October 2026',
 	inLanguage: 'en',
 	about: { '@id': ORMAS_ID },
 	description:
-		'Accepted for a poster at DeepMath 2026, the Conference on the Mathematical Theory of Deep Neural Networks (Columbus, Ohio, 29–30 October 2026). Decision: 30 September 2026; presented 30 October 2026.',
+		'Presented as a poster at DeepMath 2026, the Conference on the Mathematical Theory of Deep Neural Networks (Columbus, Ohio, 29–30 October 2026), on 30 October 2026. Accepted on 30 September 2026.',
 	image: `${SITE}/og/deepmath-2026-v3.png`,
 	// NO Event NODE. Until 2026-10-01 the conference was an Event under isPartOf, and because
-	// this graph is on all 26 pages, Google read it as 26 event listings, /licensing included,
+	// this graph is on every page (26 at the time), Google read it as 26 event listings, /licensing included,
 	// and raised Events warnings for each. Event markup belongs on the event's own page, which
 	// is deepmath-conference.com, not ours. The conference is named in plain text instead.
 };
@@ -243,8 +269,9 @@ const websiteLd = {
 	'@id': SITE_ID,
 	url: SITE,
 	name: 'Oxiedo',
-	description:
-		'ORMAS is a neural network training architecture that names the component that broke while a model trains, so a failed run is diagnosed rather than rerun.',
+	// Google's site-name system reads name and alternateName from the homepage WebSite node.
+	alternateName: 'oxiedo.com',
+	description: ORMAS_DEFINITION,
 	publisher: { '@id': ORG_ID },
 	inLanguage: 'en',
 };
@@ -268,8 +295,10 @@ const breadcrumbLd = breadcrumbs?.length
 
 // The pages that are ABOUT the company get `about`; the rest would be
 // overclaiming — /careers is not a page about Oxiedo as an entity, it is a page
-// the entity publishes, which is what `publisher` says.
+// the entity publishes, which is what `publisher` says. The pages about the
+// architecture point at ORMAS the same way (2026-12-14).
 const ORG_PAGES = new Set(['/', '/about', '/press', '/manifesto']);
+const ORMAS_PAGES = new Set(['/technology', '/compute', '/black-box', '/faq']);
 
 // dateModified from the same table the sitemap reads, so the two can never disagree about
 // when a page last changed — a crawler that finds them contradicting each other discounts
@@ -278,10 +307,13 @@ const ORG_PAGES = new Set(['/', '/about', '/press', '/manifesto']);
 const modified = (lastmod as Record<string, string>)[pathname];
 
 // The specific WebPage subtype where one exists, so a crawler knows what kind of page it is
-// reading without inferring it. /faq is not here: it declares its own FAQPage node.
+// reading without inferring it. /faq is the FAQPage itself (2026-12-14): it used to add a second,
+// unrelated FAQPage node beside this one, so one URL declared two pages. Its questions now
+// arrive through `pageNode`.
 const PAGE_TYPES: Record<string, string> = {
 	'/about': 'AboutPage',
 	'/contact': 'ContactPage',
+	'/faq': 'FAQPage',
 	'/insights': 'CollectionPage',
 };
 
@@ -296,6 +328,7 @@ const webPageLd = {
 	inLanguage: 'en',
 	...(modified ? { dateModified: modified } : {}),
 	...(ORG_PAGES.has(pathname) ? { about: { '@id': ORG_ID } } : {}),
+	...(ORMAS_PAGES.has(pathname) ? { about: { '@id': ORMAS_ID } } : {}),
 	...(pathname === '/about' ? { mainEntity: { '@id': FOUNDER_ID } } : {}),
 	// speakable names the two lines an assistant should read aloud or quote for "what is
 	// Oxiedo": the headline and the line under it, both of which are plain statements.
@@ -303,6 +336,7 @@ const webPageLd = {
 		? { speakable: { '@type': 'SpeakableSpecification', cssSelector: ['.hero-headline', '.hero-subhead'] } }
 		: {}),
 	...(breadcrumbLd ? { breadcrumb: { '@id': CRUMB_ID } } : {}),
+	...pageNode,
 };
 
 const graph = [
@@ -313,8 +347,8 @@ const graph = [
 	deepmathLd,
 	websiteLd,
 	ormasLd,
-	webPageLd,
-	breadcrumbLd,
+	isNotFound ? null : webPageLd,
+	isNotFound ? null : breadcrumbLd,
 	...(Array.isArray(schema) ? schema : schema ? [schema] : []),
 ]
 	.filter(Boolean)
@@ -331,8 +365,10 @@ const pageLd = { '@context': 'https://schema.org', '@graph': graph };
 		<title>{pageTitle}</title>
 		<meta name="description" content={desc} />
 		<meta name="author" content="Rokib Al Dhin Raadh" />
-		<link rel="canonical" href={canonical} />
-		{!indexable && <meta name="robots" content="noindex, follow" />}
+		{!isNotFound && <link rel="canonical" href={canonical} />}
+		{/* max-image-preview:large lets Google show the 1200×630 cards at full size in Discover
+		    and image results; without it the default is a thumbnail. */}
+		<meta name="robots" content={indexable ? 'max-image-preview:large' : 'noindex, follow'} />
 
 		{/* SEARCH ENGINE OWNERSHIP VERIFICATION. These prove control of the domain to a webmaster
 		    console; they are not ranking signals and they carry no script. They sit in the shared
@@ -365,7 +401,7 @@ const pageLd = { '@context': 'https://schema.org', '@graph': graph };
 		<meta property="og:site_name" content="Oxiedo" />
 		<meta property="og:title" content={pageTitle} />
 		<meta property="og:description" content={desc} />
-		<meta property="og:url" content={canonical} />
+		{!isNotFound && <meta property="og:url" content={canonical} />}
 		<meta property="og:image" content={ogImage} />
 		<meta property="og:image:width" content="1200" />
 		<meta property="og:image:height" content="630" />

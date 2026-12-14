@@ -23,10 +23,12 @@ export interface Props {
 	 *  banner (it is the current page) so it takes this page's own path. */
 	trail?: Array<{ label: string; href?: string }>;
 	schema?: Record<string, unknown> | Array<Record<string, unknown>>;
+	/** Extra properties for the page's own WebPage node. See Base.astro. */
+	pageNode?: Record<string, unknown>;
 	ogImagePath?: string;
 }
 
-const { title, description, indexable, trail, schema, ogImagePath } = Astro.props;
+const { title, description, indexable, trail, schema, pageNode, ogImagePath } = Astro.props;
 
 const here = Astro.url.pathname.replace(/\/$/, '') || '/';
 const breadcrumbs = trail
@@ -34,7 +36,7 @@ const breadcrumbs = trail
 	.map((c) => ({ name: c.label, path: c.href ?? here }));
 ---
 
-<Base title={title} description={description} indexable={indexable} breadcrumbs={breadcrumbs} schema={schema} ogImagePath={ogImagePath}>
+<Base title={title} description={description} indexable={indexable} breadcrumbs={breadcrumbs} schema={schema} pageNode={pageNode} ogImagePath={ogImagePath}>
 	<a href="#main-content" class="skip-link">Skip to content</a>
 	<Nav />
 	<main id="main-content">
