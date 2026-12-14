@@ -4,15 +4,36 @@ A content mirror of the built site for agents, so nothing has to read the codeba
 what the site says. Reads the BUILT html, not the source, so what lands here is exactly what
 a visitor sees: data files are already interpolated and every template is already expanded.
 """
-import os, re, glob, html, json
+import os, re, sys, glob, html, json
 from bs4 import BeautifulSoup, NavigableString, Tag
 
-OUT = 'site-content'
+# An optional first argument writes the mirror somewhere else, so a change to this script can
+# be checked against a scratch directory without touching the committed mirror (2026-12-14).
+OUT = sys.argv[1] if len(sys.argv) > 1 else 'site-content'
 DROP_CLASS = {'faq-q-icon', 'accordion-icon', 'eyebrow-bullet', 'contact-form-honeypot',
               'nav-mobile', 'skip-link', 'reveal-sr',
               # The demo tour's overlay: a launcher, a caption bar and pop-ups filled at run
               # time. Interactive chrome, like the nav, not something a reader reads.
-              'dt'}
+              'dt',
+              # 2026-12-14 (GEO audit G-02, G-11). The replay console's controls, readouts and
+              # panels are empty until JS fills them, so mirrored they were a run of labels,
+              # dashes and table headers with no values. The stripe and the plain-language line
+              # stay. The home model's per-panel kind, stock question and link repeated six
+              # times, and the FAQ search and its counter are controls.
+              'rp-appbar', 'rp-metrics', 'rp-bar', 'rp-failed', 'rp-beat', 'rp-controls',
+              'rp-guide', 'rp-tabs', 'rp-recordband',
+              'hm-panel-kind', 'hm-panel-q', 'hm-panel-link',
+              'faq-search', 'faq-count'}
+
+def skipped(node):
+    """Chrome, or not rendered. An element carrying the `hidden` attribute is not on screen
+    when the page loads (an empty state, a closed dialog, a hint shown later), so it is not
+    what the page says (2026-12-14, G-03)."""
+    return bool(set(node.get('class') or []) & DROP_CLASS) or node.has_attr('hidden')
+
+# No space is added next to punctuation that attaches to its neighbour.
+_NO_SPACE_BEFORE = tuple(',.;:!?)]}%')
+_NO_SPACE_AFTER = tuple('([{/')
 
 def inline(node):
     """Inline markup only. Links keep their href; decorative spans are dropped."""
@@ -22,24 +43,32 @@ def inline(node):
         return ''
     if node.name in ('script', 'style', 'svg', 'noscript'):
         return ''
-    if set(node.get('class') or []) & DROP_CLASS:
+    if skipped(node):
         return ''
     # Adjacent element siblings with NO text node between them are a layout pattern — a label
     # span beside a value span — and concatenating them raw yields "AI TrainingIs this run
     # failing". Separate those, and only those: a <strong> inside a sentence always has text
     # nodes around it, so it is untouched.
-    pieces, prev_was_styled = [], False
+    pieces, prev_was_styled, prev_was_tag = [], False, False
     for c in node.children:
         piece = inline(c)
         if not piece:
             continue
-        styled = bool(isinstance(c, Tag) and c.name in ('span', 'div') and c.get('class'))
+        is_tag = isinstance(c, Tag)
+        styled = bool(is_tag and c.name in ('span', 'div') and c.get('class'))
         if pieces and pieces[-1][-1:].isalnum() and piece[:1].isalnum():
             # A styled span that runs straight into what follows is a label ("Done when",
             # "AI Training"), so it takes a dash. Anything else just needs the missing space.
             pieces.append(' — ' if prev_was_styled else ' ')
+        elif (pieces and prev_was_tag and is_tag and (prev_was_styled or styled)
+              and not pieces[-1][-1:].isspace() and not piece[:1].isspace()
+              and not piece.startswith(_NO_SPACE_BEFORE)
+              and not pieces[-1].endswith(_NO_SPACE_AFTER)):
+            # A figure span beside its label span: "80.3%" then "Recovery…" came out as
+            # "80.3%Recovery", because a trailing "%" is not alphanumeric (2026-12-14, G-03).
+            pieces.append(' ')
         pieces.append(piece)
-        prev_was_styled = styled
+        prev_was_styled, prev_was_tag = styled, is_tag
     inner = ''.join(pieces)
     if node.name in ('strong', 'b'):
         return f'**{inner.strip()}**' if inner.strip() else ''
@@ -70,7 +99,7 @@ def blocks(node, out, depth=0):
         if not isinstance(el, Tag) or el.name in ('script', 'style', 'svg', 'noscript'):
             continue
         cls = set(el.get('class') or [])
-        if cls & DROP_CLASS:
+        if skipped(el):
             continue
 
         # --- the two interactive patterns, flattened to question + answer ---------------
@@ -104,6 +133,13 @@ def blocks(node, out, depth=0):
             t = txt(el)
             if t:
                 out.append('#' * min(int(el.name[1]) + 1, 6) + ' ' + t)
+            continue
+        if el.name == 'pre':
+            # Preformatted text (the BibTeX block on /press) keeps its line breaks, fenced, so
+            # it can be copied as written rather than as one run-on line (2026-12-14, G-10).
+            t = el.get_text().strip('\n')
+            if t.strip():
+                out.append('```\n' + t + '\n```')
             continue
         if el.name == 'p':
             t = txt(el)
