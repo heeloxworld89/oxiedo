@@ -8,7 +8,9 @@ import type { APIRoute } from 'astro';
 
 const SITE = 'https://oxiedo.com';
 const pages = import.meta.glob('/site-content/*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
-const ORDER = ['home', 'technology', 'black-box', 'about', 'press', 'product', 'licensing', 'data', 'invest', 'faq'];
+// 2026-12-14: product, licensing and invest left with their pages; compute and manifesto joined.
+// Missing mirrors are skipped by the filter below, and site-content/_inactive/ is outside the glob.
+const ORDER = ['home', 'compute', 'technology', 'black-box', 'manifesto', 'about', 'press', 'data', 'faq'];
 
 export const GET: APIRoute = () => {
 	const sections = ORDER.map((name) => pages[`/site-content/${name}.md`])

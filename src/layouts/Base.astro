@@ -49,7 +49,7 @@ const SITE = 'https://oxiedo.com';
 const pageTitle = title.toLowerCase().includes('oxiedo') ? title : `${title} — Oxiedo`;
 const desc =
 	description ??
-	'ORMAS is a neural network training architecture that makes per-component causal attribution a physical property of training, not something reconstructed afterwards.';
+	'ORMAS is a neural network training architecture that names the component that broke while a model trains, so a failed run is diagnosed rather than rerun. Per-component attribution is a physical property of training, not something reconstructed afterwards.';
 const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', SITE).href;
 // Per-page cards are rendered by scripts/build-og-cards.mjs into public/og/. The version
 // suffix is in the filename because X and LinkedIn cache a card by URL for weeks: a
@@ -87,7 +87,7 @@ const orgLd = {
 	name: 'Oxiedo',
 	url: SITE,
 	description:
-		'Oxiedo is a research company founded by Rokib Al Dhin Raadh, building ORMAS, a neural network training architecture that produces a causal account of its own behaviour as a physical consequence of how it learns.',
+		'Oxiedo is a research company founded by Rokib Al Dhin Raadh, building ORMAS, a neural network training architecture that names the part of itself that broke while it trains, so ML teams can diagnose a failed run instead of paying to rerun it.',
 	foundingDate: '2023',
 	// REQUIRED, and it was missing entirely. Google's organisation result does
 	// not render a logo it has to infer from a favicon; the property has to name
@@ -106,6 +106,8 @@ const orgLd = {
 	// "Oxiedo" is a misspelling of a drug brand.
 	knowsAbout: [
 		'Neural network training',
+		'Training compute efficiency',
+		'Training run reliability',
 		'Machine learning interpretability',
 		'Training-time telemetry',
 		'Data provenance',
@@ -137,7 +139,7 @@ const logoLd = {
 // human, so it is worth stating to a crawler in the same breath.
 //
 // IT LIVES HERE, not on the two pages that describe it. It was declared twice —
-// once in index.astro, once in product.astro — and the two copies had already
+// once in index.astro, once in product.astro (deactivated 2026-12-14) — and the two copies had already
 // drifted apart, which is the whole failure mode: a crawler reconciling two
 // different descriptions of one name concludes it is looking at two things, or
 // at one thing the site cannot describe consistently. Every page now carries
@@ -152,23 +154,23 @@ const ormasLd = {
 	'@id': ORMAS_ID,
 	name: 'ORMAS',
 	alternateName: 'Orchestrated Repair and Monitoring with Architectural Self-correction',
-	serviceType: 'Neural network training architecture, licensed per institution',
+	serviceType: 'Neural network training architecture, licensed per organisation',
 	category: 'Machine learning training architecture',
 	description:
-		'A neural network training architecture that records what a model took from each source of data as it trains, so data locked by regulation and contract becomes data an institution can defensibly train on.',
-	url: `${SITE}/product`,
+		'A neural network training architecture that attributes what happens during training to individual components as it trains, so when a run breaks it names the part that failed and the run can be diagnosed instead of paid for twice. Measured at CIFAR scale; transformer scale is not yet measured.',
+	url: `${SITE}/technology`,
 	provider: { '@id': ORG_ID },
 	subjectOf: [{ '@id': `${SITE}/#ormas-preprint` }, { '@id': `${SITE}/#deepmath-2026` }],
 	// NO aggregateRating and NO price: there are zero customers and the licence fee is agreed
 	// per institution. A fabricated rating is a manual action.
 	offers: {
 		'@type': 'Offer',
-		category: 'Annual deployment licence, per institution',
+		category: 'Licence, agreed per organisation',
 		availability: 'https://schema.org/PreOrder',
-		url: `${SITE}/licensing`,
+		url: `${SITE}/contact`,
 		priceSpecification: {
 			'@type': 'PriceSpecification',
-			description: 'Agreed per institution and written into the contract. No price list.',
+			description: 'Agreed per organisation and written into the contract. No price list.',
 		},
 	},
 };
@@ -242,7 +244,7 @@ const websiteLd = {
 	url: SITE,
 	name: 'Oxiedo',
 	description:
-		'ORMAS is a neural network training architecture that makes per-component causal attribution a physical property of training.',
+		'ORMAS is a neural network training architecture that names the component that broke while a model trains, so a failed run is diagnosed rather than rerun.',
 	publisher: { '@id': ORG_ID },
 	inLanguage: 'en',
 };
@@ -264,10 +266,10 @@ const breadcrumbLd = breadcrumbs?.length
 		}
 	: null;
 
-// The three pages that are ABOUT the company get `about`; the rest would be
+// The pages that are ABOUT the company get `about`; the rest would be
 // overclaiming — /careers is not a page about Oxiedo as an entity, it is a page
 // the entity publishes, which is what `publisher` says.
-const ORG_PAGES = new Set(['/', '/about', '/press']);
+const ORG_PAGES = new Set(['/', '/about', '/press', '/manifesto']);
 
 // dateModified from the same table the sitemap reads, so the two can never disagree about
 // when a page last changed — a crawler that finds them contradicting each other discounts
@@ -280,8 +282,6 @@ const modified = (lastmod as Record<string, string>)[pathname];
 const PAGE_TYPES: Record<string, string> = {
 	'/about': 'AboutPage',
 	'/contact': 'ContactPage',
-	'/product': 'CollectionPage',
-	'/sectors': 'CollectionPage',
 	'/insights': 'CollectionPage',
 };
 

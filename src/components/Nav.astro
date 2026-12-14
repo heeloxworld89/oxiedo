@@ -3,25 +3,18 @@
 //
 // REDESIGN 2026-09-06: plain links on the cream bar, current page pilled.
 //
-// SUBMENUS added 2026-09-06. Product opens onto the seven capability pages; Licensing opens onto
-// the four licence layers on its own page. Built on :hover + :focus-within with no JavaScript,
-// so the menus open for pointer and keyboard alike and still work with JS disabled — the parent
-// item is itself a real link to the section index, so nothing is reachable only via the menu.
+// SUBMENUS added 2026-09-06. Built on :hover + :focus-within with no JavaScript, so the menus
+// open for pointer and keyboard alike and still work with JS disabled — the parent item is itself
+// a real link to the section index, so nothing is reachable only via the menu.
+//
+// REFOCUSED 2026-12-14 (docs/superpowers/specs/2026-12-14-focus-compute-design.md). The bar was
+// built for a broad programme: Product, Sectors, Licensing, Invest. The site now has one thesis
+// for ML teams (open the black box, stop paying twice for the same training), so the bar carries
+// the research, the replay, where compute goes, the manifesto and the FAQ. The retired routes are
+// deactivated and redirected in vercel.json; nothing here may link to them.
 import Button from './Button.astro';
 import Logo from './Logo.astro';
-import { sectors } from '../data/sectors';
 
-// "INVEST IN US" IS NOT IN THE PRIMARY BAR, removed 2026-09-08. A raise advertised beside the
-// product reads as needing money before it reads as having something to sell, and it puts the
-// weakest fact about the company — that it is unfunded — in the most prominent furniture on every
-// page. /invest is a strong page and the round is real; both are better found than announced. It
-// now sits under Company, alongside About and Careers, and in the footer's Company column. An
-// investor who wants it finds it in one click; everybody else is not asked to think about it.
-//
-// Product now carries the submenu it always should have: it has seven children and is the
-// commercial spine, where Sectors has five and already had one. About becomes a Company menu so
-// /faq and /press stop being reachable only from the footer (/press was reachable from nowhere
-// at all). Top-level item count is unchanged.
 const links: Array<{
 	href: string;
 	label: string;
@@ -30,32 +23,14 @@ const links: Array<{
 	mark?: boolean;
 	children?: Array<{ href: string; label: string; meta?: string }>;
 }> = [
-	// PRODUCT HAS NO SUBMENU, deliberately. It had one, and it was wrong: a dropdown of seven names
-	// under "Product" presents them as seven destinations to choose between, which is the exact
-	// framing the product page exists to correct. There is one product. The seven applications are
-	// reachable from the page itself and from the footer sitemap, which is where depth belongs.
-	//
-	// Sectors keeps its submenu because five markets genuinely are five different destinations.
-	{ href: '/product', label: 'Product' },
-	{
-		href: '/sectors',
-		label: 'Sectors',
-		children: sectors.map((s) => ({
-			href: `/sectors/${s.id}`,
-			label: s.name,
-			meta: s.axis,
-		})),
-	},
-	{ href: '/licensing', label: 'Licensing' },
 	{ href: '/technology', label: 'Technology' },
 	{ href: '/black-box', label: 'Open the Black Box', mark: true },
-	// Data handling takes the primary slot rather than Insights. In these markets the first
-	// question after "what does it do" is "what happens to our data", and a policy page that is
-	// only reachable from a footer legal bar answers it too late. Insights stays reachable from
-	// the footer until there is something published on it.
-	{ href: '/data', label: 'Data' },
-	// FAQ is top level. It answers the questions that stop a deal, and burying it one level down
-	// meant the readers who most needed it never found it. Careers takes its place in the menu.
+	// Compute is the commercial consequence of the research, so it sits next to it.
+	{ href: '/compute', label: 'Compute' },
+	{ href: '/manifesto', label: 'Manifesto' },
+	// FAQ is top level. It answers the questions that stop an evaluation, and burying it one level
+	// down meant the readers who most needed it never found it.
+	// /data left the bar 2026-12-14; it stays in the footer legal bar as the privacy notice.
 	{ href: '/faq', label: 'FAQ' },
 	{
 		href: '/about',
@@ -63,7 +38,6 @@ const links: Array<{
 		children: [
 			{ href: '/about', label: 'About' },
 			{ href: '/careers', label: 'Careers' },
-			{ href: '/invest', label: 'Invest' },
 		],
 	},
 ];
@@ -196,8 +170,8 @@ const isCurrent = (href: string) => path === href || path.startsWith(href + '/')
 				{links.map((link) => (
 					<li>
 						{/* The parent stays a real link to its own index; the caret is a separate control,
-						    so tapping "Sectors" goes to /sectors and tapping the caret reveals the five
-						    markets. One tap target cannot do both jobs. */}
+						    so tapping "Company" goes to /about and tapping the caret reveals its
+						    pages. One tap target cannot do both jobs. */}
 						<div class="nav-mobile-row">
 							<a href={link.href} class="nav-mobile-link">{link.label}</a>
 							{link.children && (

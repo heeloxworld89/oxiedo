@@ -31,7 +31,7 @@ Allow: /
 # under `*` — for a staging path, an asset directory, anything — every unnamed agent inherits
 # it. A named group does not. These blocks are what makes that edit safe to make.
 #
-# This is a deliberate decision to be trained on and quoted. For a pre-revenue company whose
+# This is a deliberate decision to be trained on and quoted. For a young company whose
 # name an answer engine currently reads as a typo, being in the corpus is the distribution.
 
 # OpenAI: GPTBot trains, OAI-SearchBot indexes for ChatGPT search, ChatGPT-User fetches a page

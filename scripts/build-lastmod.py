@@ -16,7 +16,7 @@ example. A wrong lastmod is worse than none: it spends the signal and gets nothi
 WHAT COUNTS AS A CHANGE. A route's own page file, plus the data module it renders from. NOT
 the layout, the nav or the footer — those touch every page, and letting them count would
 rebuild exactly the "everything changed" pattern this exists to remove. A footer edit is not
-a change to /licensing.
+a change to /faq.
 """
 import json
 import subprocess
@@ -30,12 +30,10 @@ TODAY = __import__("datetime").date.today().isoformat()
 # Route -> the files whose content the route actually reflects.
 STATIC = {
     "/": ["src/pages/index.astro"],
-    "/product": ["src/pages/product.astro", "src/data/features.ts"],
     "/technology": ["src/pages/technology.astro"],
     "/black-box": ["src/pages/black-box.astro", "src/components/ReplayDemo.astro"],
-    "/sectors": ["src/pages/sectors.astro", "src/data/sectors.ts"],
-    "/licensing": ["src/pages/licensing.astro"],
-    "/invest": ["src/pages/invest.astro"],
+    "/compute": ["src/pages/compute.astro", "src/data/markets.ts"],
+    "/manifesto": ["src/pages/manifesto.astro"],
     "/faq": ["src/pages/faq.astro", "src/data/faq.ts"],
     "/data": ["src/pages/data.astro"],
     "/about": ["src/pages/about.astro"],
@@ -108,13 +106,9 @@ def main() -> int:
             return 1
         table[route] = d
 
-    # Generated routes: the template plus the data module that defines them.
-    feat = newest(["src/pages/product/[id].astro", "src/data/features.ts"])
-    for fid in ids_from("src/data/features.ts", r"^\t\tid: '([a-z-]+)'"):
-        table[f"/product/{fid}"] = feat
-    sect = newest(["src/pages/sectors/[id].astro", "src/data/sectors.ts"])
-    for sid in ids_from("src/data/sectors.ts", r"^\t\tid: '([a-z-]+)'"):
-        table[f"/sectors/{sid}"] = sect
+    # The generated /product/* and /sectors/* routes were removed 2026-12-14: those pages are
+    # deactivated (underscore-prefixed) and redirected. See
+    # docs/superpowers/specs/2026-12-14-focus-compute-design.md.
 
     OUT.write_text(json.dumps(dict(sorted(table.items())), indent="\t") + "\n")
     span = f"{min(table.values())} … {max(table.values())}"

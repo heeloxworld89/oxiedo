@@ -21,6 +21,46 @@
       "source": "/demo/:path*",
       "destination": "/black-box/:path*",
       "permanent": true
+    },
+    {
+      "source": "/sectors/ai-training",
+      "destination": "/compute",
+      "permanent": true
+    },
+    {
+      "source": "/product/warning-light",
+      "destination": "/compute",
+      "permanent": true
+    },
+    {
+      "source": "/product",
+      "destination": "/technology",
+      "permanent": true
+    },
+    {
+      "source": "/product/:path*",
+      "destination": "/technology",
+      "permanent": true
+    },
+    {
+      "source": "/sectors",
+      "destination": "/manifesto",
+      "permanent": true
+    },
+    {
+      "source": "/sectors/:path*",
+      "destination": "/manifesto",
+      "permanent": true
+    },
+    {
+      "source": "/licensing",
+      "destination": "/faq",
+      "permanent": true
+    },
+    {
+      "source": "/invest",
+      "destination": "/about",
+      "permanent": true
     }
   ],
   "headers": [

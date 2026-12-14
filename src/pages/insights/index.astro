@@ -5,6 +5,8 @@
 // as an abandoned section rather than one that has not started. An empty page on a live site
 // costs credibility unless it says why it is empty and hands the reader somewhere real, so it
 // now does both. The feed markup below is untouched and takes over the moment a post exists.
+// 2026-12-14: the team-size reason is gone with the rest of the company-status lines, and the
+// markets link now points at /compute.
 import Page from '../../layouts/Page.astro';
 import Eyebrow from '../../components/Eyebrow.astro';
 import { getCollection } from 'astro:content';
@@ -41,10 +43,8 @@ const posts = (await getCollection('insights')).sort(
 				<div class="insights-empty">
 					<p class="insights-empty-title">Nothing here yet, and that is on purpose.</p>
 					<p class="insights-empty-body">
-						Every hour spent writing about the work is an hour not spent on it, and at a team of
-						one that trade is not currently worth making. Posts will appear here when there is
-						something to report that is not already written up properly somewhere else on this
-						site, which at the moment everything is.
+						Posts will appear here when there is something to report that is not already
+						written up properly elsewhere on this site.
 					</p>
 					<p class="insights-empty-body">
 						The substance is not hidden. It is on these three pages.
@@ -54,7 +54,7 @@ const posts = (await getCollection('insights')).sort(
 							<a href="/technology"><strong>The technology</strong><span>The architecture, 383 experiments, the results, and a section on what is not established</span></a>
 						</li>
 						<li>
-							<a href="/sectors"><strong>The markets</strong><span>Five sectors, the regulation driving each, and the sources behind every figure</span></a>
+							<a href="/compute"><strong>Where compute goes</strong><span>What a failed training run costs, the sources behind every figure, and what is not yet measured</span></a>
 						</li>
 						<li>
 							<a href="/faq"><strong>The FAQ</strong><span>The questions an evaluation actually asks, answered without hedging</span></a>

@@ -1,5 +1,9 @@
-// Sitemap, generated at build time from the same data the pages are, so a new market or
-// application appears here without anyone remembering to add it.
+// Sitemap of the live routes.
+//
+// REFOCUSED 2026-12-14: /product, /sectors, /licensing, /invest and the generated /product/* and
+// /sectors/* routes are deactivated (underscore-prefixed, redirected in vercel.json) and are not
+// listed. /compute and /manifesto are added, and /press, indexable since 2026-09-17 but never
+// listed, is listed now.
 //
 // /404 is the only exclusion. /press was excluded until 2026-09-17 and is now indexable: it
 // carries the fast facts a journalist or a grant reviewer looks for.
@@ -13,11 +17,9 @@
 // The dates now come from src/data/lastmod.json, resolved from git per route by
 // scripts/build-lastmod.py and committed as data. A route's date moves when its own page file
 // or the data module it renders from moves; a change to the layout, the nav or the footer is
-// not a change to /licensing, and is deliberately not counted.
+// not a change to /faq, and is deliberately not counted.
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
-import { features } from '../data/features';
-import { sectors } from '../data/sectors';
 import lastmod from '../data/lastmod.json';
 
 // Confirmed 2026-09-08. Mirrors SITE in src/layouts/Base.astro — change both together.
@@ -26,20 +28,17 @@ const SITE = 'https://oxiedo.com';
 // priority is a hint, not a ranking factor. Ordered by how much of the argument each page carries.
 const routes: Array<{ path: string; priority: number }> = [
 	{ path: '/', priority: 1.0 },
-	{ path: '/product', priority: 0.9 },
+	{ path: '/compute', priority: 0.9 },
 	{ path: '/technology', priority: 0.9 },
 	{ path: '/black-box', priority: 0.8 },
-	{ path: '/sectors', priority: 0.8 },
-	{ path: '/licensing', priority: 0.8 },
-	{ path: '/invest', priority: 0.8 },
+	{ path: '/manifesto', priority: 0.7 },
 	{ path: '/faq', priority: 0.7 },
 	{ path: '/data', priority: 0.7 },
 	{ path: '/about', priority: 0.6 },
 	{ path: '/careers', priority: 0.6 },
 	{ path: '/contact', priority: 0.6 },
+	{ path: '/press', priority: 0.5 },
 	{ path: '/insights', priority: 0.4 },
-	...features.map((f) => ({ path: `/product/${f.id}`, priority: 0.7 })),
-	...sectors.map((s) => ({ path: `/sectors/${s.id}`, priority: 0.7 })),
 ];
 
 export const GET: APIRoute = async () => {

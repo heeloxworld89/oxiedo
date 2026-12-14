@@ -24,46 +24,29 @@
 // site furniture, not a call to action. rel="me" is what lets X verify it back to this domain.
 import Button from './Button.astro';
 import Logo from './Logo.astro';
-import { features } from '../data/features';
-import { sectors } from '../data/sectors';
 
-// The footer is the sitemap. Every route the site has is reachable from here in one click —
-// /press and /data were previously linked from nowhere at all, and the seven feature pages and
-// five sector pages were reachable only from their own index or the nav submenu.
+// The footer is the sitemap. Every live route is reachable from here in one click.
 //
-// The Product and Sectors columns are generated from the same data the pages are, so a feature
-// added to data/features.ts appears here without anyone remembering to add it.
+// REFOCUSED 2026-12-14 (docs/superpowers/specs/2026-12-14-focus-compute-design.md). The Product
+// and Sectors columns, the Licensing and Invest links and the RAISING NOW band are gone: those
+// routes are deactivated and redirected. Two columns remain, the research and the company.
 const groups = [
 	{
-		title: 'Product',
+		title: 'ORMAS',
 		links: [
-			{ href: '/product', label: 'Overview' },
-			...features.map((f) => ({ href: `/product/${f.id}`, label: f.name })),
-			{ href: '/licensing', label: 'Licensing' },
-		],
-	},
-	{
-		title: 'Sectors',
-		links: [
-			{ href: '/sectors', label: 'All sectors' },
-			...sectors.map((s) => ({ href: `/sectors/${s.id}`, label: s.name })),
-		],
-	},
-	{
-		title: 'Evidence',
-		links: [
-			{ href: '/black-box', label: 'The black box' },
-			{ href: '/technology', label: 'The technology' },
-			{ href: '/insights', label: 'Insights' },
+			{ href: '/technology', label: 'Technology' },
+			{ href: '/black-box', label: 'Open the Black Box' },
+			{ href: '/compute', label: 'Where compute goes' },
 			{ href: '/faq', label: 'FAQ' },
+			{ href: '/insights', label: 'Insights' },
 		],
 	},
 	{
 		title: 'Company',
 		links: [
+			{ href: '/manifesto', label: 'Manifesto' },
 			{ href: '/about', label: 'About' },
 			{ href: '/careers', label: 'Careers' },
-			{ href: '/invest', label: 'Invest' },
 			{ href: '/contact', label: 'Contact' },
 		],
 	},
@@ -81,11 +64,12 @@ const groups = [
 			    the homepage snippet it built was three body fragments stitched into a
 			    sentence that does not parse, because there was no definition to quote.
 			    A definition repeated in the footer of every page is the cheapest corroboration
-			    an entity extractor accepts. The thesis follows it; it does not lead. */}
+			    an entity extractor accepts. The thesis follows it; it does not lead.
+			    2026-12-14: the thesis is now the compute one; the definition still leads. */}
 			<p class="footer-thesis">
-				Oxiedo is a research company building ORMAS, a neural network training architecture.
-				The most valuable data in the world is locked up. ORMAS opens it, by making a network
-				account for what it took from every source as it learns.
+				Oxiedo is a research company building ORMAS, a neural network training architecture
+				that names the part of itself that broke while it trains. We are opening the black box
+				of neural networks, so that training stops paying twice for the same compute.
 			</p>
 			<Button variant="primary" href="/contact">Pre-book ORMAS</Button>
 		</div>
@@ -104,25 +88,12 @@ const groups = [
 		</nav>
 	</div>
 
-	<div class="footer-invest">
-		<div class="container footer-invest-inner">
-			<div class="footer-invest-copy">
-				<p class="footer-invest-label">RAISING NOW</p>
-				<p class="footer-invest-line">
-					Pre-seed, $750K on a post-money SAFE at a $7.5M cap, 18 months, five milestones with pass lines written first. The budget, the model and the limits are on the page.
-				</p>
-			</div>
-			<Button variant="primary" href="/invest">Invest in Us</Button>
-		</div>
-	</div>
-
 	<div class="footer-legal">
 		<div class="container footer-legal-inner">
-			{/* "A research company in formation" said "not a company yet" on every page of
-			    the site. The jurisdiction is named here too: a licensing company is asked
-			    where it contracts from before it is asked anything else, and the answer
-			    belongs somewhere permanent rather than only on the data page. */}
-			<p>Oxiedo · A licensing company · Delaware C-corporation formed at close · Founder based in Dhaka · Contracting runs through a UK-registered company, named in full in any agreement</p>
+			{/* 2026-12-14: company-status detail (jurisdiction, formation, location) left the
+			    site with the refocus. The entity is still identified where it matters: in full,
+			    in any agreement. */}
+			<p>Oxiedo · The contracting entity is named in full in any agreement</p>
 			<nav class="footer-legal-links" aria-label="Legal">
 				<a href="/data">Data handling</a>
 				<a
