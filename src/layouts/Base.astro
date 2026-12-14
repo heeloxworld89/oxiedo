@@ -67,7 +67,7 @@ const isNotFound = Astro.url.pathname.replace(/\/$/, '') === '/404';
 // Per-page cards are rendered by scripts/build-og-cards.mjs into public/og/. The version
 // suffix is in the filename because X and LinkedIn cache a card by URL for weeks: a
 // redesigned card at the same URL keeps previewing as the old one.
-const ogImage = new URL(ogImagePath ?? '/og/home-v3.png', SITE).href;
+const ogImage = new URL(ogImagePath ?? '/og/home-v4.png', SITE).href;
 const ogAlt = pageTitle;
 
 // ─── JSON-LD ────────────────────────────────────────────────────────────────
@@ -114,7 +114,7 @@ const orgLd = {
 	logo: { '@id': LOGO_ID },
 	image: { '@id': LOGO_ID },
 	founder: { '@id': FOUNDER_ID },
-	slogan: 'AI that can see inside itself, and fix what it finds.',
+	slogan: 'Opening the black box of neural networks, so ML teams stop paying twice for the same training.',
 	contactPoint: { '@type': 'ContactPoint', contactType: 'sales', url: `${SITE}/contact`, availableLanguage: 'en' },
 	// knowsAbout is the topic declaration. It is the one place the site states,
 	// in machine-readable form, which field this name belongs to — which is the
@@ -233,7 +233,7 @@ const paperLd = {
 	publisher: { '@type': 'Organization', name: 'Zenodo', url: 'https://zenodo.org' },
 	isAccessibleForFree: true,
 	inLanguage: 'en',
-	image: `${SITE}/og/technology-v3.png`,
+	image: `${SITE}/og/technology-v4.png`,
 	about: { '@id': ORMAS_ID },
 };
 
@@ -253,7 +253,7 @@ const deepmathLd = {
 	about: { '@id': ORMAS_ID },
 	description:
 		'Presented as a poster at DeepMath 2026, the Conference on the Mathematical Theory of Deep Neural Networks (Columbus, Ohio, 29–30 October 2026), on 30 October 2026. Accepted on 30 September 2026.',
-	image: `${SITE}/og/deepmath-2026-v3.png`,
+	image: `${SITE}/og/deepmath-2026-v4.png`,
 	// NO Event NODE. Until 2026-10-01 the conference was an Event under isPartOf, and because
 	// this graph is on every page (26 at the time), Google read it as 26 event listings, /licensing included,
 	// and raised Events warnings for each. Event markup belongs on the event's own page, which

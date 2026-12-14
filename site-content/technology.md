@@ -1,17 +1,17 @@
-# The ORMAS architecture, and 383 experiments
+# How ORMAS works: per-component attribution and the evidence
 
 - **URL:** `/technology`
-- **Page title:** The ORMAS architecture, and 383 experiments — Oxiedo
-- **Meta description:** Training runs fail where nobody can see, and the fix is a rerun. How a bounded gradient chain makes a network name the component that broke, 383 controlled experiments, and what is not yet established.
+- **Page title:** How ORMAS works: per-component attribution and the evidence — Oxiedo
+- **Meta description:** How ORMAS bounds each node's gradient chain so a network names the part that broke in training: the architecture, 383 experiments, and what is not established.
 
 ---
 THE TECHNOLOGY
 
-## Transparency is the mechanism. Not paying twice for training is the first use.
+## How ORMAS works. Transparency is the mechanism; not paying twice for training is the first use.
 
 +70.3 pp
 
-Recovery from catastrophic structural collapse, where a parameter-matched baseline is permanently dead
+Percentage points (pp) recovered from catastrophic structural collapse, where a parameter-matched baseline is permanently dead
 
 383
 
@@ -19,7 +19,7 @@ Controlled experiments across four architecture families, every run reproducible
 
 DeepMath
 
-The stability analysis is accepted for a poster at DeepMath 2026, presented 30 October
+The stability analysis was presented as a poster at DeepMath 2026, on 30 October 2026
 
 3
 
@@ -27,13 +27,13 @@ Published runs where ORMAS loses to the baseline, named on this page next to the
 
 The research behind every number on this page
 
-Every figure below comes from the preprint, and each result cites the table or section it comes from. The stability analysis behind it is accepted at DeepMath 2026.
+Every figure below comes from the preprint, and each result cites the table or section it comes from. The stability analysis behind it was presented at DeepMath 2026.
 
 Accepted · DeepMath 2026 · Poster
 
 ### Self-Repair as a Bounded Disturbance: Input-to-State Stability of Neural Network Training Dynamics
 
-[Rokib Al Dhin Raadh](/about#founder) · Conference on the Mathematical Theory of Deep Neural Networks · Columbus, Ohio · Presented 30 October 2026 · Public after the conference
+[Rokib Al Dhin Raadh](/about#founder) · Conference on the Mathematical Theory of Deep Neural Networks · Columbus, Ohio · Presented 30 October 2026 · Not yet public; linked here when DeepMath releases it
 
 [About DeepMath 2026](https://deepmath-conference.com/)
 
@@ -187,7 +187,7 @@ Parameter attribution
 
 Causal saliency through the bounded chain, per parameter
 
-Gradient conflict between the signals is resolved by PCGrad projection. Every continuous correction satisfies a mean-centring conservation constraint and is bounded by an Input-to-State Stability argument under local strong convexity, and the observed correction rate is consistent with that bound, which is the part that matters: the stability argument is testable, and it was tested.
+Gradient conflict between the signals is resolved by PCGrad projection (gradient surgery). Every continuous correction satisfies a mean-centring conservation constraint and is bounded by an Input-to-State Stability (ISS) argument under local strong convexity: a repair that is not a gradient step is treated as a bounded disturbance, and ISS says how much of it training can absorb and still settle. The observed correction rate is consistent with that bound, which is the part that matters: the stability argument is testable, and it was tested.
 
 **THE FIRST RESULT, REPLAYED**
 
@@ -359,11 +359,11 @@ Each is falsifiable, each carries a written prediction against it, and each runs
 
   ~20 GPU-hr
 
-None has been run. A negative result on any of them narrows the programme rather than ending it: what the completed architecture already does depends on none of the four.
+None has been run. A negative result on any of them narrows the programme rather than ending it: what the completed architecture already does depends on none of the four.[What lead time decides](/compute#cp-boundary-title), and why the compute saving is stated as an aim, is set out on the compute page.
 
 The intellectual property position
 
-The completed architecture is released in full on publication: reproducible, free for research and teaching, permanently. That commitment is written into the licence rather than promised. It is the credential, and it is deliberately not the moat.
+The preprint is already public. The research release that follows it, the code and the full experimental archive, will be reproducible and free for research and teaching, permanently. That commitment is written into the licence rather than promised. The release is how the results are checked; what is held is described below.
 
 What is held is the programme above: the mechanism by which attribution extends from components to data, the artefact format, the calibration procedure that turns a general bound into a validated one for a specific deployment, and the record a team accumulates by running it. The first is a trade secret until we release it on our own terms. The last cannot be transferred at all, because it belongs to them.
 
@@ -371,7 +371,7 @@ What is held is the programme above: the mechanism by which attribution extends 
 
 ### Three published runs finish behind the baseline, and one rerun favours a plain reset.
 
-A results page that shows only the wins is not a record. The first three are the published runs where a standard network does better, with the numbers from[the paper](https://doi.org/10.5281/zenodo.21730363)(Table 2 and supplementary §O) and the reason for each. The fourth is a later rerun on one seed, stated here because it bears on what is claimed.
+A results page that shows only the wins is not a record. The first three are the published runs where a standard network does better, with the numbers from[the paper](https://doi.org/10.5281/zenodo.21730363)(Table 2 and supplementary §O) and the reason for each. The fourth is a later rerun on one seed, stated here because it bears on what is claimed. The adversarial run can be[replayed where it loses](/black-box?scenario=adversarial).
 
 Adversarial weight injection
 
@@ -393,7 +393,7 @@ On a one-seed rerun of the headline lesion, a plain reset reached 83.3%, ORMAS 7
 
 ### Stated here, in the same place as the results.
 
-A research page that lists only what worked is a marketing page wearing a lab coat. These are the boundaries of the evidence, and they are the first thing a serious evaluator should be able to find.
+A research page that lists only what worked is a marketing page wearing a lab coat. These are the boundaries of the evidence, and they are the first thing a serious evaluator should be able to find. [How much compute it saves, and why that is unmeasured](/faq#compute-saving), is answered in the FAQ.
 
 - Every result on this page is CIFAR-10 or CIFAR-100. No clinical, financial, biological or production data has been used.
 
@@ -405,30 +405,30 @@ A research page that lists only what worked is a marketing page wearing a lab co
 
 - How far ahead of the loss curve the component signal fires has not been measured, so how much training compute it saves is not yet established. That is the next measurement.
 
-- Resetting a dead unit is not new. It is prior art (ReDo, ICML 2023; Continual Backprop, Nature 2024), and the code for both is open. What is claimed here is the per-component detector and the record, not the reset.
+- Resetting a dead unit is not new. It is prior art (ReDo, ICML 2023, which resets dormant neurons; Continual Backprop, Nature 2024), and the code for both is open. What is claimed here is the per-component detector and the record, not the reset.
 
 **The scope of the claim, stated exactly.** We do not claim state-of-the-art accuracy on clean benchmarks, and we do not claim to replace specialised noisy-label algorithms. The claim is that a single-network architecture can achieve competitive accuracy while providing mechanistically logged, per-component causal attribution that no prior single-network method offers, and that this structural transparency is what enables recovery from failures standard architectures cannot detect.
 
 The claim is transparency. The accuracy gap is its evidence.
 
-[Request the technical briefing](/contact)
+[Pre-book ORMAS for training](/contact?intent=pre-book#pre-book)
 
 [See where the compute goes](/compute)
 
 ### Evaluating the mechanism?
 
-Every engagement starts with one specific problem: a run that died, a run that degraded without anyone seeing why, a dataset nobody can vouch for.
+Every engagement starts with one specific problem: a run that died, a run that degraded without anyone seeing why, a loss spike nobody could explain afterwards.
 
 We reply within a few days. Every message is read by a person.
 
-#### Start a conversation
+#### Talk to us about ORMAS
 
-Describe what has to be visible inside the models, and we will say plainly whether this is the right thing for it.
+Bring one specific training failure. That is the whole first conversation.
 
 Useful to bring
 
-- What is being trained and what has to be proven about it
+- The failure that currently cannot be diagnosed
 
-- Anything already tried
+- What it costs to find it by hand
 
-[Send a message](/contact?intent=other#other)
+[Start the conversation](/contact?intent=pre-book#pre-book)

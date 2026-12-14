@@ -2,7 +2,7 @@
 
 - **URL:** `/contact`
 - **Page title:** Contact: pre-book or ask — Oxiedo
-- **Meta description:** Five ways in: pre-book ORMAS for training, press, a data request, a falsification attempt, or anything else. Every message is read by a person and answered within a few days.
+- **Meta description:** Pre-book ORMAS for training, or write about press, a data request or a falsification attempt. Every message is read by a person and answered within days.
 
 ---
 CONTACT
@@ -28,7 +28,7 @@ PRE-BOOK · TRAINING INFRASTRUCTURE
 
 #### Pre-book ORMAS for training runs
 
-ORMAS is training infrastructure for ML teams: one line around the training loop, a health signal from every component at every step, and the part that broke named at the step it broke, so a failed run is diagnosed rather than rerun. It starts read-only, on the team’s own training infrastructure, with nothing leaving that environment and nothing touching the weights. Pre-booking reserves it for the team’s runs ahead of general availability, with terms agreed per organisation.
+ORMAS is Oxiedo’s training infrastructure for ML teams: a network defined under its architecture, one line around the training loop, a health signal from every component at every step, and the part that broke named at the step it broke, so a failed run is diagnosed rather than rerun. It starts read-only, on the team’s own training infrastructure, with nothing leaving that environment and nothing touching the weights. Pre-booking reserves it for the team’s runs ahead of general availability, with terms agreed per organisation.
 
 - Field: Name, role and organisation *
 

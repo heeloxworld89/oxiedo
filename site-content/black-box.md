@@ -215,7 +215,7 @@ The claim is not that a network can now be read. It is that a single-network arc
 
 #### Pre-book ORMAS for training runs
 
-ORMAS is training infrastructure for ML teams: one line around the training loop, a health signal from every component at every step, and the part that broke named at the step it broke, so a failed run is diagnosed rather than rerun.
+ORMAS is Oxiedo’s training infrastructure for ML teams: a network defined under its architecture, one line around the training loop, a health signal from every component at every step, and the part that broke named at the step it broke, so a failed run is diagnosed rather than rerun.
 
 [Pre-book ORMAS for training](/contact?intent=pre-book#pre-book)
 

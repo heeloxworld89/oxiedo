@@ -2,7 +2,7 @@
 
 - **URL:** `/data`
 - **Page title:** Data handling: three modes, separated in law — Oxiedo
-- **Meta description:** Three modes with distinct legal shapes. Under a deployment licence we receive nothing, so no Article 28 relationship arises and no BAA is required.
+- **Meta description:** How Oxiedo handles data, in three modes with distinct legal shapes. Under a deployment licence it receives nothing, so no Article 28 relationship arises.
 
 ---
 DATA HANDLING
@@ -14,7 +14,7 @@ Most data policies describe what a company does with data it has collected. This
 That is an architectural property rather than a promise, which matters: a commitment can be broken, and a system with no outbound route cannot be. It also changes the legal analysis rather than merely softening it, and the three modes below are separated because they genuinely differ in law.
 
 - **Version** — 1.0
-- **Last updated** — September 2026
+- **Last updated** — 14 December 2026
 - **Entity** — The controller is the Oxiedo contracting entity, named in full in any agreement and before any data reaches us
 - **Governing law** — UK GDPR and the Data Protection Act 2018 apply to that controller as home law. EU GDPR applies under Article 3(2) for data subjects in the Union; the governing law of any engagement is set in its own contract
 

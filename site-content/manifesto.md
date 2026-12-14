@@ -2,7 +2,7 @@
 
 - **URL:** `/manifesto`
 - **Page title:** Manifesto: opening the black box of neural networks — Oxiedo
-- **Meta description:** Why we are opening the black box of neural networks, why training compute comes first, how far the work has come, and why the account matters beyond compute.
+- **Meta description:** Oxiedo's manifesto: why we are opening the black box of neural networks, why training compute comes first, how far the work has come, and what lies beyond it.
 
 ---
 MANIFESTO
@@ -19,7 +19,7 @@ I
 
 ### A network that fails cannot say where.
 
-Neural networks fail opaquely, and not because anybody built them carelessly. Global backpropagation diffuses every error signal across every parameter simultaneously, so precise fault localisation is not difficult; it is mathematically unavailable. When a layer dies mid-training, what a practitioner observes is a collapsed loss curve and no mechanism whatsoever for identifying which component failed, when, or why.
+Neural networks fail opaquely, and not because anybody built them carelessly: global backpropagation diffuses every error signal across every parameter at once, so precise fault localisation is mathematically unavailable.
 
 This was never a tooling failure. The quantity was not being withheld. In a network where every gradient touches every parameter, there is no component whose behaviour can be isolated from the aggregate, so there is nothing for a question to be put to. The trail does not go cold. It was never laid.
 
@@ -27,7 +27,7 @@ For a decade the field has attacked this as an inference problem, asking what a 
 
 Transparency is not something to recover from a finished network. It is something to build into how the network trains.
 
-One architectural decision, bounding each node's local gradient chain to exactly four operations, keeps every component individually addressable for the whole run. The network then writes its own account as it trains, rather than leaving a second procedure to estimate one afterwards.
+ORMAS, the training architecture Oxiedo builds, rests on one architectural decision: bounding each node's local gradient chain to exactly four operations, which keeps every component individually addressable for the whole run. The network then writes its own account as it trains, rather than leaving a second procedure to estimate one afterwards.[The bounded chain, in full](/technology#architecture), is on the technology page.
 
 II
 
@@ -35,7 +35,7 @@ II
 
 ### First, the cost that is already on an invoice.
 
-Every organisation that builds with machine learning now trains models, from large language models to small domain-specific builds, and every one of them pays for the compute. A training run is the most expensive thing most AI organisations own, and it is supervised by the one instrument that cannot see inside it. When a run breaks, the loss curve, the gradient-norm chart and the checkpoint all report the same thing at the same time: something went wrong. None of them names which part, or when it started. So the only safe remedy is to discard everything since the last checkpoint and train it again. The same training is paid for twice.
+Every organisation that builds with machine learning now trains models, from large language models to small domain-specific builds, and every one of them pays for the compute. A training run is the most expensive thing most AI organisations own, and it is supervised by the one instrument that cannot see inside it. When a run breaks, the loss curve, the gradient-norm chart and the checkpoint all report the same thing at the same time: something went wrong. None of them names which part, or when it started. So the only safe remedy is to discard everything since the last checkpoint and train it again. The same training is paid for twice.[The figures large runs publish about themselves](/compute#evidence) are on the compute page.
 
 That is why we start here. The person who owns the training run does not need to be convinced the problem exists: they lost money to it recently, they can name the run, and they can find the invoice. The budget is compute, not governance and not compliance. A component that names itself when it fails is worth something on the first run, without waiting for a regulation or a contract to change.
 
@@ -63,7 +63,7 @@ III
 
 ### Measured, with the boundary stated in the same place.
 
-Across 383 controlled experiments on four architecture families, every run reproducible from seed, the network names its own failures. When two components were destroyed mid-run, both were named two steps later. When a layer was surgically zeroed on a network that had reached 85.1%, it was diagnosed within one epoch and recovered to 80.3%, where a parameter-matched standard network stayed at 10.0% on every seed. Through a sequential task shift with no replay buffer, it retained 94.6% of the first task against 47.3% for a standard ResNet-18. The stability analysis behind it is accepted for a poster at DeepMath 2026.
+Across 383 controlled experiments on four architecture families, every run reproducible from seed, the network names its own failures. When two components were destroyed mid-run, both were named two steps later. When a layer was surgically zeroed on a network that had reached 85.1%, it was diagnosed within one epoch and recovered to 80.3%, where a parameter-matched standard network stayed at 10.0% on every seed. Through a sequential task shift with no replay buffer, it retained 94.6% of the first task against 47.3% for a standard ResNet-18. The stability analysis behind it was presented as a poster at DeepMath 2026.
 
 Every one of those results is on CIFAR-10 or CIFAR-100. Transformers are a stated target, not a demonstrated result. Three published runs finish behind the baseline, and on one rerun a plain reset recovered better than ORMAS; all of it is named next to the wins. The conditions for every figure, and every run where it loses, are on [the technology page](/technology).
 
@@ -137,7 +137,7 @@ V
 
   #### Publish the mechanism
 
-  The architecture and every experiment behind it are released on publication and free for research from that day. Credibility here rests on results anyone can reproduce, which is why every experiment regenerates from seed. If the result is wrong, the field establishing that quickly is the better outcome.
+  The preprint is public, and the research release that follows it, the code and every experiment behind it, is free for research from that day. Credibility here rests on results anyone can reproduce, which is why every experiment regenerates from seed. If the result is wrong, the field establishing that quickly is the better outcome.
 
 2. 02
 

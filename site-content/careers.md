@@ -2,7 +2,7 @@
 
 - **URL:** `/careers`
 - **Page title:** Careers: open research and commercial roles — Oxiedo
-- **Meta description:** Open positions at Oxiedo: research engineering, commercial leadership, a dataset partnership, and specialist regulatory engagements, all in service of opening the black box of neural networks.
+- **Meta description:** Open roles at Oxiedo in research engineering, commercial leadership, dataset partnership and regulatory work, all in service of opening the black box.
 
 ---
 CAREERS

@@ -2,22 +2,20 @@
 
 - **URL:** `/`
 - **Page title:** Oxiedo: open the black box, stop paying twice for training
-- **Meta description:** ORMAS opens the black box of neural networks so ML teams stop paying twice for training: a failed run is diagnosed by component, not rerun.
+- **Meta description:** Oxiedo is the company building ORMAS, opening the black box of neural networks so that ML teams stop paying twice for the same training. Pre-booking is open.
 
 ---
-[Accepted — DeepMath 2026 · poster · the stability theory behind ORMAS →](/technology#deepmath)
+[Presented — DeepMath 2026 · poster · the stability theory behind ORMAS →](/technology#deepmath)
 
-**ORMAS · OPENING THE BLACK BOX OF NEURAL NETWORKS**
+## We are opening the black box of neural networks, so ML teams stop paying twice for the same training. AI that can see inside itself, and fix what it finds.
 
-## AI that can see inside itself, and fix what it finds.
+- +70.3 — percentage points recovered on CIFAR after a layer was destroyed mid-training (baseline stays at 10.0%)
 
-- +70.3 — points recovered after a layer was destroyed mid-training
-
-- 94.6% kept after learning a new task, with no replay
+- 94.6% of the first task kept after learning a second, with no replay (baseline 47.3%)
 
 - 383 — controlled experiments, each reproducible from seed
 
-Break it mid-training. It names what broke.
+Break an ORMAS network mid-training. It names what broke.
 
 Two steps later, by name. Then it repairs itself.
 
@@ -27,9 +25,9 @@ A training run breaks where nobody can see it. The loss curve moves only after t
 
 [Pre-book ORMAS for training](/contact?intent=pre-book#pre-book)
 
-[Watch it heal itself](/black-box)
+[Watch it name what broke](/black-box)
 
-[Accepted — DeepMath 2026 · poster →](/technology#deepmath)
+[Presented — DeepMath 2026 · poster →](/technology#deepmath)
 
 What a training team can see when a run goes wrong
 
@@ -125,9 +123,9 @@ Where the research stands
 
 - [Measured · a destroyed component named two steps later, on CIFAR](/black-box)
 
-- [Next · lead time over the loss curve](/technology)
+- [Next · lead time over the loss curve](/compute#cp-boundary-title)
 
-- [Then · transformer scale](/technology)
+- [Then · transformer scale](/faq#transformers)
 
 **WHAT AN ML TEAM GETS**
 
@@ -159,13 +157,15 @@ The diagnostics run with corrections switched off. The full signal is emitted an
 
 #### One line around the training loop
 
-A context manager or callback, never a required base class. The signal exports to JSONL, a webhook, or the experiment tracker already in place.
+For a network defined under the ORMAS architecture, the training loop is wrapped in one line: a context manager or callback, never a required base class. Attaching it to a network that was not built that way is the wrapper-viability measurement, not yet run. The signal exports to JSONL, a webhook, or the experiment tracker already in place.
 
 05
 
 #### The same model
 
 Same architecture, same inference cost, no change to the serving path. Training overhead for the full system is measured at 1.35× on a graph backbone and 2.16× on a CNN; the read-only path has not been separately benchmarked.
+
+[What the instrumentation costs in compute](/faq#overhead)
 
 06
 
@@ -353,7 +353,7 @@ Not yet measured
 
 Lead time: how far ahead of the loss curve the signal fires, which is what decides how much compute a team saves. And transformer scale, with the prediction written down before the run.
 
-Its stability analysis is accepted for a poster at [DeepMath 2026](/technology#deepmath). 383 controlled experiments across four architecture families, designed, built and run by founder [Rokib Al Dhin Raadh](/about#founder). All results on CIFAR-10 and CIFAR-100. [The technology page](/technology) carries the full conditions, the error bars, and every run where it loses.
+Its stability analysis was presented as a poster at [DeepMath 2026](/technology#deepmath) on 30 October 2026. 383 controlled experiments across four architecture families, designed, built and run by founder [Rokib Al Dhin Raadh](/about#founder). All results on CIFAR-10 and CIFAR-100. [The technology page](/technology) carries the full conditions, the error bars, and [every run where it loses](/technology#where-it-loses).
 
 **THE EVIDENCE · OUTSIDE REVIEW**
 
@@ -363,7 +363,7 @@ Rokib Al Dhin Raadh on why a network that repairs itself still trains stably. Wh
 
 - Cohere Labs Open Science Community, ML Math series.
 
-- The same analysis is accepted for a poster at [DeepMath 2026](/technology#deepmath).
+- The same analysis was presented as a poster at [DeepMath 2026](/technology#deepmath).
 
 - The run it explains is replayable: [watch it heal itself](/black-box).
 
@@ -425,7 +425,7 @@ SHAP · LIME · Integrated Gradients
 
 Explain why a finished model made one particular prediction. These answer a different question well. They were never built to observe a model being trained, and do not claim to be.
 
-Weights & Biases · MLflow
+Weights & Biases · TensorBoard · MLflow
 
 Excellent at recording what happened to a training run. They cannot record what happened inside the model.
 
@@ -451,7 +451,7 @@ A network that can account for what it did to itself is useful beyond the traini
 
 ### ORMAS is training infrastructure. Pre-booking reserves it for a team's runs.
 
-ORMAS is training infrastructure for ML teams: one line around the training loop, a health signal from every component at every step, and the part that broke named at the step it broke, so a failed run is diagnosed rather than rerun.
+ORMAS is Oxiedo’s training infrastructure for ML teams: a network defined under its architecture, one line around the training loop, a health signal from every component at every step, and the part that broke named at the step it broke, so a failed run is diagnosed rather than rerun.
 
 It starts read-only, on the team’s own training infrastructure, with nothing leaving that environment and nothing touching the weights. Pre-booking reserves it for the team’s runs ahead of general availability, with terms agreed per organisation. There is no price list and no limit on how many teams are accepted. The reason to move early is that the integration is still being shaped around the training stacks of the teams that ask first, not that places are scarce.
 

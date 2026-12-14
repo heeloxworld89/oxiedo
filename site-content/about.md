@@ -2,18 +2,18 @@
 
 - **URL:** `/about`
 - **Page title:** About Oxiedo: founded by Rokib Al Dhin Raadh
-- **Meta description:** Oxiedo was founded by Rokib Al Dhin Raadh, its CEO and the inventor of ORMAS. The founder, the origin of the research, how the company operates, and the work on opening the black box of neural networks.
+- **Meta description:** Oxiedo was founded by Rokib Al Dhin Raadh, inventor of ORMAS: the origin of the research, how the company works, and opening the black box of neural networks.
 
 ---
 ABOUT
 
-## We are opening the black box of neural networks.
+## Oxiedo, founded by Rokib Al Dhin Raadh to open the black box of neural networks.
 
 01
 
 ### What Oxiedo is
 
-A company opening the black box of neural networks. It builds ORMAS, training infrastructure that makes every component of a network report its own health as it trains, so the part that broke is named at the step it broke.
+Oxiedo is the company building ORMAS, opening the black box of neural networks so that ML teams stop paying twice for the same training. ORMAS is Oxiedo’s training infrastructure for ML teams: a neural network training architecture in which every component reports its own health as it trains, so the part that broke is named at the step it broke and a failed run is diagnosed rather than rerun.
 
 02
 
@@ -31,7 +31,7 @@ Measured on CIFAR-10 and CIFAR-100: a destroyed component named two steps after 
 
 ### Founded by Rokib Al Dhin Raadh, the inventor of ORMAS.
 
-Rokib Al Dhin Raadh founded Oxiedo and leads it as CEO. He is the inventor of ORMAS, the training architecture the company licenses: a neural network that records every change it makes to itself while it trains, names the part that broke, and repairs it.
+Rokib Al Dhin Raadh founded Oxiedo and leads it as CEO. He is the inventor of ORMAS, Oxiedo’s training infrastructure for ML teams: a neural network that records every change it makes to itself while it trains, names the part that broke, and repairs it.
 
 He started on the question in 2023: can a neural network give a truthful account of what it does to itself, while it does it? He spent 2024 and 2025 on research, the first attempt failing against its own destruction suite, and reached the first working version on 11 July 2026. He designed the architecture, wrote the code, ran every experiment and wrote the paper, which has been public since 1 August 2026. On 30 September 2026 his paper on the stability theory behind it was accepted for a poster at DeepMath 2026, the Conference on the Mathematical Theory of Deep Neural Networks.
 
@@ -43,9 +43,10 @@ Rokib Al Dhin Raadh
 
 Founder & CEO · Oxiedo
 
-- **Built** — ORMAS: the architecture, 16,316 lines of code, and all 383 controlled experiments
+- **Built** — ORMAS: the architecture, 16,316 lines of instrumentation, and all 383 controlled experiments
 - **Paper** — Sole author, [ORMAS: Neural Architectural Transparency Enables Autonomous Self-Correction](https://doi.org/10.5281/zenodo.21730363) (preprint, 1 August 2026)
-- **Accepted** — [Self-Repair as a Bounded Disturbance: Input-to-State Stability of Neural Network Training Dynamics](/technology#deepmath), poster at DeepMath 2026
+- **Presented** — [Self-Repair as a Bounded Disturbance: Input-to-State Stability of Neural Network Training Dynamics](/technology#deepmath), poster at DeepMath 2026, 30 October 2026
+- **Press** — [Fast facts, figures and the corrections policy](/press)
 - **Talk** — [When the Update Is Not a Gradient](https://www.youtube.com/watch?v=R75wEi3Ti-M), Cohere Labs Open Science Community
 - **Reviewer** — NeurIPS 2026, Trustworthy AI for Good workshop
 - **Before** — A twelve-month AI-run e-commerce experiment
@@ -91,13 +92,13 @@ Nothing here was planned from the beginning. The work began as a research questi
 
   #### Accepted at DeepMath 2026
 
-  The stability analysis behind ORMAS, “Self-Repair as a Bounded Disturbance: Input-to-State Stability of Neural Network Training Dynamics”, is accepted for a poster at DeepMath 2026, the Conference on the Mathematical Theory of Deep Neural Networks, held in Columbus, Ohio on 29–30 October; it is presented on 30 October. It is the first time the work has been reviewed and accepted outside the company.
+  The stability analysis behind ORMAS, “Self-Repair as a Bounded Disturbance: Input-to-State Stability of Neural Network Training Dynamics”, is accepted for a poster at DeepMath 2026, the Conference on the Mathematical Theory of Deep Neural Networks, held in Columbus, Ohio on 29–30 October; it was presented there on 30 October. It is the first time the work has been reviewed and accepted outside the company.
 
 7. Now
 
   #### Open for pre-booking, with the next measurement named
 
-  The architecture, the results and the reasoning are released in full on publication. What is licensed is ORMAS as training infrastructure for ML teams, starting read-only on their own training stack, and pre-bookings for training runs are being taken. The next measurement decides how much training compute this saves: how far ahead of the global loss curve the per-component signal fires. Transformer scale follows it. Neither has been measured yet, and both are stated here before anyone has to ask.
+  The preprint is public; the code and the full experimental archive follow in the research release. ORMAS is offered to ML teams as training infrastructure, starting read-only on their own training stack, and pre-bookings for training runs are being taken. The next measurement decides how much training compute this saves: how far ahead of the global loss curve the per-component signal fires. Transformer scale follows it. Neither has been measured yet, and both are stated here before anyone has to ask.
 
 **HOW WE OPERATE**
 
@@ -109,7 +110,7 @@ Each of these costs something. They are listed because a company is what it does
 
   #### Publish the mechanism, licence the accountability
 
-  The architecture and every experiment behind it are released on publication and free for research from that day. The intention is to contribute a fact to this field rather than an opinion: measured, reproducible, and checkable by anyone who cares to check it, which is why every experiment regenerates from seed. Credibility here rests on results anyone can reproduce, and a permanently closed method is worth less to a validator, not more. If the result is wrong, the field establishing that quickly is the better outcome.
+  The preprint is public, and the research release that follows it, the code and every experiment behind it, is free for research from that day. The intention is to contribute a fact to this field rather than an opinion: measured, reproducible, and checkable by anyone who cares to check it, which is why every experiment regenerates from seed. Credibility here rests on results anyone can reproduce, and a permanently closed method is worth less to a validator, not more. If the result is wrong, the field establishing that quickly is the better outcome.
 
 2. 02
 
@@ -160,7 +161,7 @@ The evidence base is adversarial, not confirmatory. That is the answer to anyone
 
 Where this stands today
 
-- **Built** — 16,316 lines across 85 files. 383 controlled experiments across four architecture families, 67 archived runs reproducible from seed.
+- **Built** — 16,316 lines of instrumentation across 85 files. 383 controlled experiments across four architecture families, 67 archived runs reproducible from seed.
 - **Stage** — The architecture is complete, and ORMAS is open for pre-booking as training infrastructure for ML teams.
 - **The binding constraint** — Every result is CIFAR-10 or CIFAR-100. Transformers are a stated target, not a demonstrated result, and no production data has touched this system.
 - **What comes next** — The lead time of the per-component signal over the global loss curve, then transformer scale.
@@ -169,7 +170,7 @@ Where this stands today
 
 ### Training something expensive?
 
-ORMAS is training infrastructure for ML teams: one line around the training loop, a health signal from every component at every step, and the part that broke named at the step it broke, so a failed run is diagnosed rather than rerun.
+ORMAS is Oxiedo’s training infrastructure for ML teams: a network defined under its architecture, one line around the training loop, a health signal from every component at every step, and the part that broke named at the step it broke, so a failed run is diagnosed rather than rerun.
 
 [Pre-book ORMAS for training](/contact?intent=pre-book#pre-book)
 

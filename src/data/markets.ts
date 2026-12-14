@@ -204,7 +204,7 @@ export const markets: Record<string, MarketDeep> = {
 			{
 				role: 'The person who signs',
 				needs: 'A number they can defend',
-				line: 'The cost of a failed run is already on an invoice the team can find. The licence is priced against that figure, the team\'s own rather than ours, so the arithmetic does not require believing anything we say.',
+				line: 'The cost of a failed run is already on an invoice the team can find. Terms are priced against that figure, the team\'s own rather than ours, so the arithmetic does not require believing anything we say.',
 			},
 			{
 				role: 'The infrastructure lead',

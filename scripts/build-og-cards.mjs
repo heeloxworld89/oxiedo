@@ -11,16 +11,16 @@ import { chromium } from 'playwright';
 import { readFileSync, mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-export const OG_VERSION = '3';
+export const OG_VERSION = '4';
 const root = resolve(new URL('..', import.meta.url).pathname);
 const font = (f) => `data:font/woff2;base64,${readFileSync(resolve(root, 'public/fonts', f)).toString('base64')}`;
 
 const cards = [
 	{
 		name: 'home',
-		tag: 'Accepted · DeepMath 2026',
-		title: 'AI that can see inside itself, and fix what it finds.',
-		sub: 'ORMAS names the part of a neural network that broke while it trains, and repairs it.',
+		tag: 'Presented · DeepMath 2026',
+		title: 'Opening the black box of neural networks.',
+		sub: 'ORMAS names the part of a network that broke, at the step it broke, so ML teams stop paying twice for the same training.',
 		stats: [['+70.3', 'points recovered after a layer was destroyed'], ['94.6%', 'kept after a new task, no replay'], ['383', 'controlled experiments']],
 	},
 	{
@@ -46,7 +46,7 @@ const cards = [
 	},
 	{
 		name: 'deepmath-2026',
-		tag: 'Accepted poster · DeepMath 2026',
+		tag: 'Poster · DeepMath 2026',
 		title: 'Self-Repair as a Bounded Disturbance.',
 		sub: 'Input-to-State Stability of Neural Network Training Dynamics. Rokib Al Dhin Raadh, Oxiedo.',
 		stats: [['29–30 Oct', '2026'], ['Columbus', 'Ohio, USA'], ['DeepMath', 'Mathematical Theory of Deep Neural Networks']],

@@ -1,13 +1,13 @@
-# Training compute: runs that fail where nobody can see
+# The cost of a failed training run, and how to diagnose it
 
 - **URL:** `/compute`
-- **Page title:** Training compute: runs that fail where nobody can see — Oxiedo
+- **Page title:** The cost of a failed training run, and how to diagnose it — Oxiedo
 - **Meta description:** A broken training run is fixed today by a rerun. ORMAS names the failing component two steps after the damage, on CIFAR. What is measured, and what is next.
 
 ---
 WHERE TRAINING COMPUTE GOES
 
-## Training runs that fail where nobody can see.
+## A training run that fails where nobody can see is paid for twice.
 
 - **The question** — Is this run failing, and where?
 - **What forces it** — No regulator. The compute budget the failed run came out of.
@@ -19,7 +19,7 @@ A training run is the most expensive thing most AI organisations own, and it is 
 
 The question is not whether a failing run can be detected. It is how small a fault can be detected, and how early.
 
-Every tool in this category answers at the level of the run. Compare them on resolution instead: what is the smallest unit the instrument can name, and how long after the fault does it name it? A loss curve resolves to the whole model, after the aggregate moves. This resolves to a component, at the step it happened.
+Every tool in this category answers at the level of the run. Compare them on resolution instead: what is the smallest unit the instrument can name, and how long after the fault does it name it? A loss curve resolves to the whole model, after the aggregate moves. ORMAS resolves to a component, at the step it happened.
 
 ### What is measured, and what is next
 
@@ -111,7 +111,7 @@ Solves crash recovery, which is a real and different problem. It states how to r
 
 #### Experiment trackers
 
-Weights & Biases and MLflow record what happened to a run: loss, accuracy, learning rate, utilisation, artefacts. Excellent at that job. They observe the training process from outside it, so they cannot record events that were never emitted in the first place.
+Weights & Biases, TensorBoard and MLflow record what happened to a run: loss, accuracy, learning rate, utilisation, artefacts. Excellent at that job. They observe the training process from outside it, so they cannot record events that were never emitted in the first place.
 
 #### Gradient clipping and spike mitigation
 
@@ -173,7 +173,7 @@ The aim is that a run which breaks is diagnosed by component instead of rewound 
 
   #### One line around the training loop
 
-  A context manager or callback, never a required base class. It runs inside the team's own environment, with nothing sent out.
+  For a network defined under the ORMAS architecture, the training loop is wrapped in one line: a context manager or callback, never a required base class. Attaching it to a network that was not built that way is the wrapper-viability measurement, not yet run. It runs inside the team's own environment, with nothing sent out.
 
 **THE OBJECTIONS**
 
@@ -197,6 +197,8 @@ Correct, and ten minutes of reading would establish it, so we state it first. Th
 
 Also correct, and a monitor does not fix a dead GPU. The distinction that matters is between a job that crashes and a job that keeps running while getting worse. A crash is detected by the orchestrator in seconds. Silent degradation is the one that consumes the full budget and produces a model that gets thrown away, and it is the one nothing currently catches.
 
+The rest of the questions an ML team asks first, including[where transformer scale stands](/faq#transformers) and[what the instrumentation costs](/faq#overhead), are answered in[the FAQ](/faq).
+
 **WHO BUYS IT**
 
 ### The person who owns the training run
@@ -204,10 +206,7 @@ Also correct, and a monitor does not fix a dead GPU. The distinction that matter
 - **Sits in** — Infrastructure or research engineering, inside a team doing large fine-tunes, continued pre-training, or a domain-specific build.
 - **Budget** — Compute. Not governance, not compliance. It is the same budget line the failed run came out of.
 - **Trigger** — A run that died, or degraded silently, and could not be explained afterwards.
-
-We lost four days and we still do not know what happened at step forty thousand.
-
-The person who owns the training run
+- **The question that starts it** — A run lost days of compute, and nobody can say what happened at step 40,000.
 
 **MAKING THE CASE**
 
@@ -219,13 +218,13 @@ The person who signs
 
 A number they can defend
 
-The cost of a failed run is already on an invoice the team can find. The licence is priced against that figure, the team's own rather than ours, so the arithmetic does not require believing anything we say.
+The cost of a failed run is already on an invoice the team can find. Terms are priced against that figure, the team's own rather than ours, so the arithmetic does not require believing anything we say.
 
 The infrastructure lead
 
 To know it will not become their problem
 
-One line around the training loop. A context manager or callback, never a required base class, and read-only by default so nothing touches weights.
+For a network defined under the ORMAS architecture, one line around the training loop: a context manager or callback, never a required base class, and read-only by default so nothing touches weights.
 
 The research lead
 
@@ -277,6 +276,8 @@ In a field whose central complaint is that vendors overstate their approximation
 
 - How far ahead of a visible move in the loss curve the per-component signal fires has not been measured. That lead time decides how much compute a run saves, and it is the next measurement, so the saving is stated as the aim rather than as a result.
 
+The full list sits beside the results on the technology page:[what is not established](/technology#not-established).
+
 #### Sources for the external figures on this page — 5
 
 - [Meta · Llama 3 training interruptions (Tom's Hardware)](https://www.tomshardware.com/tech-industry/artificial-intelligence/faulty-nvidia-h100-gpus-and-hbm3-memory-caused-half-of-the-failures-during-llama-3-training-one-failure-every-three-hours-for-metas-16384-gpu-training-cluster)
@@ -289,7 +290,7 @@ In a field whose central complaint is that vendors overstate their approximation
 
 - [Characterization of LLM development in the datacenter](https://arxiv.org/pdf/2403.07648)
 
-Figures attributed to the ORMAS experiment programme are measured on CIFAR-10 and CIFAR-100 across 383 controlled runs, and are labelled as such wherever they appear.[The technology page](/technology) carries the conditions for each.
+Figures attributed to the ORMAS experiment programme are measured on CIFAR-10 and CIFAR-100 across 383 controlled experiments, and are labelled as such wherever they appear.[The technology page](/technology) carries the conditions for each.
 
 [Pre-book ORMAS for training](/contact?intent=pre-book#pre-book)
 
@@ -297,7 +298,7 @@ Figures attributed to the ORMAS experiment programme are measured on CIFAR-10 an
 
 ### Training something expensive?
 
-Every engagement starts with one specific problem: a run that died, a run that degraded without anyone seeing why, a dataset nobody can vouch for.
+Every engagement starts with one specific problem: a run that died, a run that degraded without anyone seeing why, a loss spike nobody could explain afterwards.
 
 We reply within a few days. Every message is read by a person.
 
