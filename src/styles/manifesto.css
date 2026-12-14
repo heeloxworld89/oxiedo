@@ -755,3 +755,32 @@
 .mf-moon-face-a { stop-color: var(--text-on-dark); }
 .mf-moon-face-b { stop-color: var(--accent-on-dark); }
 .mf-moon-crater { fill: var(--bg-dark); opacity: 0.12; }
+
+/* THE HORIZON (2026-12-14). The cream section above used to stop dead against the night. The
+   page now bends into it: a shallow arc of the cream ground dips over the top of the band, with
+   a violet atmosphere glow along its edge, the way a planet's horizon meets space. It is part of
+   the band, so it moves with it and never covers content (the band's top padding clears it). */
+.mf-moonshot::before {
+	content: '';
+	position: absolute;
+	z-index: 0;
+	top: -1px;
+	left: -15%;
+	right: -15%;
+	height: clamp(3rem, 7vw, 7rem);
+	background: var(--bg-base);
+	border-radius: 0 0 50% 50% / 0 0 100% 100%;
+	box-shadow:
+		0 10px 40px -6px color-mix(in srgb, var(--accent-on-dark) 55%, transparent),
+		0 2px 0 0 color-mix(in srgb, var(--accent-on-dark) 35%, transparent);
+	pointer-events: none;
+}
+
+.mf-moonshot { padding-top: clamp(8rem, 14vw, 13rem); }
+.mf-moon-inner { z-index: 1; }
+
+/* The moon now rises below the horizon instead of being cut by it. */
+.mf-moon-orb { top: clamp(3rem, 7vw, 6rem); right: clamp(-6rem, -3vw, -1rem); }
+@media (max-width: 699px) {
+	.mf-moon-orb { top: 2.5rem; right: -4rem; }
+}
