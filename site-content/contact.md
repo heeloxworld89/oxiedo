@@ -1,8 +1,8 @@
-# Contact: pre-book, invest, or ask
+# Contact: pre-book or ask
 
 - **URL:** `/contact`
-- **Page title:** Contact: pre-book, invest, or ask — Oxiedo
-- **Meta description:** Six ways in: pre-book a deployment, an investment conversation, press, a data request, a falsification attempt, or anything else. Every message is read by the founder, Rokib Al Dhin Raadh, and answered within a few days.
+- **Page title:** Contact: pre-book or ask — Oxiedo
+- **Meta description:** Five ways in: pre-book an evaluation, press, a data request, a falsification attempt, or anything else. Every message is read by a person and answered within a few days.
 
 ---
 CONTACT
@@ -11,10 +11,10 @@ CONTACT
 
 **GET IN TOUCH**
 
-Six ways in. Pick the one that fits and the form changes to match. Four useful questions are worth more than a name and an empty message box.
+Five ways in. Pick the one that fits and the form changes to match. Four useful questions are worth more than a name and an empty message box.
 
 - **Reply time** — Within a few days, usually less.
-- **Who reads it** — A person, every message, without exception. The first reply comes from whoever built the part being asked about.
+- **Who reads it** — A person, every message, without exception.
 - **If it does not fit** — We say so directly rather than sending a non-answer.
 - **What we do with it** — Answer it. Nothing submitted here is sold, shared or added to a marketing list.
 
@@ -26,43 +26,27 @@ There is one licence and no price list. Terms are agreed per institution and wri
 
 PRE-BOOK
 
-#### Reserve a deployment
+#### Pre-book an evaluation
 
-Pre-booking agrees terms now, ahead of general availability, and shapes the integration around the customer environment while that is still open. Early partners influence what the production system prioritises, because the requirements are not yet fixed.
+An evaluation starts read-only, on the team’s own infrastructure, with nothing reaching us: the architecture watches a training run and names what breaks, and touches no weights. Pre-booking agrees terms now, ahead of general availability, and shapes the integration around the team’s training stack while that is still open.
 
 - Field: Name, role and organisation *
 
 - Field: Email *
 
-- Field: What obligation is driving this? *
+- Field: What is being trained, on what hardware, and at what scale? *
 
-SR 26-2, EU AI Act, GDPR Article 17, FDA PCCP, an internal model risk policy, or something else.
+Model family, parameter count, accelerator type and count, and typical run length. Approximate is fine.
 
-- Field: What is being trained, and what does a failure currently cost to diagnose? *
+- Field: What does a failed or degraded run currently cost, and how is it diagnosed today? *
 
 Rough numbers are fine. This is the answer that decides whether we can help, so it is the one worth two sentences.
-
-INVESTMENT
-
-#### Investment conversation
-
-Send a thesis and we will say whether this is a fit before sending anything, which is faster for both sides than a document that was never relevant. What is not on the site: the falsification specification, the full archive of 67 seeded runs including the four the first architecture failed, the adversarial suite, the full technical account, and the round terms.
-
-- Field: Name *
-
-- Field: Email *
-
-- Field: Fund or organisation *
-
-- Field: What does the fund invest in?
-
-Stage, sector and check size are enough. Say so if the fund leads; we are looking for a lead rather than a party round.
 
 PRESS
 
 #### Press enquiry
 
-Replies come from the people who built the architecture, not an agency. For a sceptical piece, ask for the falsification specification: it is the fastest route to checking whether any of this holds. Interviews are available, including on the open problems.
+Every message is read by a person, not an agency. For a sceptical piece, ask for the falsification specification: it is the fastest route to checking whether any of this holds. Interviews are available, including on the open problems.
 
 - Field: Name *
 
@@ -78,7 +62,7 @@ DATA PROTECTION
 
 #### Data protection request
 
-Access, rectification, erasure, portability, objection, or a question about how we handle something. Requests are answered within five working days; a deletion request is acted on immediately and confirmed in writing. This route is read by the people who wrote the data terms rather than a shared inbox.
+Access, rectification, erasure, portability, objection, or a question about how we handle something. Requests are answered within five working days; a deletion request is acted on immediately and confirmed in writing. This route is read by a person rather than a shared inbox.
 
 - Field: Name *
 
@@ -122,11 +106,11 @@ Anything submitted here is held by us as controller, used to answer the message 
 
 #### Which form should we use?
 
-Pre-booking is the one route to the product, whichever application is in mind. Investors, journalists, data requests and anyone bringing a falsification attempt each have their own, and everything else goes to the last. All six reach the same people.
+Pre-booking an evaluation is the one route to the product. Journalists, data requests and anyone bringing a falsification attempt each have their own, and everything else goes to the last. All five are read by a person.
 
 #### How long before someone replies?
 
-Within a few days, usually less. Every message is read by the founder, and if the message does not fit we will say so directly rather than sending a non-answer.
+Within a few days, usually less. Every message is read by a person, and if the message does not fit we will say so directly rather than sending a non-answer.
 
 #### Why does the form ask what a failure costs us?
 
@@ -138,4 +122,4 @@ Yes, and it is the expected path. Evaluation access is available now under a sho
 
 #### We hold regulated data. Who do we talk to?
 
-The third form, and it goes to the top of the pile. A dataset partnership is the single largest thing standing between the published result and the fields it was built for.
+The [last form](/contact?intent=other#other), naming the corpus and the obligation attached to it. A dataset partnership is a research engagement with no fee in either direction, and its terms are set out on the [careers page](/careers#dataset-partner).

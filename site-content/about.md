@@ -2,30 +2,30 @@
 
 - **URL:** `/about`
 - **Page title:** About Oxiedo: founded by Rokib Al Dhin Raadh
-- **Meta description:** Oxiedo was founded by Rokib Al Dhin Raadh, its CEO and the inventor of ORMAS. The founder, the origin of the research, the accountability behind the licence, and where the company honestly stands today.
+- **Meta description:** Oxiedo was founded by Rokib Al Dhin Raadh, its CEO and the inventor of ORMAS. The founder, the origin of the research, the accountability behind the licence, and the work on opening the black box of neural networks.
 
 ---
 ABOUT
 
-## We build the thing that lets locked data be used.
+## We are opening the black box of neural networks.
 
 01
 
 ### What Oxiedo is
 
-A licensing company. What it licenses is train-time accountability: the architecture that makes a neural network keep a bounded, logged account of every change it makes to itself, as it makes it, which is the account that says what the model took from each source it was given. It exists in no standard architecture and no tool recovers it afterwards. It has to be built into how the model learns. We built it, and we license it to institutions holding data under obligation.
+A company opening the black box of neural networks. What it licenses is train-time accountability: ORMAS, the architecture that makes a network keep a bounded, logged account of every change it makes to itself, as it makes it, and name the component that broke when a run goes wrong. That account exists in no standard architecture and no tool recovers it afterwards. It has to be built into how the model learns. We built it, and we license it to the ML teams who pay for training.
 
 02
 
 ### Why it matters
 
-Data is the asset of the next decade and most of the valuable part of it is locked. Hospital records, bank ledgers, assay runs and licensed corpora sit behind regulation and contract, unused, because handing them to a model means handing them to something that afterwards cannot say what it did with them. Enough of it to change how medicine is practised, how risk is priced and how systems are built to fail safely, and almost none of it usable. The constraint is an accounting one rather than a technical one. Nobody holding that data is being careless, and nobody holding it is wrong to hold it under the conditions that exist. What is missing is the account that would make opening it defensible, and that account cannot be recovered later. It has to be built into how the model learns.
+Every team training a model pays for compute, and a run that breaks is paid for twice. A standard network cannot say which of its parts failed, so the safe response to a loss spike or a slow degradation is to rewind to a checkpoint and spend the compute again, often without learning why it happened. The constraint is visibility rather than capability. Nobody running those jobs is being careless; the architecture simply keeps no account of what it did to itself, and that account cannot be recovered afterwards. It has to be built into how the model learns.
 
 03
 
 ### What we are doing about it
 
-Turning one property into one product, licensed to institutions that hold data under obligation. Transparency is the mechanism rather than the goal. The goal is that data currently locked by regulation and contract becomes data an institution can defensibly train on, because the record now exists to show what was taken from it and to take it back out on request. Behind those doors are applications nobody has reached, in sectors that have never had a model trained on their own data because the data was never releasable. The mechanism is published so it can be checked, and the release is committed in the licence rather than promised in a blog post.
+Opening the box for the people who already pay for what it hides. On CIFAR-10 and CIFAR-100 the architecture names a destroyed component two steps after the damage, where a standard network offers nothing to inspect. The aim is that a failed run becomes a diagnosis rather than a rerun. How far ahead of the loss curve the signal fires, which decides how much compute that saves, is the next measurement. The same record points further: a network that can show what it took from each source is one a custodian of regulated data could defensibly train, and that is the horizon. The mechanism is published so it can be checked, and the release is committed in the licence rather than promised in a blog post.
 
 **THE FOUNDER**
 
@@ -35,7 +35,7 @@ Rokib Al Dhin Raadh founded Oxiedo and leads it as CEO. He is the inventor of OR
 
 He started on the question in 2023: can a neural network give a truthful account of what it does to itself, while it does it? He spent 2024 and 2025 on research, the first attempt failing against its own destruction suite, and reached the first working version on 11 July 2026. He designed the architecture, wrote the code, ran every experiment and wrote the paper, which has been public since 1 August 2026. On 30 September 2026 his paper on the stability theory behind it was accepted for a poster at DeepMath 2026, the Conference on the Mathematical Theory of Deep Neural Networks.
 
-Before ORMAS he ran a twelve-month AI-run e-commerce experiment. He is based in Dhaka, and he is the person who signs the licence and answers for every claim on this site.
+Before ORMAS he ran a twelve-month AI-run e-commerce experiment. He is the person who signs the licence and answers for every claim on this site.
 
 Rokib Al Dhin Raadh
 
@@ -55,13 +55,13 @@ Founder & CEO · Oxiedo
 
 ### One question in 2023, two years of research, then the company the answer required.
 
-Nothing here was planned from the beginning. The work began as a research question two years before there was a legal person behind it, the company went where the problem was, and the problem turned out to be considerably larger than the one it set out to solve.
+Nothing here was planned from the beginning. The work began as a research question and spent two years as research before anything was built to sell, the company went where the problem was, and the problem turned out to be considerably larger than the one it set out to solve.
 
 1. 2023
 
   #### It starts as a research question
 
-  Oxiedo exists from 2023, quietly and without much happening in it. What it had was a question nobody had a good answer to: can a neural network produce a truthful account of what it does to itself, while it does it, rather than a reconstruction assembled afterwards and hoped to be accurate? Everything since has been the attempt to produce one somebody else could check.
+  Oxiedo begins in 2023 as a research question. What it had was a question nobody had a good answer to: can a neural network produce a truthful account of what it does to itself, while it does it, rather than a reconstruction assembled afterwards and hoped to be accurate? Everything since has been the attempt to produce one somebody else could check.
 
 2. 2024
 
@@ -73,7 +73,7 @@ Nothing here was planned from the beginning. The work began as a research questi
 
   #### A legal footing, and the pursuit of regulated data begins
 
-  The research reaches the point of needing a legal person behind it, something that can hold an agreement, take a payment and issue a licence, so it gets one: contracting runs through an existing UK-registered company, named in full in any agreement, while the permanent structure is decided. The work was then put in front of machine-learning practitioners and people working inside the regulated sectors, for feedback on what a custodian would need before releasing any data: a calibrated bound, a record that survives an audit, a named counterparty who will stand behind both. That feedback shaped the architecture more than any benchmark did. None of it was a customer or buyer conversation; those have not begun. No custodian has yet released data to us, and that remains the largest single thing standing between the result and the field it was built for.
+  The research reaches the point of needing a legal person behind it, something that can hold an agreement, take a payment and issue a licence, so it gets one, named in full in any agreement. The work was then put in front of machine-learning practitioners and people working inside the regulated sectors, for feedback on what a custodian would need before releasing any data: a calibrated bound, a record that survives an audit, a named counterparty who will stand behind both. That feedback shaped the architecture more than any benchmark did.
 
 4. 11 July 2026
 
@@ -95,9 +95,9 @@ Nothing here was planned from the beginning. The work began as a research questi
 
 7. Now
 
-  #### Licensing is open, and the pre-seed is raising
+  #### Licensing is open, and the next measurement is named
 
-  The architecture, the results and the reasoning are released in full on publication, and what is sold is not the research but a licence to the accountability it produces. Commercial licensing is open, pre-bookings are being taken, and we are open to early investment conversations. The first dataset partnership is the priority ahead of everything else, because a custodian releasing regulated data to this architecture is the proof the whole thesis rests on. The Delaware C-corporation is formed when the pre-seed closes. The founder is based in Dhaka, and the company relocates when the first design partner gives it a reason to.
+  The architecture, the results and the reasoning are released in full on publication, and what is sold is not the research but a licence to the accountability it produces. Commercial evaluation is open to ML teams, starting read-only on their own infrastructure, and pre-bookings are being taken. The measurement that decides how much training compute this saves comes next: how far ahead of the global loss curve the per-component signal fires. Transformer scale follows it. Neither has been measured yet, and both are stated here before anyone has to ask.
 
 **ACCOUNTABILITY**
 
@@ -109,7 +109,6 @@ Founder & CEO
 
 - **Accountable for** — The calibrated bound, the record behind it, and every claim published against either.
 - **Background** — Technical founder. Before ORMAS, ran a twelve-month AI-run e-commerce experiment.
-- **Based** — Dhaka. Relocation follows the first design partner.
 
 A custodian deciding whether to release regulated data asks for three things before anything else: a calibrated bound, a record that survives an audit, and a named counterparty who will stand behind both.
 
@@ -147,7 +146,7 @@ Each of these costs something. They are listed because a company is what it does
 
   #### Validate at the earliest point validation is possible
 
-  The study that decides four of the seven features runs a third of the way through the build, not at the end. Running it late costs the same and buys nothing. Running it early preserves the option to change course.
+  The study that decides how far the architecture reaches runs a third of the way through the build, not at the end. Running it late costs the same and buys nothing. Running it early preserves the option to change course.
 
 5. 05
 
@@ -157,9 +156,9 @@ Each of these costs something. They are listed because a company is what it does
 
 6. 06
 
-  #### One product, not a portfolio
+  #### One problem first
 
-  A bank, a hospital and an AI lab buy the same mechanism and call it by three different nouns, because the thing all three are really buying is the ability to use data they already hold. That is a property of the architecture rather than a marketing decision, and it is why there is one licence rather than seven contracts.
+  The architecture can do more than one job, and the first one is chosen deliberately: training runs nobody can see inside, because that cost is already on somebody's invoice. The wider uses, regulated data above all, follow from the same record rather than from a second product, and the [manifesto](/manifesto) sets them out. Focus is a decision about order, not about ambition.
 
 **HOW THE EVIDENCE WAS BUILT**
 
@@ -191,15 +190,15 @@ Where this stands today
 
 - **Built** — 16,316 lines across 85 files. 383 controlled experiments, four architecture families, 67 archived runs reproducible from seed.
 - **Evidence** — 383 controlled experiments across four architecture families, every run regenerating from seed.
-- **Stage** — Pre-deployment. The architecture is complete, commercial licensing is open, and pre-bookings are being taken.
+- **Stage** — The architecture is complete, commercial licensing is open, and pre-bookings are being taken.
 - **The binding constraint** — No clinical, biological, financial or defence data has ever touched this system. Every result is CIFAR-10 or CIFAR-100.
-- **What is open** — Commercial leadership, research engineering, and a first dataset partnership.
+- **What comes next** — The lead time of the per-component signal over the global loss curve, then transformer scale.
 
 **WHAT WE ARE LOOKING FOR**
 
 ### We are hiring across research, commercial and regulatory.
 
-A dataset partner above all, then a commercial lead, a research engineer, and two single consultations that between them unblock the largest part of the product. The commitment shape is stated on each one, because some of them are not jobs.
+A research engineer, a commercial lead, a dataset partner, and two single consultations that between them unblock the largest part of the product. The commitment shape is stated on each one, because some of them are not jobs.
 
 [See the open roles](/careers)
 
@@ -207,10 +206,10 @@ A dataset partner above all, then a commercial lead, a research engineer, and tw
 
 Entity
 
-Oxiedo · A licensing company · Delaware C-corporation formed at close · Founder based in Dhaka · Until then, contracting and payments run through an existing UK-registered company, which is named in full in any agreement
+Oxiedo · The contracting entity is named in full in any agreement
 
 Contact
 
-Every message is read by a person and answered within a few days. We are open to early investment conversations ahead of a priced round.
+Every message is read by a person and answered within a few days.
 
 [Get in touch →](/contact)

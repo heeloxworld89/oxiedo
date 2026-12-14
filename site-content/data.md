@@ -15,7 +15,7 @@ That is an architectural property rather than a promise, which matters: a commit
 
 - **Version** — 1.0
 - **Last updated** — September 2026
-- **Entity** — The controller is the UK-registered company through which Oxiedo contracts, named in full in any agreement and before any data reaches us. A Delaware entity is being established and is named here once it is
+- **Entity** — The controller is the Oxiedo contracting entity, named in full in any agreement and before any data reaches us
 - **Governing law** — UK GDPR and the Data Protection Act 2018 apply to that controller as home law. EU GDPR applies under Article 3(2) for data subjects in the Union; the governing law of any engagement is set in its own contract
 
 **THE THREE MODES**
@@ -204,7 +204,7 @@ Listed so nobody has to ask, and so a security review does not discover an absen
 
 - ○EU Article 27 representative — Not yet appointed. Required of a UK-established controller offering services into the Union, and in place before any Mode B engagement there. No UK representative is required, because we are established here
 
-- ○CCPA and CPRA, California — Not yet engaged. Follows the Delaware entity and a US presence, once the statutory thresholds are met
+- ○CCPA and CPRA, California — Not yet engaged. Applies once the statutory thresholds are met
 
 - ○SOC 2 Type II — Not held, and planned. In Mode A we hold no customer data for a report to attest to, so the review question is software supply chain rather than data custody
 
@@ -250,11 +250,11 @@ Mode B material is deleted on the schedule above and certified on request. Recor
 
 Data enquiries are answered within five working days. A deletion request is acted on immediately and confirmed in writing.
 
-Data protection requests have their own route on the contact form. It reaches the people who wrote these terms rather than a shared inbox or a ticketing queue.
+Data protection requests have their own route on the contact form. It is read by a person rather than a shared inbox or a ticketing queue.
 
-[Request the DPA template](/contact)
+[Request the DPA template](/contact?intent=data#data)
 
-[Licence terms](/licensing)
+[Licence questions](/faq)
 
 What this page does not cover
 
@@ -262,4 +262,4 @@ The commercial terms of an engagement, which are in the licence and the engageme
 
 This site sets no cookies and runs no analytics. The contact form holds a submitting IP address for up to ten minutes purely to limit abusive volume, unlinked to identity and never stored alongside message content.
 
-This policy states the position we hold ourselves to. It is under review by a qualified data protection solicitor, and the entity registration referenced above is in progress.
+This policy states the position we hold ourselves to. It is under review by a qualified data protection solicitor.

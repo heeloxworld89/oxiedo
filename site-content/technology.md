@@ -2,12 +2,12 @@
 
 - **URL:** `/technology`
 - **Page title:** The ORMAS architecture, and 383 experiments — Oxiedo
-- **Meta description:** How a bounded gradient chain makes a network account for what it took from each source of data. 383 controlled experiments, and what is not yet established.
+- **Meta description:** Training runs fail where nobody can see, and the fix is a rerun. How a bounded gradient chain makes a network name the component that broke, 383 controlled experiments, and what is not yet established.
 
 ---
 THE TECHNOLOGY
 
-## Transparency is the mechanism. Unlocking data is the point.
+## Transparency is the mechanism. Not paying twice for training is the first use.
 
 +70.3 pp
 
@@ -49,11 +49,11 @@ Preprint · Zenodo · 1 August 2026
 
 > Cohere Labs Open Science Community · ML Math — When the Update Is Not a Gradient: Input-to-State Stability of Self-Repairing Neural Network Training — Rokib Al Dhin Raadh · [Watch on YouTube](https://www.youtube.com/watch?v=R75wEi3Ti-M)
 
-One line covers what this technology is for. Data that would be worth training on is locked away, and it is locked away because a model cannot account for what it took from it. Everything below is the work of building a network that can.
+The first use of this technology is the training run that fails where nobody can see. When a run breaks today, the loss curve says that something went wrong and nothing about what, so the usual remedy is to rewind to a checkpoint and pay for the same training again. A network that can name the component that broke turns that rerun into a diagnosis. Everything below is the work of building a network that can.
 
 Neural networks fail opaquely, and not because anybody built them carelessly. Global backpropagation diffuses every error signal across every parameter simultaneously, so precise fault localisation is not difficult; it is mathematically unavailable. When a layer dies mid-training, what a practitioner observes is a collapsed loss curve and no mechanism whatsoever for identifying which component failed, when, or why. The same property is why no model can say which of its parts came from which source of data.
 
-It is worth being precise about the size of this. Opacity is the single property standing between deep learning and every domain that requires an account of a decision before it will accept the decision. Not a performance ceiling, but an admissibility one. And those domains are not small: medicine, finance, safety-critical autonomy, and every use of data belonging to somebody else.
+It is worth being precise about the size of this. Every team that trains a model pays for compute, and every failure it cannot localise is paid for at least twice. The same opacity also keeps the most valuable data out of training altogether, because a model that cannot account for itself cannot be handed data that belongs to somebody else. That second consequence is the longer horizon, and[the manifesto](/manifesto) sets it out.
 
 For a decade the field has attacked this as an inference problem, asking what a trained network must have been doing. We treat it as a construction problem, and ask what a network would have to be built like in order to be able to say.
 
@@ -307,29 +307,11 @@ Written for a reader who works in this field. Every figure in it appears with it
 
 All results on CIFAR-10 and CIFAR-100. Each figure carries its error bars and seed count in[the paper](https://doi.org/10.5281/zenodo.21730363), alongside the reproducibility checklist and the scripts that regenerate every run.
 
-**WHAT IT UNLOCKS**
+**BEYOND COMPUTE**
 
-### Four bodies of data are closed to deep learning for one shared reason.
+### The same account is what locked data is waiting for.
 
-Not one of them is closed because the models are insufficiently accurate. Each is closed because the data behind it cannot be handed to something that will not say what it did with it. The gate is the same in all four, and it is an accounting gate rather than a capability one.
-
-#### Medicine
-
-A clinical model is frozen at authorisation, because updating it on the local population degrades what it knew about everyone else and because nobody can evidence what an update changed. Roughly 8% of authorised AI devices are permitted to change at all. The rest decay from the day they ship.
-
-#### Finance
-
-A model that cannot be audited component by component cannot be validated, and one that is not validated is not deployed. Institutions retrain on a schedule and book the destroyed prior-regime knowledge as a cost of doing business.
-
-#### Safety-critical autonomy
-
-Software entering a controlled environment must be able to account for its own behaviour. "It modified itself and we cannot say how" is not a finding that gets remediated. It ends the programme, and correctly so.
-
-#### Any use of data the trainer does not own
-
-Contracts increasingly require deletion of training data from model weights, with written attestation. The only exactly compliant method is retraining from scratch, and prevailing practice is to disclose that deletion is not feasible.
-
-A network that can account for itself structurally does not make a better prediction. It makes the prediction admissible, and it makes the data behind the prediction releasable. That second consequence is the larger one.
+Medicine, finance, safety-critical systems and every use of data the trainer does not own are closed to deep learning for one shared reason, and it is not accuracy. The data behind them cannot be handed to something that will not say what it did with it. A network that can account for itself structurally does not make a better prediction; it makes the prediction admissible, and in time the data behind it releasable. That is the horizon rather than the first use, and [the manifesto](/manifesto) sets out why it still matters.
 
 **WHAT WE ARE BUILDING**
 
@@ -381,7 +363,7 @@ Each is falsifiable, each carries a written prediction against it, and each runs
 
   Monitoring lead time
 
-  How many steps ahead of a visible degradation in global loss per-component health crosses its own threshold. Opens or closes an entire market.
+  How many steps ahead of a visible degradation in global loss per-component health crosses its own threshold. This is the measurement that decides how much training compute a component-level signal saves: the earlier it fires, the less of a run is rewound.
 
   8.4 GPU-hr
 
@@ -397,23 +379,23 @@ Each is falsifiable, each carries a written prediction against it, and each runs
 
   The separation study
 
-  Whether inter-component disagreement separates mislabelled data from data that is merely hard. Gates four of the seven features.
+  Whether inter-component disagreement separates mislabelled data from data that is merely hard. Decides whether attribution can reach from a component to the training examples that damaged it.
 
   ~20 GPU-hr
 
-None has been run. A negative result on any of them narrows the programme rather than ending it: the features that ship on the completed architecture depend on none of the four.
+None has been run. A negative result on any of them narrows the programme rather than ending it: what the completed architecture already does depends on none of the four.
 
 The intellectual property position
 
 The completed architecture is released in full on publication: reproducible, free for research and teaching, permanently. That commitment is written into the licence rather than promised. It is the credential, and it is deliberately not the moat.
 
-What is held is the programme above: the mechanism by which attribution extends from components to data, the artefact format, the calibration procedure that turns a general bound into a validated one for a specific deployment, and the record a customer accumulates by running it. The first is a trade secret until we release it on our own terms. The last cannot be transferred at all, because it belongs to them.
+What is held is the programme above: the mechanism by which attribution extends from components to data, the artefact format, the calibration procedure that turns a general bound into a validated one for a specific deployment, and the record a team accumulates by running it. The first is a trade secret until we release it on our own terms. The last cannot be transferred at all, because it belongs to them.
 
 **WHERE IT LOSES**
 
-### Three runs finish behind the baseline. All three are here.
+### Three published runs finish behind the baseline, and one rerun favours a plain reset.
 
-A results page that shows only the wins is not a record. These are the published runs where a standard network does better, with the numbers from[the paper](https://doi.org/10.5281/zenodo.21730363)(Table 2 and supplementary §O) and the reason for each.
+A results page that shows only the wins is not a record. The first three are the published runs where a standard network does better, with the numbers from[the paper](https://doi.org/10.5281/zenodo.21730363)(Table 2 and supplementary §O) and the reason for each. The fourth is a later rerun on one seed, stated here because it bears on what is claimed.
 
 Adversarial weight injection
 
@@ -426,6 +408,10 @@ Weight explosion (100×)
 ResNet-18, stages killed
 
 An uninstrumented ResNet-18 recovers slightly better, blind: 92.3% against ORMAS at 91.6% (three seeds). ORMAS names the damage through 264 attributed corrections; the standard network says nothing about it.
+
+A plain reset, on one seed
+
+On a one-seed rerun of the headline lesion, a plain reset reached 83.3%, ORMAS 78.5% and ReDo 77.5%. ORMAS carries dropout and the plain reset does not, so the comparison is confounded. The claim is the detector and the record, not the repair; the repair question is settled by a five-seed rerun with matched dropout, which has not yet been run.
 
 **WHAT IS NOT ESTABLISHED**
 
@@ -441,17 +427,21 @@ A research page that lists only what worked is a marketing page wearing a lab co
 
 - Whether the signal survives at small n, meaning tens of examples rather than tens of thousands, is untested.
 
+- How far ahead of the loss curve the component signal fires has not been measured, so how much training compute it saves is not yet established. That is the next measurement.
+
+- Resetting a dead unit is not new. It is prior art (ReDo, ICML 2023; Continual Backprop, Nature 2024), and the code for both is open. What is claimed here is the per-component detector and the record, not the reset.
+
 **The scope of the claim, stated exactly.** We do not claim state-of-the-art accuracy on clean benchmarks, and we do not claim to replace specialised noisy-label algorithms. The claim is that a single-network architecture can achieve competitive accuracy while providing mechanistically logged, per-component causal attribution that no prior single-network method offers, and that this structural transparency is what enables recovery from failures standard architectures cannot detect.
 
 The claim is transparency. The accuracy gap is its evidence.
 
 [Request the technical briefing](/contact)
 
-[See what is built on it](/product)
+[See where the compute goes](/compute)
 
 ### Evaluating the mechanism?
 
-Every engagement starts with one specific problem: a run that died, an audit question that had no answer, a dataset nobody can vouch for.
+Every engagement starts with one specific problem: a run that died, a run that degraded without anyone seeing why, a dataset nobody can vouch for.
 
 We reply within a few days. Every message is read by a person.
 

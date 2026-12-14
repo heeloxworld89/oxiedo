@@ -69,7 +69,7 @@ Nothing in the sealed pane was withheld. A standard network does not compute a p
 
 ### The black box was never one problem. It is two questions that were given one name.
 
-What the open pane just did is not a better reading of a finished model. It is a different question, answered by different means — and the distinction is not academic. One of these is a question about meaning, and it is genuinely hard. The other is a question about accounting, and it is the one that decides whether a regulated institution can use a model at all. For a decade both were attacked with the same instrument.
+What the open pane just did is not a better reading of a finished model. It is a different question, answered by different means — and the distinction is not academic. One of these is a question about meaning, and it is genuinely hard. The other is a question about accounting, and it is the one that decides whether a failed training run is diagnosed or simply paid for again, and, further out, whether a regulated institution can use a model at all. For a decade both were attacked with the same instrument.
 
 OPEN
 
@@ -115,7 +115,7 @@ That decision was reasonable when it was made and has not been revisited since. 
 
 It is one artefact, generated once, during training. What changes between these readers is the obligation that makes them ask.
 
-- **The engineer whose run died.** A component, a step and a magnitude, while the run is still recoverable — instead of a loss curve that moved once the damage was thousands of steps old.
+- **The engineer whose run died.** A component, a step and a magnitude, while the run is still recoverable, instead of a loss curve that moved once the damage was thousands of steps old and a rerun from the last checkpoint to pay for.
 
 - **The validator who cannot verify a memo.** A signed, per-modification record with a declared bound, diffable against the version last approved. Evidence of what training did rather than a written account of what the team intended.
 
@@ -123,7 +123,7 @@ It is one artefact, generated once, during training. What changes between these 
 
 - **The counsel holding a deletion clause.** What the model took from a named source, held as an addressable part rather than spread across every parameter — the precondition for removing it and certifying what was removed.
 
-Transparency is the mechanism. The product is that data a custodian will not release today becomes data they can release, because the account they have been waiting for now exists.
+Transparency is the mechanism. Its first use is not paying twice for the same training. The larger one, further out, is that data a custodian will not release today becomes data they can release, because the account they have been waiting for exists;[the manifesto](/manifesto) sets out that horizon.
 
 **BEFORE THE QUESTIONS**
 
@@ -151,7 +151,7 @@ Every result is CIFAR-10 or CIFAR-100. No clinical, biological, financial or def
 
 Two numbers, and conflating them would flatter the answer. In parameters the cost is a bounded constant that does not grow with the model. In wall-clock throughput it is not a constant: the full system has been measured at 1.35× on a graph backbone and 2.16× on a CNN, and the gap between those two is unfused Python loops rather than algorithmic complexity.
 
-Most of the 1.35× is gradient surgery, which monitoring does not need. The read-only path runs none of it, and its wall-clock cost has been characterised as negligible but not separately benchmarked, so it is a measurement we will run against the customer configuration rather than quote. Anyone sizing a frontier run should assume the full figure until that measurement exists.
+Most of the 1.35× is gradient surgery, which monitoring does not need. The read-only path runs none of it, and its wall-clock cost has been characterised as negligible but not separately benchmarked, so it is a measurement we will run against a team’s own configuration rather than quote. Anyone sizing a frontier run should assume the full figure until that measurement exists.
 
 #### Is this a simulation?
 
@@ -165,7 +165,7 @@ No. The architecture is demonstrated on fully-connected, convolutional and resid
 
 #### Does the replay prove it works at scale?
 
-No, and that is not what it is for. It shows one 200-epoch run on a network of 636,677 parameters, and what it establishes is the mechanism rather than the scale. Frontier scale, regulated data and production over time are outside the evidence: no deployment exists, and nothing here is asserted about behaviour under any of the three.
+No, and that is not what it is for. It shows one 200-epoch run on a network of 636,677 parameters, and what it establishes is the mechanism rather than the scale. Frontier scale, regulated data and production over time are outside the evidence, and nothing here is asserted about behaviour under any of the three.
 
 #### Why not checkpoint and roll back instead?
 
@@ -181,9 +181,9 @@ Until then, evaluation access is available under a short agreement, every archiv
 
 #### What is the commercial model?
 
-One product, one licence. The mechanism publishes free for research, teaching and evaluation, permanently. Production deployment is licensed: annual, per institution, running on customer infrastructure, with the bound calibrated for the domain, reproducible builds, support and indemnity.
+The mechanism publishes free for research, teaching and evaluation, permanently. Production use is licensed, runs on the team’s own infrastructure, and comes with the bound calibrated for the workload, reproducible builds and support.
 
-Nothing is priced per feature and there is no price list. Terms are agreed per institution and written into the contract.
+There is no price list. Terms are agreed per organisation and written into the contract.
 
 **THE BOUNDARY OF THE CLAIM**
 
@@ -199,7 +199,7 @@ A page arguing that half of a decade-old problem is closed has to say exactly wh
 
 - **Where it loses.** Under adversarial weight injection the architecture finishes 1.0 percentage point behind a parameter-matched baseline, with no current mitigation; that run is in the scenario selector above, and it plays, and it loses. It also finishes 0.9 pp behind under a 100× weight explosion, and on ResNet-18 an uninstrumented network recovers slightly better (92.3% vs 91.6%).
 
-- **The claim stops where the evidence stops.** Frontier scale, regulated data and production over time are outside it — no deployment exists, and nothing here is asserted about behaviour under any of the three.
+- **The claim stops where the evidence stops.** Frontier scale, regulated data and production over time are outside it, and nothing here is asserted about behaviour under any of the three.
 
 The claim is not that a network can now be read. It is that a single-network architecture can produce mechanistically logged, per-component causal attribution that no prior single-network method offers, and that this is what makes recovery from failures possible that standard architectures cannot even detect.
 
@@ -223,20 +223,20 @@ An architecture cannot be retrofitted into a model that has already been trained
 
 #### Run the falsification specification
 
-The remaining research programme comes down to four measurements, each with a written prediction, against a specification we supply. It runs on customer hardware, by the institution's own technical partner, without us in the room.
+The remaining research programme comes down to four measurements, each with a written prediction, against a specification we supply. It runs on the team's own hardware, by its own engineers or a technical partner, without us in the room.
 
 [Request the specification](/contact?intent=falsify#falsify)
 
 #### Evaluate it directly
 
-Evaluation access is available now under a short agreement, and free and unrestricted once the research release is out. Either way it runs entirely in the customer environment, with nothing reaching us.
+Evaluation access is available now under a short agreement, and free and unrestricted once the research release is out. Either way it runs entirely on the team's own infrastructure, with nothing reaching us.
 
 [Ask for access](/contact?intent=other#other)
 
-#### Pre-book a deployment
+#### Pre-book an evaluation
 
-Terms are agreed per institution and written into the contract, and pre-booking fixes them ahead of general availability. Early partners shape the baseline architecture while the requirements are still open.
+An evaluation starts read-only, on the team's own infrastructure, and pre-booking fixes terms ahead of general availability. Early teams shape the baseline architecture while the requirements are still open.
 
-[Pre-book a deployment](/contact?intent=pre-book#pre-book)
+[Pre-book an evaluation](/contact?intent=pre-book#pre-book)
 
 Every figure on this page is measured on CIFAR-10 across the controlled experiment programme built by founder [Rokib Al Dhin Raadh](/about#founder), whose stability analysis is accepted at [DeepMath 2026](/technology#deepmath), and is labelled as such wherever it appears.[The technology page](/technology) carries the conditions for each, the error bars, and every run where it loses.

@@ -1,0 +1,168 @@
+# Manifesto: opening the black box of neural networks
+
+- **URL:** `/manifesto`
+- **Page title:** Manifesto: opening the black box of neural networks — Oxiedo
+- **Meta description:** Why we are opening the black box of neural networks, why training compute comes first, how far the work has come, and why the account matters beyond compute.
+
+---
+MANIFESTO
+
+## We are opening the black box of neural networks.
+
+A network that cannot say which part of it failed has to be trained again. We are building one that can, so ML teams stop paying twice for the same training.
+
+Transparency is how. Compute is where it pays first. Data that cannot be used today is where it pays most.
+
+I
+
+**THE BLACK BOX**
+
+### A network that fails cannot say where.
+
+Neural networks fail opaquely, and not because anybody built them carelessly. Global backpropagation diffuses every error signal across every parameter simultaneously, so precise fault localisation is not difficult; it is mathematically unavailable. When a layer dies mid-training, what a practitioner observes is a collapsed loss curve and no mechanism whatsoever for identifying which component failed, when, or why.
+
+This was never a tooling failure. The quantity was not being withheld. In a network where every gradient touches every parameter, there is no component whose behaviour can be isolated from the aggregate, so there is nothing for a question to be put to. The trail does not go cold. It was never laid.
+
+For a decade the field has attacked this as an inference problem, asking what a trained network must have been doing. We treat it as a construction problem, and ask what a network would have to be built like in order to be able to say.
+
+Transparency is not something to recover from a finished network. It is something to build into how the network trains.
+
+One architectural decision, bounding each node's local gradient chain to exactly four operations, keeps every component individually addressable for the whole run. The network then writes its own account as it trains, rather than leaving a second procedure to estimate one afterwards.
+
+II
+
+**WHAT WE WORK ON NOW**
+
+### First, the cost that is already on an invoice.
+
+Every organisation that builds with machine learning now trains models, from large language models to small domain-specific builds, and every one of them pays for the compute. A training run is the most expensive thing most AI organisations own, and it is supervised by the one instrument that cannot see inside it. When a run breaks, the loss curve, the gradient-norm chart and the checkpoint all report the same thing at the same time: something went wrong. None of them names which part, or when it started. So the only safe remedy is to discard everything since the last checkpoint and train it again. The same training is paid for twice.
+
+That is why we start here. The person who owns the training run does not need to be convinced the problem exists: they lost money to it recently, they can name the run, and they can find the invoice. The budget is compute, not governance and not compliance. A component that names itself when it fails is worth something on the first run, without waiting for a regulation or a contract to change.
+
+The aim is precise. A run that breaks is diagnosed by component instead of rewound and rerun, so a rollback is sized by the steps that did the harm rather than by the checkpoint interval. That saving is the goal and the mechanism, not yet a result. How far ahead of the loss curve the signal fires, which decides how much compute is saved, is the next measurement.
+
+The black box was never one problem. It is two questions that were given one name.
+
+Where we have made progress
+
+#### What did this model do to itself?
+
+Which component failed. At which step. By how much. Inside what declared limit. This is not a question about meaning. It is a question about accounting, and once each component's learning path is bounded, the network answers it during training.
+
+Open
+
+#### What does this model know?
+
+What a given component encodes. Which concepts live where. Why this input produced that output. Mechanistic interpretability works on this seriously, and it is genuinely hard. Nothing we have built closes it, and we do not claim it.
+
+So we have not opened the black box. We are opening it, starting with the question an account can answer.
+
+III
+
+**HOW FAR WE HAVE COME**
+
+### Measured, with the boundary stated in the same place.
+
+Across 383 controlled experiments on four architecture families, every run reproducible from seed, the network names its own failures. When two components were destroyed mid-run, both were named two steps later. When a layer was surgically zeroed on a network that had reached 85.1%, it was diagnosed within one epoch and recovered to 80.3%, where a parameter-matched standard network stayed at 10.0% on every seed. Through a sequential task shift with no replay buffer, it retained 94.6% of the first task against 47.3% for a standard ResNet-18. The stability analysis behind it is accepted for a poster at DeepMath 2026.
+
+Every one of those results is on CIFAR-10 or CIFAR-100. Transformers are a stated target, not a demonstrated result. Three published runs finish behind the baseline, and on one rerun a plain reset recovered better than ORMAS; all of it is named next to the wins. The conditions for every figure, and every run where it loses, are on [the technology page](/technology).
+
+IV
+
+**BEYOND COMPUTE**
+
+### Transparency is the advantage nobody else has.
+
+Compute is where the account pays first. It is not where it pays most. A network that can account for itself does not make a better prediction. It makes the prediction admissible, and it makes the data behind the prediction releasable.
+
+Opacity is the single property standing between deep learning and every domain that requires an account of a decision before it will accept the decision. Not a performance ceiling, but an admissibility one. Each of the bodies of data below is closed for the same reason, and it is an accounting gate rather than a capability one.
+
+#### Medicine
+
+A clinical model is frozen at authorisation, because updating it on the local population degrades what it knew about everyone else and because nobody can evidence what an update changed. Roughly 8% of authorised AI devices are permitted to change at all.
+
+#### Finance
+
+A model that cannot be audited component by component cannot be validated, and one that is not validated is not deployed. Institutions retrain on a schedule and book the destroyed prior-regime knowledge as a cost of doing business.
+
+#### Safety-critical systems
+
+Software entering a controlled environment must be able to account for its own behaviour. "It modified itself and we cannot say how" is not a finding that gets remediated. It ends the programme, and correctly so.
+
+#### Data owned by someone else
+
+Contracts increasingly require deletion of training data from model weights, with written attestation. The only exactly compliant method is retraining from scratch, and prevailing practice is to disclose that deletion is not feasible.
+
+#### The clocks
+
+Accounting for what a model did with its training data is becoming statutory, with dates attached. Three separate regimes now require of a trained model something standard architectures cannot produce.
+
+- EU AI Act · Article 12
+
+  Annex III applies from 2 December 2027
+
+  High-risk AI systems must keep automatic, immutable records of events across the system lifecycle.
+
+- SR 26-2 · SS1/23
+
+  In force
+
+  The interagency guidance that replaced SR 11-7 in April 2026 keeps the disciplines that matter: model inventory, independent validation and documented change control.
+
+- GDPR · Article 17
+
+  In force
+
+  The right to erasure is being enforced against trained models, not only against databases.
+
+An architecture cannot be retrofitted into a model that has already been trained. An institution that begins the architecture question after the date is not late by a quarter; it is late by a training cycle.
+
+#### When the record is written
+
+The market for governing models splits on one question: when was the record written? Model-risk management is bought today from vendors who begin work after the run has finished, on a model that has already made up its mind. They do that job well, and they are complements rather than casualties. None of them claims to account for what training did to the model, and none was built to be present while it happened. A method that starts after the run has ended cannot produce that record, however well it is built. It is a property of when the work happens, not a verdict on how well it is done.
+
+#### Other jobs for the same account
+
+A part that has a name can be watched while it trains, protected when it starts to fail, corrected inside a limit declared in advance, tied back to the data that produced it, and taken out when a contract says it has to go. Several directions follow from that, and we describe them as directions rather than as products. The same account could separate mislabelled data from data that is merely hard. It could keep a signed, timestamped record of every change a model made to itself, diffable against the version last approved. It could remove a named source's contribution without retraining from scratch, record each party's contribution to a federated model before the averaging step destroys it, and bound a retrain inside a limit declared in advance.
+
+None of these is claimed as a result today. Each waits on the same thing the compute work is building: a network that keeps its own account.
+
+V
+
+**WHAT WE HOLD OURSELVES TO**
+
+### Four commitments, each checkable against the rest of this site.
+
+1. 01
+
+  #### Publish the mechanism
+
+  The architecture and every experiment behind it are released on publication and free for research from that day. Credibility here rests on results anyone can reproduce, which is why every experiment regenerates from seed. If the result is wrong, the field establishing that quickly is the better outcome.
+
+2. 02
+
+  #### Watch before touching anything
+
+  Read-only is the default posture, not a stripped tier. Nobody sensible lets an unproven system modify weights inside a run that costs six figures, and nothing we build asks them to.
+
+3. 03
+
+  #### State the limit before it is found
+
+  Every run where it loses is published: adversarial weight injection (−1.0 pp), a 100× weight explosion (−0.9 pp), and ResNet-18, where an uninstrumented network recovers slightly better (92.3% vs 91.6%). Being exact about our own limit is the position rather than a caveat on it.
+
+4. 04
+
+  #### Focus
+
+  One problem first: the training run that breaks where nobody can see. The wider horizon stays in view, on this page, and it is reached by doing the first job well rather than by announcing the rest.
+
+The claim is not that a network can now be read. It is that a network can keep its own account as it trains, and that the account is worth something on the first run.
+
+Oxiedo · December 2026
+
+[Start a conversation](/contact)
+
+[Where training compute goes →](/compute)
+
+[The research →](/technology)

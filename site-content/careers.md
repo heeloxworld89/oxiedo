@@ -2,37 +2,37 @@
 
 - **URL:** `/careers`
 - **Page title:** Careers: open research and commercial roles — Oxiedo
-- **Meta description:** Open positions at Oxiedo — commercial leadership, research engineering, and specialist regulatory engagements across five regulated markets.
+- **Meta description:** Open positions at Oxiedo: research engineering, commercial leadership, a dataset partnership, and specialist regulatory engagements, all in service of opening the black box of neural networks.
 
 ---
 CAREERS
 
 ## We are hiring across research, commercial and regulatory.
 
-Oxiedo is building the architecture that lets a regulated institution prove what its models did. The roles below are the ones that decide how fast that reaches the market — commercial leadership, the experimental programme, and two specialist engagements that gate specific applications.
+Oxiedo is opening the black box of neural networks, starting with the training runs ML teams currently pay for twice. The roles below are the ones that decide how fast that reaches the market: the experimental programme, commercial leadership, a dataset partnership, and two specialist engagements that gate specific applications.
 
 Each one states what it owns and what it requires. The commitment shape is on every listing, because a research partnership and a full-time equity role are different propositions and should not be described as though they are the same.
 
-- **Stage** — Pre-seed, commercially open
+- **Stage** — Commercially open
 - **How we work** — Direct. No recruiters, no screening layer, no take-home
-- **Location** — Remote. The founder is based in Dhaka
+- **Location** — Remote
 - **Reply time** — A few days, usually less. Every message read by a person
 
 1. 01
 
-  ### Dataset partner
+  ### Research engineer
 
-  Research partnership · no fee in either direction
+  Equity or contract · full-time preferred
 
   Priority engagement
 
-  We are looking for an institution holding data it cannot currently vouch for.
+  Ownership of the experimental programme that extends the architecture.
 
-  Two situations qualify: a labelled corpus suspected of being dirty, or a training run that degraded in a way nobody could account for afterwards. Those are the two conversations we most want to have.
+  Two questions sit at the centre of it. Does the per-component health signal lead the global loss curve, and by how much? And does inter-component disagreement separate mislabelled data from data that is merely hard?
 
-  We run the diagnostic and the institution receives the report. The data never leaves the customer environment, because the architecture has no outbound route. That is a property of how it is built rather than an undertaking anyone has to take on trust. Findings are published jointly, or not at all, at the institution's discretion.
+  The second decides how far the product reaches, which is why it is scheduled before the build rather than after it. The role designs the experiments capable of falsifying the thesis, and co-authors the result either way.
 
-  What we require: authority to approve a research engagement, and a corpus with a real obligation attached to it: clinical, financial, or held under a deletion clause.
+  What we require: published experimental work, fluency in PyTorch at the architecture level rather than the training-loop level, and the discipline to run a study that could return a negative.
 
   Apply for this
 
@@ -42,29 +42,29 @@ Each one states what it owns and what it requires. The commitment shape is on ev
 
   Equity · full-time
 
-  Commercial leadership across the regulated markets this sells into.
+  Commercial leadership, starting with the ML teams that pay for training compute.
 
-  This role belongs to someone who has stood on the buying side of the table in one regulated domain: inside a hospital’s AI group, a bank’s model risk function, a biotech’s data organisation, or coordinating a multi-site research consortium. Knowing how that budget is released, and who has to sign, is the qualification.
+  This role belongs to someone who has stood on the buying side of ML infrastructure: inside an AI lab, a platform team that owns a training cluster, or an organisation whose compute bill is large enough to have an owner. Knowing how that budget is released, and who has to sign, is the qualification.
 
-  The commercial side belongs to this role entirely: first engagements, partnership terms, and the relationships that decide which market opens first.
+  The commercial side belongs to this role entirely: first evaluations, licence terms, and the relationships that decide where the architecture is proven first.
 
-  What we require: a network in one of the five markets that cannot be built from the outside, and enough technical fluency to hold a CTO’s questions without needing to be the architect.
+  What we require: a network among ML leads that cannot be built from the outside, and enough technical fluency to hold a CTO’s questions without needing to be the architect.
 
   Apply for this
 
 3. 03
 
-  ### Research engineer
+  ### Dataset partner
 
-  Equity or contract · full-time preferred
+  Research partnership · no fee in either direction
 
-  Ownership of the experimental programme that extends the architecture.
+  We are looking for an institution holding data it cannot currently vouch for.
 
-  Two questions sit at the centre of it. Does the per-component health signal lead the global loss curve, and by how much? And does inter-component disagreement separate mislabelled data from data that is merely hard?
+  Two situations qualify: a labelled corpus suspected of being dirty, or a training run that degraded in a way nobody could account for afterwards. Those are the two conversations we most want to have.
 
-  The second decides how far the product reaches, which is why it is scheduled before the build rather than after it. The role designs the experiments capable of falsifying the thesis, and co-authors the result either way.
+  We run the diagnostic and the institution receives the report. The data never leaves the customer environment, because the architecture has no outbound route. That is a property of how it is built rather than an undertaking anyone has to take on trust. Findings are published jointly, or not at all, at the institution's discretion.
 
-  What we require: published experimental work, fluency in PyTorch at the architecture level rather than the training-loop level, and the discipline to run a study that could return a negative.
+  What we require: authority to approve a research engagement, and a corpus with a real obligation attached to it: clinical, financial, or held under a deletion clause.
 
   Apply for this
 
@@ -106,13 +106,13 @@ Each one states what it owns and what it requires. The commitment shape is on ev
 
 Name the engagement and the relevant work behind it. A paragraph is enough. A CV is welcome if one is to hand, and not required.
 
-If it is not a fit we say so directly rather than going quiet. If it is, the next conversation is with the people who built the architecture, with no screening round in between.
+If it is not a fit we say so directly rather than going quiet. If it is, the next conversation is about the work itself, with no screening round in between.
 
 Apply
 
 **APPLY**
 
-### One form, and it reaches the people who built the architecture.
+### One form, read in full by a person, with no screen in between.
 
 No tracking system, no automated screen, no acknowledgement email written by somebody else. A poor fit gets a direct answer rather than silence to interpret.
 
