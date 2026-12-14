@@ -17,6 +17,6 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 ---
 
-<Post title={post.data.title} date={post.data.date} readTime={post.data.readTime} category={post.data.category}>
+<Post title={post.data.title} description={post.data.teaser} date={post.data.date} readTime={post.data.readTime} category={post.data.category}>
 	<Content />
 </Post>

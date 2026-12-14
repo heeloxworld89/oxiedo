@@ -6,7 +6,8 @@
 // listed, is listed now.
 //
 // /404 is the only exclusion. /press was excluded until 2026-09-17 and is now indexable: it
-// carries the fast facts a journalist or a grant reviewer looks for.
+// carries the fast facts a journalist or a grant reviewer looks for. Insights posts are
+// appended one per post, once any exist.
 //
 // changefreq is a hint Google has said it largely ignores, and it is here for the crawlers that
 // do not: Bing and Yandex still read it, and it costs four bytes a row.
@@ -43,19 +44,32 @@ const routes: Array<{ path: string; priority: number }> = [
 
 export const GET: APIRoute = async () => {
 	// /insights is listed only once it has a post. Until then it is a page whose whole content
-	// is a note saying there is no content, and asking Google to index that on a 26-page site
-	// spends 4% of the index on nothing. It stays linked and crawlable; it is the indexing that
+	// is a note saying there is no content, and asking Google to index that on a twelve-page site
+	// spends a twelfth of the index on nothing. It stays linked and crawlable; it is the indexing that
 	// is withheld, by `indexable` on the page itself and by this condition here. Both restore
 	// themselves when the first post lands — neither is a flag anyone has to remember to flip.
-	const published = (await getCollection('insights')).length > 0;
-	const listed = routes.filter((r) => r.path !== '/insights' || published);
+	const posts = await getCollection('insights');
+	const published = posts.length > 0;
+	const listed = routes
+		.filter((r) => r.path !== '/insights' || published)
+		.map((r) => ({ ...r, lastmod: (lastmod as Record<string, string>)[r.path] }));
+
+	// Each post is listed under its own URL (2026-12-14). Its lastmod is the post's own date,
+	// the same value Post.astro writes as the BlogPosting's dateModified, so the two agree.
+	for (const post of posts) {
+		listed.push({
+			path: `/insights/${post.id}`,
+			priority: 0.5,
+			lastmod: post.data.date.toISOString().slice(0, 10),
+		});
+	}
 
 	const body = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${listed
 	.map(
 		(r) =>
-			`\t<url>\n\t\t<loc>${SITE}${r.path}</loc>\n\t\t<lastmod>${(lastmod as Record<string, string>)[r.path]}</lastmod>\n\t\t<changefreq>${r.priority >= 0.8 ? 'weekly' : 'monthly'}</changefreq>\n\t\t<priority>${r.priority.toFixed(1)}</priority>\n\t</url>`,
+			`\t<url>\n\t\t<loc>${SITE}${r.path}</loc>\n\t\t<lastmod>${r.lastmod}</lastmod>\n\t\t<changefreq>${r.priority >= 0.8 ? 'weekly' : 'monthly'}</changefreq>\n\t\t<priority>${r.priority.toFixed(1)}</priority>\n\t</url>`,
 	)
 	.join('\n')}
 </urlset>

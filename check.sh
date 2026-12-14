@@ -60,29 +60,31 @@ HITS=$(grep -rn "^\s*\.reveal\s*{" src/styles/ 2>/dev/null -A3 | grep "opacity:\
 if [ -n "$HITS" ]; then echo "  .reveal hides without a .js guard:"; echo "$HITS"; FAIL=1; else echo "  clean"; fi
 
 echo
-echo "── 4b · PREMATURELY LINKED ROUTE ────────────────────────────────────"
-if [ -d dist ]; then
-  # /data is linked on purpose: it holds the primary nav slot and is the privacy notice under
-  # every contact form, which a form collecting personal data cannot ship without.
-  HITS=$(grep -rn 'href="/press"' dist/ --include="*.html" || true)
-  if [ -n "$HITS" ]; then
-    echo "  /press is linked. It must stay unlinked until first outreach:"
-    echo "$HITS"; FAIL=1
-  else echo "  clean"; fi
-else echo "  no dist/ yet"; fi
+# 4b (/press must stay unlinked) was retired 2026-12-14: /press is indexable, in the sitemap and
+# now linked from /about on purpose (docs/seo-audit-2026-12-14/PLAN.md, T-03).
 
-echo
-echo "── 4c · DEACTIVATED ROUTES LINKED ───────────────────────────────────"
+echo "── 4c · DEACTIVATED ROUTES IN THE OUTPUT ────────────────────────────"
 # Added 2026-12-14. /product, /sectors, /invest and /licensing are deactivated (underscore-prefixed
 # in src/pages, redirected in vercel.json). A live link to one is a link through a redirect to a
 # page that no longer says what the link promised. See
 # docs/superpowers/specs/2026-12-14-focus-compute-design.md.
+# Extended the same day after the SEO audit found two leaks a link check cannot see: the invest
+# social cards still served from dist/og, and /LICENCE.txt left over from /licensing.
 if [ -d dist ]; then
-  HITS=$(grep -rnoE 'href="/(product|sectors|invest|licensing)([/"#?])' dist/ --include="*.html" || true)
-  if [ -n "$HITS" ]; then
-    echo "  A deactivated route is linked:"
-    echo "$HITS"; FAIL=1
-  else echo "  clean"; fi
+  C4=0
+  # (a) No live page links to a deactivated route.
+  HITS=$(grep -rnoE 'href="/(product|sectors|invest|licensing|LICENCE\.txt)([/"#?])' dist/ --include="*.html" || true)
+  if [ -n "$HITS" ]; then echo "  A deactivated route is linked:"; echo "$HITS"; C4=1; fi
+  # (b) No file of a deactivated area is shipped at all, linked or not.
+  HITS=$(find dist -path dist/_astro -prune -o \( -iname 'invest*' -o -iname 'licensing*' \
+           -o -iname 'LICENCE*' -o -name 'product*' -o -name 'sectors*' \) -print)
+  if [ -n "$HITS" ]; then echo "  A deactivated area's file is shipped:"; echo "$HITS"; C4=1; fi
+  # (c) The machine-readable surfaces name no deactivated route and none of its terms. Case-
+  # sensitive on purpose: the product names are proper nouns; "research licence" is live FAQ copy.
+  HITS=$(grep -nE '(oxiedo\.com|[ ("`>]|^)/(product|sectors|invest|licensing|LICENCE\.txt)([/"#?)` ]|$)|\bSAFE\b|post-money|[Pp]re-seed|[Dd]ilution|cap table|valuation cap|Certified Deletion|Federated Node|Update Engine|Warning Light|Proofreader|\bSeparator\b|\bDiary\b' \
+           dist/llms.txt dist/llms-full.txt dist/sitemap.xml 2>/dev/null || true)
+  if [ -n "$HITS" ]; then echo "  A deactivated route or term is in llms*.txt or the sitemap:"; echo "$HITS"; C4=1; fi
+  if [ "$C4" -eq 0 ]; then echo "  clean"; else FAIL=1; fi
 else echo "  no dist/ yet"; fi
 
 echo

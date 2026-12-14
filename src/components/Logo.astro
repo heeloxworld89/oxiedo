@@ -12,8 +12,12 @@
 // weight, and the space after it matches the tracking. Miss any one and it stops being a letter.
 //
 // THE APERTURE — the gap cut out of the ring — is the one idea. A bounded structure you can see
-// into, which is what ORMAS is. The visible text is "XIEDO"; the link carries the full name, so
-// assistive tech reads "Oxiedo", never the fragment.
+// into, which is what ORMAS is.
+//
+// THE NAME IS REAL TEXT (2026-12-14). The visible "XIEDO" used to be a text node with the full
+// name only in aria-label. Text extractors and anchor-text collection ignore aria-label, so every
+// page fed "XIEDO" into crawls twice. The link text is now a visually hidden "Oxiedo", and the
+// letters beside the ring are drawn by CSS from data-word, which extractors do not read.
 export interface Props {
 	href?: string;
 	class?: string;
@@ -27,7 +31,8 @@ const { href = '/', class: className = '' } = Astro.props;
 const uid = Math.random().toString(36).slice(2, 8);
 ---
 
-<a href={href} class={`logo ${className}`} aria-label="Oxiedo — home">
+<a href={href} class={`logo ${className}`}>
+	<span class="visually-hidden">Oxiedo</span>
 	<span class="logo-o" aria-hidden="true">
 		<svg viewBox="0 0 24 24" fill="none">
 			<defs>
@@ -43,5 +48,11 @@ const uid = Math.random().toString(36).slice(2, 8);
 			<circle class="logo-ring" cx="12" cy="12" r="9.4" pathLength="100" stroke={`url(#logo-sweep-${uid})`} />
 		</svg>
 	</span>
-	<span class="logo-word" aria-hidden="true">XIEDO</span>
+	<span class="logo-word" aria-hidden="true" data-word="XIEDO"></span>
 </a>
+
+<style>
+	.logo-word::after {
+		content: attr(data-word);
+	}
+</style>
