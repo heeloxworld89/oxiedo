@@ -41,34 +41,13 @@ const headline = [
 	{ figure: '3', label: 'Published runs where ORMAS loses to the baseline, named on this page next to the wins' },
 ];
 
-// The implication, at the scale it operates on. Each of these is a domain currently closed to deep
-// learning for the same structural reason.
-const unlocks = [
-	{
-		domain: 'Medicine',
-		body: 'A clinical model is frozen at authorisation, because updating it on the local population degrades what it knew about everyone else and because nobody can evidence what an update changed. Roughly 8% of authorised AI devices are permitted to change at all. The rest decay from the day they ship.',
-	},
-	{
-		domain: 'Finance',
-		body: 'A model that cannot be audited component by component cannot be validated, and one that is not validated is not deployed. Institutions retrain on a schedule and book the destroyed prior-regime knowledge as a cost of doing business.',
-	},
-	{
-		domain: 'Safety-critical autonomy',
-		body: 'Software entering a controlled environment must be able to account for its own behaviour. "It modified itself and we cannot say how" is not a finding that gets remediated. It ends the programme, and correctly so.',
-	},
-	{
-		domain: 'Any use of data the trainer does not own',
-		body: 'Contracts increasingly require deletion of training data from model weights, with written attestation. The only exactly compliant method is retraining from scratch, and prevailing practice is to disclose that deletion is not feasible.',
-	},
-];
-
 // Milestone-based de-risking, which is what this class of evaluation runs on. Every figure comes
 // from the experiment programme. None of the four has been run.
 const ladder = [
 	{ cost: 'Zero GPU', name: 'Archive analysis', what: 'The weak form of the central question, answered on a laptop against 67 archived run records. It costs nothing and nobody has done it.' },
-	{ cost: '8.4 GPU-hr', name: 'Monitoring lead time', what: 'How many steps ahead of a visible degradation in global loss per-component health crosses its own threshold. Opens or closes an entire market.' },
+	{ cost: '8.4 GPU-hr', name: 'Monitoring lead time', what: 'How many steps ahead of a visible degradation in global loss per-component health crosses its own threshold. This is the measurement that decides how much training compute a component-level signal saves: the earlier it fires, the less of a run is rewound.' },
 	{ cost: '~1 GPU-day', name: 'Wrapper viability', what: 'Whether a model we did not train retains enough component independence for the attachment to work. Decides the lowest-friction application.' },
-	{ cost: '~20 GPU-hr', name: 'The separation study', what: 'Whether inter-component disagreement separates mislabelled data from data that is merely hard. Gates four of the seven features.' },
+	{ cost: '~20 GPU-hr', name: 'The separation study', what: 'Whether inter-component disagreement separates mislabelled data from data that is merely hard. Decides whether attribution can reach from a component to the training examples that damaged it.' },
 ];
 
 // THE HEADLINE COMPARISON, AS A CHART.
@@ -214,6 +193,7 @@ const losses = [
 	{ k: 'Adversarial weight injection', v: '83.1% against the baseline\'s 84.1%: 1.0 pp behind. Crafted weights keep activation statistics looking normal while moving decision boundaries, which evades exactly what ORMAS monitors. No current mitigation.' },
 	{ k: 'Weight explosion (100×)', v: '85.1% against 86.0%: 0.9 pp behind. Both networks recover almost at once; the paper reads it as ORMAS not over-correcting when the damage is mild.' },
 	{ k: 'ResNet-18, stages killed', v: 'An uninstrumented ResNet-18 recovers slightly better, blind: 92.3% against ORMAS at 91.6% (three seeds). ORMAS names the damage through 264 attributed corrections; the standard network says nothing about it.' },
+	{ k: 'A plain reset, on one seed', v: 'On a one-seed rerun of the headline lesion, a plain reset reached 83.3%, ORMAS 78.5% and ReDo 77.5%. ORMAS carries dropout and the plain reset does not, so the comparison is confounded. The claim is the detector and the record, not the repair; the repair question is settled by a five-seed rerun with matched dropout, which has not yet been run.' },
 ];
 
 const open = [
@@ -221,6 +201,8 @@ const open = [
 	'The architecture is demonstrated on fully-connected, convolutional and residual families. Transformers are a stated generalisation target, not a demonstrated result.',
 	'Test-time distribution shift is an unrun extension. The health signal is computed from gradients and local losses, and at inference there are neither.',
 	'Whether the signal survives at small n, meaning tens of examples rather than tens of thousands, is untested.',
+	'How far ahead of the loss curve the component signal fires has not been measured, so how much training compute it saves is not yet established. That is the next measurement.',
+	'Resetting a dead unit is not new. It is prior art (ReDo, ICML 2023; Continual Backprop, Nature 2024), and the code for both is open. What is claimed here is the per-component detector and the record, not the reset.',
 ];
 
 // ONE TRAIL, TWO CONSUMERS: the banner a reader sees and the BreadcrumbList a crawler
@@ -248,14 +230,14 @@ const techLd = {
 
 <Page
 	title="The ORMAS architecture, and 383 experiments"
-	description="How a bounded gradient chain makes a network account for what it took from each source of data. 383 controlled experiments, and what is not yet established."
+	description="Training runs fail where nobody can see, and the fix is a rerun. How a bounded gradient chain makes a network name the component that broke, 383 controlled experiments, and what is not yet established."
 	ogImagePath="/og/technology-v3.png"
 	schema={techLd}
 	trail={trail}
 >
 	<PageBanner
 		eyebrow="THE TECHNOLOGY"
-		title="Transparency is the mechanism. Unlocking data is the point."
+		title="Transparency is the mechanism. Not paying twice for training is the first use."
 		trail={trail}
 	/>
 
@@ -317,9 +299,11 @@ const techLd = {
 		<div class="tech-intro">
 			<div>
 				<p class="tech-lede">
-					One line covers what this technology is for. Data that would be worth training on is
-					locked away, and it is locked away because a model cannot account for what it took
-					from it. Everything below is the work of building a network that can.
+					The first use of this technology is the training run that fails where nobody can see.
+					When a run breaks today, the loss curve says that something went wrong and nothing
+					about what, so the usual remedy is to rewind to a checkpoint and pay for the same
+					training again. A network that can name the component that broke turns that rerun into
+					a diagnosis. Everything below is the work of building a network that can.
 				</p>
 				<p class="tech-lede">
 					Neural networks fail opaquely, and not because anybody built them carelessly. Global
@@ -330,11 +314,12 @@ const techLd = {
 					property is why no model can say which of its parts came from which source of data.
 				</p>
 				<p class="tech-lede">
-					It is worth being precise about the size of this. Opacity is the single property
-					standing between deep learning and every domain that requires an account of a decision
-					before it will accept the decision. Not a performance ceiling, but an admissibility one.
-					And those domains are not small: medicine, finance, safety-critical autonomy, and every
-					use of data belonging to somebody else.
+					It is worth being precise about the size of this. Every team that trains a model pays
+					for compute, and every failure it cannot localise is paid for at least twice. The same
+					opacity also keeps the most valuable data out of training altogether, because a model
+					that cannot account for itself cannot be handed data that belongs to somebody else.
+					That second consequence is the longer horizon, and
+					<a href="/manifesto">the manifesto</a> sets it out.
 				</p>
 				<p class="tech-lede">
 					For a decade the field has attacked this as an inference problem, asking what a trained
@@ -528,26 +513,15 @@ const techLd = {
 	</section>
 
 	<section class="section container reveal">
-		<Eyebrow>WHAT IT UNLOCKS</Eyebrow>
-		<h2 class="section-title">Four bodies of data are closed to deep learning for one shared reason.</h2>
+		<Eyebrow>BEYOND COMPUTE</Eyebrow>
+		<h2 class="section-title">The same account is what locked data is waiting for.</h2>
 		<p class="section-lede">
-			Not one of them is closed because the models are insufficiently accurate. Each is closed
-			because the data behind it cannot be handed to something that will not say what it did with
-			it. The gate is the same in all four, and it is an accounting gate rather than a capability
-			one.
-		</p>
-		<div class="tech-unlocks">
-			{unlocks.map((u) => (
-				<article class="tech-unlock">
-					<h3>{u.domain}</h3>
-					<p>{u.body}</p>
-				</article>
-			))}
-		</div>
-		<p class="tech-unlocks-note">
-			A network that can account for itself structurally does not make a better prediction. It
-			makes the prediction admissible, and it makes the data behind the prediction releasable.
-			That second consequence is the larger one.
+			Medicine, finance, safety-critical systems and every use of data the trainer does not own are
+			closed to deep learning for one shared reason, and it is not accuracy. The data behind them
+			cannot be handed to something that will not say what it did with it. A network that can
+			account for itself structurally does not make a better prediction; it makes the prediction
+			admissible, and in time the data behind it releasable. That is the horizon rather than the
+			first use, and <a href="/manifesto">the manifesto</a> sets out why it still matters.
 		</p>
 	</section>
 
@@ -603,7 +577,7 @@ const techLd = {
 		</ol>
 		<p class="tech-ladder-note">
 			None has been run. A negative result on any of them narrows the programme rather than ending
-			it: the features that ship on the completed architecture depend on none of the four.
+			it: what the completed architecture already does depends on none of the four.
 		</p>
 
 		<div class="tech-ip">
@@ -616,8 +590,7 @@ const techLd = {
 			<p>
 				What is held is the programme above: the mechanism by which attribution extends from
 				components to data, the artefact format, the calibration procedure that turns a general
-				bound into a validated one for a specific deployment, and the record a customer
-				accumulates by running it. The first is a trade secret until we release it on our own
+				bound into a validated one for a specific deployment, and the record a team accumulates by running it. The first is a trade secret until we release it on our own
 				terms. The last cannot be transferred at all, because it belongs to them.
 			</p>
 		</div>
@@ -625,12 +598,13 @@ const techLd = {
 
 	<section class="section container reveal">
 		<Eyebrow>WHERE IT LOSES</Eyebrow>
-		<h2 class="section-title">Three runs finish behind the baseline. All three are here.</h2>
+		<h2 class="section-title">Three published runs finish behind the baseline, and one rerun favours a plain reset.</h2>
 		<p class="section-lede">
-			A results page that shows only the wins is not a record. These are the published runs where a
-			standard network does better, with the numbers from
+			A results page that shows only the wins is not a record. The first three are the published
+			runs where a standard network does better, with the numbers from
 			<a href="https://doi.org/10.5281/zenodo.21730363" rel="noopener noreferrer" target="_blank">the paper</a>
-			(Table 2 and supplementary §O) and the reason for each.
+			(Table 2 and supplementary §O) and the reason for each. The fourth is a later rerun on one
+			seed, stated here because it bears on what is claimed.
 		</p>
 		<div class="catsplit">
 			{losses.map((l) => (
@@ -668,7 +642,7 @@ const techLd = {
 
 		<div class="tech-cta">
 			<Button variant="primary" href="/contact">Request the technical briefing</Button>
-			<Button variant="secondary" href="/product">See what is built on it</Button>
+			<Button variant="secondary" href="/compute">See where the compute goes</Button>
 		</div>
 	</section>
 
