@@ -195,31 +195,7 @@ Gradient conflict between the signals is resolved by PCGrad projection. Every co
 
 The first of the six results below, played back from its archived run. Two parameter-matched networks, trained identically; at epoch 101 two convolutional stages are destroyed. Nothing is computed here — every value is the value recorded during that run, and the run identifier and seed are on screen.
 
-The same network, twice. One sealed, one open.
-
-Loading the archived run…
-
-The archived run did not load.
-
-Every figure on this screen is read from a file in the experiment archive, and that file did not arrive. Nothing here is computed in the browser, so there is nothing to show until it does.
-
 **A neural network is damaged partway through training.** The version on the right names which parts broke, two steps later, and repairs itself. The one on the left cannot say anything about it, and never will.
-
-- Field: Epoch
-
-epoch 0 / 199
-
-What each one can answer, at this epoch
-
-The question Standard CNN ORMAS
-
-Test accuracy · both arms, one axis
-
-Correction ledger · written during training
-
-##### The record
-
-Every correction, with its component, diagnosis, step, magnitude and declared ceiling Step Component Diagnosis Magnitude Ceiling
 
 [The full replay page](/black-box) carries the other three scenarios, including the adversarial injection where this architecture finishes behind the baseline.
 

@@ -11,12 +11,6 @@ FAQ
 
 These are the questions an ML team asks when it evaluates ORMAS, followed by the ones a security review and a procurement process add, including those with uncomfortable answers. Where something is not established, it says so and says why.
 
-- Field: Search the questions
-
-⌕
-
-Showing all 40 questions
-
 ### What it is
 
 What ORMAS does for a training run, the architecture behind it, and what it is not.
@@ -336,12 +330,6 @@ Through the contact page. Every message is read by a person and answered within 
 Useful things to bring: what is being trained, on what hardware, and what a failed run currently costs.
 
 [Contact →](/contact)
-
-Nothing matches that.
-
-If the question is not here, it is one worth answering. Ask it directly and the reply comes from the people who built the architecture.
-
-[Ask it directly](/contact)
 
 **STILL DECIDING**
 

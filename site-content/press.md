@@ -1,8 +1,8 @@
-# Press: facts, figures and prepared releases
+# Press: fast facts, published figures and citation
 
 - **URL:** `/press`
-- **Page title:** Press: facts, figures and prepared releases — Oxiedo
-- **Meta description:** Press kit, fast facts, every published result including the adverse one, prepared releases, and a corrections policy. Everything here is checkable.
+- **Page title:** Press: fast facts, published figures and citation — Oxiedo
+- **Meta description:** Oxiedo press kit: fast facts on ORMAS, every published result including the runs where it loses, boilerplate, a BibTeX citation and a corrections policy.
 
 ---
 PRESS
@@ -23,7 +23,7 @@ Available, including on the parts of this that are not working yet. For a scepti
 
 ### The one-page brief.
 
-- **What it is** — A neural network training architecture that opens the black box: it produces a causal account of its own behaviour as a physical consequence of how it learns, and names the component that failed when a run breaks.
+- **What it is** — ORMAS is Oxiedo's training infrastructure for ML teams: a neural network training architecture in which every component reports its own health as it trains, so the part that broke is named at the step it broke and a failed run is diagnosed rather than rerun.
 - **Why it matters** — ML teams pay for a broken training run twice, because a standard network cannot say which part failed and the safe fix is a rerun. Turning that failure into a diagnosis is the aim. How much compute it saves depends on how far ahead of the loss curve the signal fires, which is the next measurement.
 - **Name** — ORMAS, short for Orchestrated Repair and Monitoring with Architectural Self-correction. Oxiedo is the company; ORMAS is the architecture.
 - **Founded** — 2023 as a research effort. The architecture reached maturity on 1 August 2026; every result published here was measured on or after that date.
@@ -33,24 +33,24 @@ Available, including on the parts of this that are not working yet. For a scepti
 - **Talk** — Cohere Labs Open Science Community, ML Math series: “When the Update Is Not a Gradient: Input-to-State Stability of Self-Repairing Neural Network Training”. Video: youtube.com/watch?v=R75wEi3Ti-M
 - **Structure** — The founder and CEO is accountable for the architecture and for every claim made about it. Hiring across commercial, research and regulatory functions; see /careers.
 - **Licence** — A research licence, free for research, teaching and evaluation from the moment the release lands. Production use is licensed. Not open source, and not described as one.
-- **Evidence base** — 383 controlled experiments, four architecture families, 67 archived runs each regenerating from seed. The architecture and the full archive are released on publication.
+- **Evidence base** — 383 controlled experiments, four architecture families, 67 archived runs each regenerating from seed. The ORMAS preprint is public; the code and the full archive are not yet public, and evaluation access is available under a short agreement.
 - **Data used** — CIFAR-10 and CIFAR-100 only. No clinical, biological, financial or defence data has ever touched the system.
 
 **THE RESULTS**
 
 ### Every published figure, including the one that goes the wrong way.
 
-- 80.3%Recovery from mid-training structural collapse, where a parameter-matched standard network stays permanently at 10.0%, a gap of +70.3 percentage points.
+- 80.3% Recovery from mid-training structural collapse, where a parameter-matched standard network stays permanently at 10.0%, a gap of +70.3 percentage points.
 
-- 94.6%Task retention after sequential shift, with no replay buffer and no task ID. Baseline: 47.3%.
+- 94.6% Task retention after sequential shift, with no replay buffer and no task ID. Baseline: 47.3%.
 
-- 58.8%Zero-shot compositional accuracy on unseen combinations. Baseline: 25%.
+- 58.8% Zero-shot compositional accuracy on unseen combinations. Baseline: 25%.
 
-- −2.5 pp — Degradation under 40% label noise. Baseline: −7.8 pp.
+- −2.5 pp Degradation under 40% label noise. Baseline: −7.8 pp.
 
-- −1.0 pp — Where it loses: under adversarial weight injection ORMAS finishes behind the baseline. It also finishes 0.9 pp behind under a 100× weight explosion, and on ResNet-18 an uninstrumented network recovers slightly better (92.3% vs 91.6%). All three are published.
+- −1.0 pp Where it loses: under adversarial weight injection ORMAS finishes behind the baseline. It also finishes 0.9 pp behind under a 100× weight explosion, and on ResNet-18 an uninstrumented network recovers slightly better (92.3% vs 91.6%). All three are published.
 
-All results on CIFAR-10 and CIFAR-100, with the architecture and the full experimental archive released on publication. Every run regenerates from seed, so every figure here is reproducible rather than asserted, and journalists who want to verify one before then should ask.
+All results on CIFAR-10 and CIFAR-100. The ORMAS preprint is public; the code and the full experimental archive are not yet. Every run regenerates from seed, so every figure here is reproducible rather than asserted, and journalists who want to verify one should ask.
 
 [The full technical account →](/technology)
 
@@ -62,43 +62,9 @@ All results on CIFAR-10 and CIFAR-100, with the architecture and the full experi
 
 - Nothing here has been tested at frontier scale, on regulated data, or in production over time. The compute saving is the aim, not a measured result: how far ahead of the loss curve the signal fires is the next measurement.
 
-- The architecture will be released in full on publication, so a competitor can reimplement it. That is deliberate and not a vulnerability we are downplaying.
+- The method is public in the preprint and the code will be released in full, so a competitor can reimplement it. That is deliberate and not a vulnerability we are downplaying.
 
 - There is a programme extending this work. Its objectives and constraints are public; its mechanism is not, and will not be until it is protected. We will not discuss it on background either.
-
-**PREPARED RELEASES**
-
-### Written in advance, published here unreleased.
-
-These are drafted and held. They are on this page rather than in a folder because a company willing to publish the release it would issue for its own failure can be checked against later.
-
-PR-001 · READY on release of the architecture
-
-Oxiedo Releases Training Architecture That Lets Neural Networks Keep a Record of What They Change
-
-383-experiment evidence base shows +70.3 pp recovery advantage over standard networks under mid-training structural collapse
-
-Oxiedo today released the full technical foundation for its training architecture, ORMAS (Orchestrated Repair and Monitoring with Architectural Self-correction).
-
-The architecture bounds each node’s local gradient chain to four operations, producing per-node attribution as a physical property of the backward pass rather than as a reconstruction. Across 383 controlled experiments on CIFAR-10 and CIFAR-100, the system recovered to 80.3% from mid-training structural collapse against a permanent 10.0% for parameter-matched standard networks — a gap of +70.3 percentage points.
-
-Founder quote and assets added at release.
-
-PR-003 · HOLD, if the source-attribution study succeeds
-
-Oxiedo Confirms Architecture Separates Mislabelled Data from Hard Examples Reliably
-
-Exact figures added on completion.
-
-The study that decides several applications of the architecture. It runs early rather than late, because running it late costs the same and buys nothing.
-
-PR-004 · HOLD, if the source-attribution study fails
-
-Oxiedo Reports Source-Attribution Study Result and Updates the Application Roadmap
-
-The source-attribution validation study returned a negative result. The applications that depended on it are withdrawn. The per-component health signal and the record of every self-modification are unaffected, and the published architecture and its results are unchanged.
-
-That PR-004 exists at all is the point. A company with a press release already written for its own downside case is one a journalist can check against later.
 
 **BOILERPLATE**
 
@@ -106,11 +72,30 @@ That PR-004 exists at all is the point. A company with a press release already w
 
 Short
 
-Oxiedo is opening the black box of neural networks. Its training architecture, ORMAS, makes per-component causal attribution a physical property of training rather than something reconstructed afterwards, so a run that breaks can be diagnosed by component instead of rerun. The mechanism is released on publication; production deployment is licensed.
+Oxiedo is the company building ORMAS, opening the black box of neural networks so that ML teams stop paying twice for the same training. ORMAS is Oxiedo's training infrastructure for ML teams: a neural network training architecture in which every component reports its own health as it trains, so the part that broke is named at the step it broke and a failed run is diagnosed rather than rerun.
 
 Full
 
-Oxiedo is opening the black box of neural networks, so that ML teams stop paying twice for the same training. Its architecture, ORMAS (Orchestrated Repair and Monitoring with Architectural Self-correction), makes per-node causal attribution a physical property of the backward pass, enabling per-component diagnosis, bounded structural repair, audit, and accounting for the contribution of data to a trained model. Every correction is logged, bounded and human-reviewable. The architecture is supported by 383 controlled experiments across four architecture families, each regenerating from seed. The mechanism is released under a research licence on publication, free for research, teaching and evaluation from that day; production use is licensed separately. All experimental results are CIFAR-10 and CIFAR-100; no clinical, biological, financial or defence data has been used, and transformer scale has not yet been measured.
+Oxiedo is the company building ORMAS, opening the black box of neural networks so that ML teams stop paying twice for the same training. ORMAS is Oxiedo's training infrastructure for ML teams: a neural network training architecture in which every component reports its own health as it trains, so the part that broke is named at the step it broke and a failed run is diagnosed rather than rerun. ORMAS stands for Orchestrated Repair and Monitoring with Architectural Self-correction. Every correction is logged, bounded and human-reviewable. Using the same record to account for the contribution of data to a trained model is a direction, not yet a measured result. The architecture is supported by 383 controlled experiments across four architecture families, each regenerating from seed. The ORMAS preprint is public; the code is released under a research licence, free for research, teaching and evaluation, and production use is licensed separately. All experimental results are CIFAR-10 and CIFAR-100; no clinical, biological, financial or defence data has been used, transformer scale has not yet been measured, and the compute saving is the aim, not a measured result.
+
+**CITATION**
+
+### Cite the preprint.
+
+Rokib Al Dhin Raadh. “ORMAS: Neural Architectural Transparency Enables Autonomous Self-Correction.” Zenodo, 1 August 2026. [doi.org/10.5281/zenodo.21730363](https://doi.org/10.5281/zenodo.21730363)
+
+```
+@misc{ormas2026,
+  author    = {{Rokib Al Dhin Raadh}},
+  title     = {{ORMAS}: Neural Architectural Transparency Enables Autonomous Self-Correction},
+  year      = {2026},
+  month     = aug,
+  publisher = {Zenodo},
+  note      = {Preprint},
+  doi       = {10.5281/zenodo.21730363},
+  url       = {https://doi.org/10.5281/zenodo.21730363}
+}
+```
 
 **ASSETS**
 

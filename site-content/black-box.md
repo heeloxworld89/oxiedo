@@ -1,69 +1,83 @@
-# The black box is not a law of nature
+# Replay: a neural network names the layer that broke mid-training
 
 - **URL:** `/black-box`
-- **Page title:** The black box is not a law of nature — Oxiedo
-- **Meta description:** Watch a real training run break mid-way. Two steps later ORMAS names the part that broke, then repairs it. An archived run, replayed step by step, including one where it loses.
+- **Page title:** Replay: a neural network names the layer that broke mid-training — Oxiedo
+- **Meta description:** A real training run breaks mid-way and, two steps later, ORMAS names the part that broke. An archived CIFAR-10 run, replayed step by step, beside one where it loses.
 
 ---
-**Two neural networks, the same data, the same damage.** **ORMAS**, on the right, names which parts broke — two steps later — and repairs itself. The **sealed network** on the left cannot say anything about it, and never will. Every figure is read from one archived training run.
+## Two neural networks, the same data, the same damage.
 
-ORMAS·replay console
-
-Scenario
-
-Loading the archived run…
-
-Sealed network
-
-test accuracy now
-
-Open network
-
-test accuracy now
-
-Corrections written
-
-during training, so far
-
-Fault named in
-
-after the event
-
-The same network, twice. One sealed, one open.
-
-- Field: Scenario — Dead-layer lesion Full-hierarchy lesion Corrupted labels Adversarial weight injection
-
-Loading the archived run…
-
-The archived run did not load.
-
-Every figure on this screen is read from a file in the experiment archive, and that file did not arrive. Nothing here is computed in the browser, so there is nothing to show until it does.
-
-- Field: Epoch
-
-epoch 0 / 199
-
-What each one can answer, at this epoch
-
-The question Standard CNN ORMAS
-
-Test accuracy · both arms, one axis
-
-Correction ledger · written during training
-
-##### The record
-
-Every correction, with its component, diagnosis, step, magnitude and declared ceiling Step Component Diagnosis Magnitude Ceiling
+**ORMAS**, on the right, names which parts broke — two steps later — and repairs itself. The **sealed network** on the left cannot say anything about it, and never will. Every figure is read from one archived training run.
 
 **THE RUN, REPLAYED**
 
 ### What was done to the network, and how to check it.
 
-Both arms have identical shape and were trained on the same data toward the same objective. At epoch 101 two of their convolutional stages are destroyed outright. The sealed arm does not degrade gracefully: it falls to chance and stays there for the rest of the run.
+Both arms have identical shape and were trained on the same data toward the same objective. At epoch 101 two of their convolutional stages are destroyed outright. The sealed arm does not degrade gracefully.
+
+In the archived run replayed here (CIFAR-10, seed 0), ORMAS named both destroyed stages two training steps after the damage and finished at 79.9% test accuracy with 85 corrections recorded; the sealed network fell to chance, 10.0%, and stayed there for the rest of the run.
 
 The controls drive an archive, not a simulation. Play and the epoch bar move both arms through the same recorded run, and the table underneath stops answering the same way for the two of them. The run's identifier and seed sit in the bar at the top of the console, and each of the four scenarios regenerates from its own seed. The fourth goes against us, and it sits in the same menu as the other three.
 
 Nothing in the sealed pane was withheld. A standard network does not compute a per-component health signal at any point in training, so there is no quantity to display and no setting that would reveal one. That absence is the problem, drawn.
+
+**THE NARRATED DEMO**
+
+### What the narrator says, in full.
+
+The narrated tour drives the console above on the same archived runs. Every figure it speaks is read from those runs.
+
+#### Transcript of the narrated tour
+
+The tour opens with three short recorded clips of public remarks about the risks of AI. The narration follows.
+
+Underneath every one of these systems is a neural network, trained like this — billions of connections, adjusted a little at a time. … And nobody can see inside.
+
+This neural network just lost two of its layers. … And it can tell us exactly which two.
+
+Normally, that’s impossible. A standard network learns from one error signal, measured at the very end. When something inside it breaks, the score drops — and nothing says where. … That’s the black box.
+
+So we opened it. ORMAS gives every layer its own small check — and each one reports its own health, live, as the network trains.
+
+Here’s that check, taken apart: one short path, the same four operations in every layer. It can’t grow as the network grows. … So each check belongs to its own layer — and the network can say which part is in trouble.
+
+Now the proof. Two matched networks: same data, same training. One standard. One ORMAS.
+
+Halfway through training, we destroy two layers in both.
+
+The standard network collapses to random guessing … and has no way to say what broke.
+
+ORMAS names both damaged layers — two training steps later.
+
+Then it repairs itself, and writes down every change it makes: which layer, which step, how much. 85 changes by the end of the run.
+
+That was one way to break a network. Here are three more — the worst case, the quiet one … and the one we lose.
+
+Scenario two: the worst case.
+
+Every convolutional layer, destroyed at once. Nothing healthy left to lean on.
+
+ORMAS still finds the damage within two steps — and climbs back to 72.9 percent. The standard network never recovers.
+
+Scenario three: the quiet one.
+
+No crash this time. Two in every five training labels are simply wrong, from the very first step.
+
+The standard network slowly slides. ORMAS holds its ground — and its record shows every intervention along the way.
+
+Scenario four: the one we lose.
+
+Weights crafted to look normal while they bend the network.
+
+ORMAS flags a layer 20 steps later … and still finishes one point behind the standard network.
+
+We show this run on purpose. A record that only shows the wins isn’t a record.
+
+Four failures. For every one, a record written while the network trained: which layer, which step, what changed. … That’s the black box — opened. ORMAS, by Oxiedo.
+
+The short demo plays the same opening and the first scenario, then closes:
+
+It tells us what broke. It repairs it. And it keeps the record. … That’s the black box — opened. ORMAS, by Oxiedo.
 
 **THE SPLIT**
 
@@ -87,15 +101,15 @@ CLOSED
 
 #### What did this model do to itself?
 
-Which component failed. At which step. By how much. Inside what declared limit. Traceable to the data that caused it.
+Which component failed. At which step. By how much. Inside what declared limit.
 
-This is not a question about meaning. It is a question about accounting, and it is the one that decides whether a model can be validated, audited, updated under a change-control plan, or have a data source removed from it on request.
+This is not a question about meaning. It is a question about accounting: it decides whether a failed training run is diagnosed or paid for again and, further out, whether a model can be validated, audited or updated under a change-control plan.
 
 It was attacked with the same instrument as the question above — examine the finished network, estimate what must have happened — and that instrument cannot answer it. An account that was never written during training cannot be recovered from the weights afterwards. The information was not hidden. It was never separable.
 
 Bound each component’s learning path and it becomes separable, so the network writes the account as it goes. The replay below is that account being written.
 
-Only the right-hand question is closed here, and only within the limits set out below. A page that claimed both would be worth less, not more, to the people who have to file against it.
+Only the right-hand question is closed here, and only within the limits set out below. A page that claimed both would be worth less, not more, to a team that has to rely on it.
 
 **WHY THE OLD INSTRUMENT COULD NOT DO IT**
 
@@ -111,19 +125,11 @@ That decision was reasonable when it was made and has not been revisited since. 
 
 **WHAT THAT RECORD IS FOR**
 
-### The same record answers four different people.
+### The record is written for the engineer whose run died.
 
-It is one artefact, generated once, during training. What changes between these readers is the obligation that makes them ask.
+It is one artefact, generated once, during training. For the engineer whose run died it is a component, a step and a magnitude, while the run is still recoverable, instead of a loss curve that moved once the damage was thousands of steps old and a rerun from the last checkpoint to pay for.
 
-- **The engineer whose run died.** A component, a step and a magnitude, while the run is still recoverable, instead of a loss curve that moved once the damage was thousands of steps old and a rerun from the last checkpoint to pay for.
-
-- **The validator who cannot verify a memo.** A signed, per-modification record with a declared bound, diffable against the version last approved. Evidence of what training did rather than a written account of what the team intended.
-
-- **The reviewer assessing a model allowed to update.** A declared set of modification types with individual ceilings, the record of each one as it happened, and the diff. Those are the three things a change-control plan asks for.
-
-- **The counsel holding a deletion clause.** What the model took from a named source, held as an addressable part rather than spread across every parameter — the precondition for removing it and certifying what was removed.
-
-Transparency is the mechanism. Its first use is not paying twice for the same training. The larger one, further out, is that data a custodian will not release today becomes data they can release, because the account they have been waiting for exists;[the manifesto](/manifesto) sets out that horizon.
+The same record is what a validator, a change-control reviewer or a data owner's counsel would ask for later; [the manifesto](/manifesto#mf-h-beyond) sets out that horizon.
 
 **BEFORE THE QUESTIONS**
 
@@ -175,13 +181,13 @@ The replay is not an argument that repair beats rollback on accuracy. It is an a
 
 #### Where is the code?
 
-The mechanism is released in full on publication, and that commitment is written into the licence rather than promised. Free for research, teaching and evaluation from that day, permanently.
+The ORMAS preprint is public and sets out the full method. The code is released in full at the research release, and that commitment is written into the licence rather than promised. Free for research, teaching and evaluation from that day, permanently.
 
 Until then, evaluation access is available under a short agreement, every archived run regenerates from its seed, and the falsification specification is supplied on request.
 
 #### What is the commercial model?
 
-The mechanism publishes free for research, teaching and evaluation, permanently. Production use is licensed, runs on the team’s own infrastructure, and comes with the bound calibrated for the workload, reproducible builds and support.
+The mechanism publishes free for research, teaching and evaluation, permanently. For ML teams, ORMAS is pre-booked as training infrastructure ahead of general availability: it runs read-only on the team’s own training infrastructure, with nothing leaving that environment.
 
 There is no price list. Terms are agreed per organisation and written into the contract.
 
@@ -203,23 +209,15 @@ A page arguing that half of a decade-old problem is closed has to say exactly wh
 
 The claim is not that a network can now be read. It is that a single-network architecture can produce mechanistically logged, per-component causal attribution that no prior single-network method offers, and that this is what makes recovery from failures possible that standard architectures cannot even detect.
 
-**WHY THE TIMING MATTERS**
-
-### The obligations arrive on legislated dates, not forecast ones.
-
-- 17 April 2026 — SR 26-2 supersedes SR 11-7. In force.
-
-- 2 December 2027 — EU AI Act, Annex III obligations apply.
-
-- 2 August 2028 — EU AI Act, Annex I transition.
-
-- 25 March 2029 — European Health Data Space, secondary use.
-
-An architecture cannot be retrofitted into a model that has already been trained. An institution that begins the architecture question after the date is not late by a quarter; it is late by a training cycle.
-
 **THREE WAYS ON**
 
 ### Start with the problem already on the table.
+
+#### Pre-book ORMAS for training runs
+
+ORMAS is training infrastructure for ML teams: one line around the training loop, a health signal from every component at every step, and the part that broke named at the step it broke, so a failed run is diagnosed rather than rerun.
+
+[Pre-book ORMAS for training](/contact?intent=pre-book#pre-book)
 
 #### Run the falsification specification
 
@@ -232,11 +230,5 @@ The remaining research programme comes down to four measurements, each with a wr
 Evaluation access is available now under a short agreement, and free and unrestricted once the research release is out. Either way it runs entirely on the team's own infrastructure, with nothing reaching us.
 
 [Ask for access](/contact?intent=other#other)
-
-#### Pre-book ORMAS for training runs
-
-ORMAS is training infrastructure for ML teams: one line around the training loop, a health signal from every component at every step, and the part that broke named at the step it broke, so a failed run is diagnosed rather than rerun.
-
-[Pre-book ORMAS for training](/contact?intent=pre-book#pre-book)
 
 Every figure on this page is measured on CIFAR-10 across the controlled experiment programme built by founder [Rokib Al Dhin Raadh](/about#founder), whose stability analysis is accepted at [DeepMath 2026](/technology#deepmath), and is labelled as such wherever it appears.[The technology page](/technology) carries the conditions for each, the error bars, and every run where it loses.

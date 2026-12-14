@@ -5,7 +5,7 @@
 - **Meta description:** ORMAS opens the black box of neural networks so ML teams stop paying twice for training: a failed run is diagnosed by component, not rerun.
 
 ---
-[Accepted — DeepMath 2026 · poster · the stability theory behind ORMAS→](/technology#deepmath)
+[Accepted — DeepMath 2026 · poster · the stability theory behind ORMAS →](/technology#deepmath)
 
 **ORMAS · OPENING THE BLACK BOX OF NEURAL NETWORKS**
 
@@ -13,7 +13,7 @@
 
 - +70.3 — points recovered after a layer was destroyed mid-training
 
-- 94.6%kept after learning a new task, with no replay
+- 94.6% kept after learning a new task, with no replay
 
 - 383 — controlled experiments, each reproducible from seed
 
@@ -29,7 +29,7 @@ A training run breaks where nobody can see it. The loss curve moves only after t
 
 [Watch it heal itself](/black-box)
 
-[Accepted — DeepMath 2026 · poster→](/technology#deepmath)
+[Accepted — DeepMath 2026 · poster →](/technology#deepmath)
 
 What a training team can see when a run goes wrong
 
@@ -63,79 +63,43 @@ What that costs today
 
 Published figures · $15M is our estimate from them
 
-capability
-
 ACCOUNT
-
-One of the six capabilities the bounded chain makes possible.
 
 Writes every change the network makes to itself as it happens: the component, the step, the diagnosis, the magnitude and the declared limit it stayed inside.
 
 A by-product of the backward pass, not a log assembled afterwards.
 
-[Read the page →](/technology)
-
-capability
-
 PROTECT
-
-One of the six capabilities the bounded chain makes possible.
 
 Gates a failing component out of the forward path while its health is low, so one damaged region cannot degrade the layers that follow it.
 
 Switched off in read-only mode, like every correction.
 
-[Read the page →](/technology)
-
-capability
-
 REPAIR
-
-One of the six capabilities the bounded chain makes possible.
 
 Applies a bounded, logged correction to the named component, inside a limit declared per diagnosis, rather than rolling the whole run back to a checkpoint.
 
 Measured on CIFAR: +70.3 points recovered after a layer was destroyed mid-training.
 
-[Read the page →](/technology)
-
-capability
-
 DETECT
-
-One of the six capabilities the bounded chain makes possible.
 
 Every component emits its own health signal as it trains, so a failure is named by component and step instead of inferred later from the loss curve.
 
 Measured on CIFAR: two destroyed components named two steps after the damage.
 
-[Read the page →](/technology)
-
-capability
-
 ISOLATE
-
-One of the six capabilities the bounded chain makes possible.
 
 Gives a named set of training samples capacity of its own, with the binding recorded, so what the network learned from them stays addressable.
 
 A property of the architecture. The study that measures it has not yet run.
 
-[Read the page →](/technology)
-
-capability
-
 SUPPRESS
-
-One of the six capabilities the bounded chain makes possible.
 
 Removes an isolated component so the model is trained on without it, with a bounded statement of what changed.
 
 A property of the architecture. The study that measures it has not yet run.
 
-[Read the page →](/technology)
-
-> One unit of a neural network, opened · six capabilities Drag to turn it
+> One unit of a neural network, opened · six capabilities
 
 What replaces it
 
@@ -279,31 +243,7 @@ The aim is the step after that: roll back the component that failed rather than 
 
 Two networks of identical shape, trained on the same data with the same objective. At epoch 101 two convolutional stages are destroyed in both. One sits at chance level for the rest of the run and cannot say why; the other names both damaged components two steps later and recovers. Nothing computes here — every figure is read from the run's own telemetry, and the run identifier and seed are on screen.
 
-The same network, twice. One sealed, one open.
-
-Loading the archived run…
-
-The archived run did not load.
-
-Every figure on this screen is read from a file in the experiment archive, and that file did not arrive. Nothing here is computed in the browser, so there is nothing to show until it does.
-
 **A neural network is damaged partway through training.** The version on the right names which parts broke, two steps later, and repairs itself. The one on the left cannot say anything about it, and never will.
-
-- Field: Epoch
-
-epoch 0 / 199
-
-What each one can answer, at this epoch
-
-The question Standard CNN ORMAS
-
-Test accuracy · both arms, one axis
-
-Correction ledger · written during training
-
-##### The record
-
-Every correction, with its component, diagnosis, step, magnitude and declared ceiling Step Component Diagnosis Magnitude Ceiling
 
 [Open the live demo](/black-box)
 

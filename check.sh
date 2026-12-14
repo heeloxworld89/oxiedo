@@ -84,6 +84,10 @@ if [ -d dist ]; then
   HITS=$(grep -nE '(oxiedo\.com|[ ("`>]|^)/(product|sectors|invest|licensing|LICENCE\.txt)([/"#?)` ]|$)|\bSAFE\b|post-money|[Pp]re-seed|[Dd]ilution|cap table|valuation cap|Certified Deletion|Federated Node|Update Engine|Warning Light|Proofreader|\bSeparator\b|\bDiary\b' \
            dist/llms.txt dist/llms-full.txt dist/sitemap.xml 2>/dev/null || true)
   if [ -n "$HITS" ]; then echo "  A deactivated route or term is in llms*.txt or the sitemap:"; echo "$HITS"; C4=1; fi
+  # (d) 2026-12-14: no interface state or held release text reaches the llms files. A crawler that
+  # reads "did not load" concludes the replay is broken; "today released" quotes an unissued draft.
+  HITS=$(grep -nE 'Loading the archived run|did not load|today released' dist/llms.txt dist/llms-full.txt 2>/dev/null || true)
+  if [ -n "$HITS" ]; then echo "  Interface state or held release text is in llms*.txt:"; echo "$HITS"; C4=1; fi
   if [ "$C4" -eq 0 ]; then echo "  clean"; else FAIL=1; fi
 else echo "  no dist/ yet"; fi
 

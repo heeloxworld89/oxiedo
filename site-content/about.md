@@ -147,21 +147,12 @@ Each of these costs something. They are listed because a company is what it does
 
 An earlier version of this architecture was put through a destruction suite built for the purpose: 42 runs, two backbone types, and an explicit pass/fail list written in advance by the person who most wanted it to pass.
 
-FAIL:
-
-Lost to a plain CNN at every noise level tested.
-
-FAIL:
-
-Under weight-perturbation shock, the plain CNN recovered better.
-
-FAIL:
-
-The correction mechanism never triggered once across 42 runs.
-
-FAIL:
-
-The ablation arms were indistinguishable from the full system.
+```
+FAIL: Lost to a plain CNN at every noise level tested.
+FAIL: Under weight-perturbation shock, the plain CNN recovered better.
+FAIL: The correction mechanism never triggered once across 42 runs.
+FAIL: The ablation arms were indistinguishable from the full system.
+```
 
 The logs were kept rather than deleted. The trainer was rewritten, the architecture reconstructed, and the suite that broke the first version became the standard the second had to clear.
 

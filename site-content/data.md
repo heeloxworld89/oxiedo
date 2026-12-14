@@ -194,23 +194,23 @@ Evaluation compute
 
 Listed so nobody has to ask, and so a security review does not discover an absence halfway through.
 
-- ●UK GDPR and the Data Protection Act 2018 — Governing framework. Applies to us as a controller established in the United Kingdom
+- ● UK GDPR and the Data Protection Act 2018 — Governing framework. Applies to us as a controller established in the United Kingdom
 
-- ●EU GDPR — Applies extraterritorially under Article 3(2), the UK being a third country to the Union
+- ● EU GDPR — Applies extraterritorially under Article 3(2), the UK being a third country to the Union
 
-- ●Standard contractual clauses and the UK Addendum — Executed where an evaluation moves personal data out of the EEA or the UK
+- ● Standard contractual clauses and the UK Addendum — Executed where an evaluation moves personal data out of the EEA or the UK
 
-- ●Data Processing Agreement — Template available on request
+- ● Data Processing Agreement — Template available on request
 
-- ○EU Article 27 representative — Not yet appointed. Required of a UK-established controller offering services into the Union, and in place before any Mode B engagement there. No UK representative is required, because we are established here
+- ○ EU Article 27 representative — Not yet appointed. Required of a UK-established controller offering services into the Union, and in place before any Mode B engagement there. No UK representative is required, because we are established here
 
-- ○CCPA and CPRA, California — Not yet engaged. Applies once the statutory thresholds are met
+- ○ CCPA and CPRA, California — Not yet engaged. Applies once the statutory thresholds are met
 
-- ○SOC 2 Type II — Not held, and planned. In Mode A we hold no customer data for a report to attest to, so the review question is software supply chain rather than data custody
+- ○ SOC 2 Type II — Not held, and planned. In Mode A we hold no customer data for a report to attest to, so the review question is software supply chain rather than data custody
 
-- ○ISO 27001 — Not held. Same position
+- ○ ISO 27001 — Not held. Same position
 
-- ○HIPAA Business Associate Agreement — Not applicable in Mode A. Available for Mode B where PHI is involved
+- ○ HIPAA Business Associate Agreement — Not applicable in Mode A. Available for Mode B where PHI is involved
 
 **QUESTIONS**
 
