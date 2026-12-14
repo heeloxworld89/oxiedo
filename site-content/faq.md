@@ -143,7 +143,9 @@ The ORMAS preprint, ‘ORMAS: Neural Architectural Transparency Enables Autonomo
 
 The stability analysis, ‘Self-Repair as a Bounded Disturbance: Input-to-State Stability of Neural Network Training Dynamics’, was presented as a poster at DeepMath 2026 on 30 October 2026 and is not yet public.
 
-[Both papers, and the talk →](/technology#deepmath)
+A second preprint, ‘Dead BatchNorm–ReLU Units Need Resets: Dwell-Time Practical Input-to-State Stability for Gradient Descent with Repair’, has been public on Zenodo since 20 November 2026 at doi.org/10.5281/zenodo.24406555. It sets out why a dead unit cannot be revived by redrawing its filter alone, and when resets keep training stable.
+
+[All three papers, and the talk →](/technology#deepmath)
 
 #### Where does ORMAS lose?
 

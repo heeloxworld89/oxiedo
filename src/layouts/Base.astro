@@ -211,7 +211,9 @@ const founderLd = {
 	worksFor: { '@id': ORG_ID },
 	affiliation: { '@id': ORG_ID },
 	knowsAbout: ['Neural network training', 'Machine learning interpretability', 'Self-correcting neural networks', 'Continual learning'],
-	sameAs: ['https://x.com/Raad_X_'],
+	// ORCID as listed on both Zenodo records (founder-confirmed 2026-12-14): the strongest
+	// identifier tying the person to the papers.
+	sameAs: ['https://x.com/Raad_X_', 'https://orcid.org/0009-0003-1178-5296'],
 };
 
 // The preprint, authored by the founder. Public on Zenodo with a DOI since 1 August 2026.
@@ -235,6 +237,26 @@ const paperLd = {
 	inLanguage: 'en',
 	image: `${SITE}/og/technology-v4.png`,
 	about: { '@id': ORMAS_ID },
+};
+
+// The second preprint (Zenodo, 20 November 2026): the theory of resets for dead units. Every field
+// is copied from the Zenodo record. The record lists no affiliation, so no sourceOrganization.
+const deadUnitsLd = {
+	'@type': 'ScholarlyArticle',
+	'@id': `${SITE}/#dead-units-preprint`,
+	headline: 'Dead BatchNorm–ReLU Units Need Resets: Dwell-Time Practical Input-to-State Stability for Gradient Descent with Repair',
+	author: { '@id': FOUNDER_ID },
+	datePublished: '2026-11-20',
+	version: '1.0.0',
+	url: 'https://zenodo.org/records/24406555',
+	sameAs: 'https://doi.org/10.5281/zenodo.24406555',
+	identifier: { '@type': 'PropertyValue', propertyID: 'DOI', value: '10.5281/zenodo.24406555' },
+	publisher: { '@type': 'Organization', name: 'Zenodo', url: 'https://zenodo.org' },
+	license: 'https://creativecommons.org/licenses/by/4.0/',
+	inLanguage: 'en',
+	keywords: 'input-to-state stability, dead neurons, resets, dwell time, batch normalization, Polyak-\u0141ojasiewicz condition, hybrid systems, training dynamics',
+	description:
+		'Models neural network training with triggered resets as a hybrid system. Shows that a dead Conv\u2013BatchNorm\u2013ReLU channel cannot be revived by redrawing its filter alone, and that bounded corrections and dwell-time-limited redraws keep gradient descent locally practically input-to-state stable. In a matched CIFAR-10 ablation (3 seeds), a block left in the dead set stays at chance (10.00%) after a filter-only redraw and recovers to 81.2 \u00b1 0.7% when only BatchNorm is reset.',
 };
 
 // Presented as a poster at DeepMath 2026 on 30 October 2026 (accepted 30 September 2026).
@@ -345,6 +367,7 @@ const graph = [
 	founderLd,
 	paperLd,
 	deepmathLd,
+	deadUnitsLd,
 	websiteLd,
 	ormasLd,
 	isNotFound ? null : webPageLd,

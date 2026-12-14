@@ -224,7 +224,7 @@ const techLd = {
 	about: { '@id': 'https://oxiedo.com/#ormas' },
 	dateModified: lastmod['/technology'],
 	mainEntityOfPage: { '@id': 'https://oxiedo.com/technology#webpage' },
-	citation: [{ '@id': 'https://oxiedo.com/#ormas-preprint' }, { '@id': 'https://oxiedo.com/#deepmath-2026' }],
+	citation: [{ '@id': 'https://oxiedo.com/#ormas-preprint' }, { '@id': 'https://oxiedo.com/#deepmath-2026' }, { '@id': 'https://oxiedo.com/#dead-units-preprint' }],
 	proficiencyLevel: 'Expert',
 	image: 'https://oxiedo.com/og/technology-v4.png',
 	inLanguage: 'en',
@@ -264,12 +264,13 @@ const techLd = {
 			<p class="tech-paper-label">The research behind every number on this page</p>
 			<p class="tech-papers-lede">
 				Every figure below comes from the preprint, and each result cites the table or section it
-				comes from. The stability analysis behind it was presented at DeepMath 2026.
+				comes from. The stability analysis behind it was presented at DeepMath 2026, and a second
+				preprint sets out the theory of resetting dead units.
 			</p>
 
 			<article class="tech-papers-row">
 				<div class="tech-paper-main">
-					<p class="tech-papers-tag tech-papers-tag--accepted">Accepted · DeepMath 2026 · Poster</p>
+					<p class="tech-papers-tag tech-papers-tag--accepted">Presented · DeepMath 2026 · Poster</p>
 					<h2 class="tech-papers-title">Self-Repair as a Bounded Disturbance: Input-to-State Stability of Neural Network Training Dynamics</h2>
 					<p class="tech-paper-meta">
 						<a href="/about#founder">Rokib Al Dhin Raadh</a> · Conference on the Mathematical Theory of Deep Neural Networks · Columbus, Ohio · Presented 30 October 2026 · Not yet public; linked here when DeepMath releases it
@@ -293,6 +294,21 @@ const techLd = {
 				<div class="tech-paper-actions">
 					<Button variant="primary" href="https://doi.org/10.5281/zenodo.21730363" target="_blank" rel="noopener noreferrer">Read the paper</Button>
 					<Button variant="secondary" href="https://zenodo.org/records/21730363/files/ORMAS_preprint.pdf?download=1" rel="noopener noreferrer">Download PDF</Button>
+				</div>
+			</article>
+
+			<article class="tech-papers-row" id="dead-units">
+				<div class="tech-paper-main">
+					<p class="tech-papers-tag">Preprint · Zenodo · 20 November 2026</p>
+					<h2 class="tech-papers-title">
+						<a href="https://doi.org/10.5281/zenodo.24406555" rel="noopener noreferrer" target="_blank">Dead BatchNorm–ReLU Units Need Resets: Dwell-Time Practical Input-to-State Stability for Gradient Descent with Repair</a>
+					</h2>
+					<p class="tech-paper-meta">
+						<a href="/about#founder">Rokib Al Dhin Raadh</a> · Sole author · Why a dead BatchNorm–ReLU unit cannot be revived by redrawing its filter alone, and when resets keep training stable · On CIFAR-10 (3 seeds), a dead block stays at chance (10.00%) after a filter-only redraw and recovers to 81.2 ± 0.7% when only BatchNorm is reset · DOI 10.5281/zenodo.24406555
+					</p>
+				</div>
+				<div class="tech-paper-actions">
+					<Button variant="secondary" href="https://doi.org/10.5281/zenodo.24406555" target="_blank" rel="noopener noreferrer">Read the preprint</Button>
 				</div>
 			</article>
 			<TalkVideo />

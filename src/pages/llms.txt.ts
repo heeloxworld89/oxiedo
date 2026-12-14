@@ -98,6 +98,7 @@ accountable for the architecture and for every claim published against it.
 ## Paper
 
 - [ORMAS preprint (Zenodo, 1 August 2026)](https://doi.org/${DOI}): sole author Rokib Al Dhin Raadh; the full method, all 383 experiments and every run where it loses.
+- [Dead-unit resets preprint (Zenodo, 20 November 2026)](https://doi.org/10.5281/zenodo.24406555): "Dead BatchNorm–ReLU Units Need Resets: Dwell-Time Practical Input-to-State Stability for Gradient Descent with Repair"; sole author Rokib Al Dhin Raadh. Why a dead BatchNorm–ReLU unit cannot be revived by redrawing its filter alone, and when resets keep training stable. On CIFAR-10 (3 seeds), a dead block stays at chance (10.00%) after a filter-only redraw and recovers to 81.2 ± 0.7% when only BatchNorm is reset.
 - [Cohere Labs talk](https://www.youtube.com/watch?v=R75wEi3Ti-M): the stability theory.
 - DeepMath 2026 paper, "Self-Repair as a Bounded Disturbance": presented as a poster at DeepMath 2026 on 30 October 2026, not yet public; the conference site is https://deepmath-conference.com/.
 

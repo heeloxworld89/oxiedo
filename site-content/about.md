@@ -45,11 +45,13 @@ Founder & CEO · Oxiedo
 
 - **Built** — ORMAS: the architecture, 16,316 lines of instrumentation, and all 383 controlled experiments
 - **Paper** — Sole author, [ORMAS: Neural Architectural Transparency Enables Autonomous Self-Correction](https://doi.org/10.5281/zenodo.21730363) (preprint, 1 August 2026)
+- **Theory** — Sole author, [Dead BatchNorm–ReLU Units Need Resets: Dwell-Time Practical Input-to-State Stability for Gradient Descent with Repair](https://doi.org/10.5281/zenodo.24406555) (preprint, 20 November 2026)
 - **Presented** — [Self-Repair as a Bounded Disturbance: Input-to-State Stability of Neural Network Training Dynamics](/technology#deepmath), poster at DeepMath 2026, 30 October 2026
 - **Press** — [Fast facts, figures and the corrections policy](/press)
 - **Talk** — [When the Update Is Not a Gradient](https://www.youtube.com/watch?v=R75wEi3Ti-M), Cohere Labs Open Science Community
 - **Reviewer** — NeurIPS 2026, Trustworthy AI for Good workshop
 - **Before** — A twelve-month AI-run e-commerce experiment
+- **ORCID** — [0009-0003-1178-5296](https://orcid.org/0009-0003-1178-5296)
 - **On X** — [@Raad_X_](https://x.com/Raad_X_)
 
 **ORIGIN**

@@ -27,9 +27,9 @@ Published runs where ORMAS loses to the baseline, named on this page next to the
 
 The research behind every number on this page
 
-Every figure below comes from the preprint, and each result cites the table or section it comes from. The stability analysis behind it was presented at DeepMath 2026.
+Every figure below comes from the preprint, and each result cites the table or section it comes from. The stability analysis behind it was presented at DeepMath 2026, and a second preprint sets out the theory of resetting dead units.
 
-Accepted · DeepMath 2026 · Poster
+Presented · DeepMath 2026 · Poster
 
 ### Self-Repair as a Bounded Disturbance: Input-to-State Stability of Neural Network Training Dynamics
 
@@ -46,6 +46,14 @@ Preprint · Zenodo · 1 August 2026
 [Read the paper](https://doi.org/10.5281/zenodo.21730363)
 
 [Download PDF](https://zenodo.org/records/21730363/files/ORMAS_preprint.pdf?download=1)
+
+Preprint · Zenodo · 20 November 2026
+
+### [Dead BatchNorm–ReLU Units Need Resets: Dwell-Time Practical Input-to-State Stability for Gradient Descent with Repair](https://doi.org/10.5281/zenodo.24406555)
+
+[Rokib Al Dhin Raadh](/about#founder) · Sole author · Why a dead BatchNorm–ReLU unit cannot be revived by redrawing its filter alone, and when resets keep training stable · On CIFAR-10 (3 seeds), a dead block stays at chance (10.00%) after a filter-only redraw and recovers to 81.2 ± 0.7% when only BatchNorm is reset · DOI 10.5281/zenodo.24406555
+
+[Read the preprint](https://doi.org/10.5281/zenodo.24406555)
 
 > Cohere Labs Open Science Community · ML Math — When the Update Is Not a Gradient: Input-to-State Stability of Self-Repairing Neural Network Training — Rokib Al Dhin Raadh · [Watch on YouTube](https://www.youtube.com/watch?v=R75wEi3Ti-M)
 

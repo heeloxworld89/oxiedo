@@ -293,8 +293,9 @@ export const faqs: FaqItem[] = [
 		a: [
 			'The ORMAS preprint, \u2018ORMAS: Neural Architectural Transparency Enables Autonomous Self-Correction\u2019 by Rokib Al Dhin Raadh, has been public on Zenodo since 1 August 2026 at doi.org/10.5281/zenodo.21730363. It carries the full method, all 383 experiments and every run where it loses.',
 			'The stability analysis, \u2018Self-Repair as a Bounded Disturbance: Input-to-State Stability of Neural Network Training Dynamics\u2019, was presented as a poster at DeepMath 2026 on 30 October 2026 and is not yet public.',
+			'A second preprint, \u2018Dead BatchNorm\u2013ReLU Units Need Resets: Dwell-Time Practical Input-to-State Stability for Gradient Descent with Repair\u2019, has been public on Zenodo since 20 November 2026 at doi.org/10.5281/zenodo.24406555. It sets out why a dead unit cannot be revived by redrawing its filter alone, and when resets keep training stable.',
 		],
-		link: { href: '/technology#deepmath', label: 'Both papers, and the talk' },
+		link: { href: '/technology#deepmath', label: 'All three papers, and the talk' },
 	},
 	{
 		id: 'where-it-loses',
