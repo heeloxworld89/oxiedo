@@ -20,18 +20,10 @@
 // "Role here — the architecture and the research programme" is deliberately gone: it said one
 // person does everything, which is the impression this page exists to correct.
 //
-// ENTITY — three rounds of correction, and the final position is the important one:
-//    OXIEDO IS NOT A REGISTERED COMPANY. There is no "Oxiedo Ltd" and there is no Oxiedo LLC.
-//    Earlier drafts of this page asserted both at different times. Naming a company that does not
-//    exist is a false statement of fact on a commercial site, and it is the cheapest thing in the
-//    world for a counterparty to check — Companies House is a free search.
-//    What is true: a Delaware C-corporation is being established alongside the move to San
-//    Francisco, and until it completes, contracting and payments run through an existing
-//    UK-registered company that the founder also founded, named in full in any agreement rather
-//    than on a marketing page. Its directorship is deliberately not described anywhere on this site.
-//    The jurisdiction is now stated plainly, in one line, matching how /press words it. Saying
-//    "an existing registered company" without naming the country reads as evasion of a fact that
-//    is neither embarrassing nor hideable.
+// ENTITY (revised 2026-12-14, the compute refocus). Company status is no longer discussed on the
+//    live site. The contracting entity is named in full in any agreement, and this page says only
+//    that. Never name a company that does not exist, and never imply incorporation, customers,
+//    revenue or a team: removing a status line is allowed, replacing it with a false one is not.
 //
 // FRAMING. An earlier draft opened on a software company that drifted into research, which
 //    contradicted the 2023 timeline entry immediately below it. The founder's correction: it was
@@ -62,7 +54,7 @@ import TalkVideo from '../components/TalkVideo.astro';
 // needs, which /licensing and the 2025 timeline entry below both already use. The last paragraph
 // exists to stop a reader finishing the section thinking "so it is one guy" — the answer is that
 // a locatable signature is the feature, not the constraint. No headcount claim is made anywhere
-// here, because /invest states the company is one person and nothing on this page may contradict it.
+// on this page, in either direction.
 const accountability = [
 	'A custodian deciding whether to release regulated data asks for three things before anything else: a calibrated bound, a record that survives an audit, and a named counterparty who will stand behind both.',
 	'The first two are architecture. The third is not something an architecture can supply. A published mechanism has no counterparty of its own, and a bound with nobody behind it cannot be entered into a filing or defended in a review. What a licence adds to a published mechanism is a person who signs the declaration and answers for it when a regulator, an auditor or an opposing expert puts it under pressure.',
@@ -71,13 +63,12 @@ const accountability = [
 ];
 // RESEARCH FIRST. Per the founder's correction, the origin section does not open on a software
 // company that drifted. The question came first and everything else was built to answer it. The
-// 2023/2025 split is what reconciles "it began in 2023" with "we registered in 2025": the work
-// started two years before the legal person existed, which is how research usually goes.
+// timeline describes the research and the evidence, not the company's legal or commercial status.
 const timeline = [
 	{
 		year: '2023',
 		title: 'It starts as a research question',
-		body: 'Oxiedo exists from 2023, quietly and without much happening in it. What it had was a question nobody had a good answer to: can a neural network produce a truthful account of what it does to itself, while it does it, rather than a reconstruction assembled afterwards and hoped to be accurate? Everything since has been the attempt to produce one somebody else could check.',
+		body: 'Oxiedo begins in 2023 as a research question. What it had was a question nobody had a good answer to: can a neural network produce a truthful account of what it does to itself, while it does it, rather than a reconstruction assembled afterwards and hoped to be accurate? Everything since has been the attempt to produce one somebody else could check.',
 	},
 	{
 		year: '2024',
@@ -87,7 +78,7 @@ const timeline = [
 	{
 		year: '2025',
 		title: 'A legal footing, and the pursuit of regulated data begins',
-		body: 'The research reaches the point of needing a legal person behind it, something that can hold an agreement, take a payment and issue a licence, so it gets one: contracting runs through an existing UK-registered company, named in full in any agreement, while the permanent structure is decided. The work was then put in front of machine-learning practitioners and people working inside the regulated sectors, for feedback on what a custodian would need before releasing any data: a calibrated bound, a record that survives an audit, a named counterparty who will stand behind both. That feedback shaped the architecture more than any benchmark did. None of it was a customer or buyer conversation; those have not begun. No custodian has yet released data to us, and that remains the largest single thing standing between the result and the field it was built for.',
+		body: 'The research reaches the point of needing a legal person behind it, something that can hold an agreement, take a payment and issue a licence, so it gets one, named in full in any agreement. The work was then put in front of machine-learning practitioners and people working inside the regulated sectors, for feedback on what a custodian would need before releasing any data: a calibrated bound, a record that survives an audit, a named counterparty who will stand behind both. That feedback shaped the architecture more than any benchmark did.',
 	},
 	{
 		year: '11 July 2026',
@@ -106,8 +97,8 @@ const timeline = [
 	},
 	{
 		year: 'Now',
-		title: 'Licensing is open, and the pre-seed is raising',
-		body: 'The architecture, the results and the reasoning are released in full on publication, and what is sold is not the research but a licence to the accountability it produces. Commercial licensing is open, pre-bookings are being taken, and we are open to early investment conversations. The first dataset partnership is the priority ahead of everything else, because a custodian releasing regulated data to this architecture is the proof the whole thesis rests on. The Delaware C-corporation is formed when the pre-seed closes. The founder is based in Dhaka, and the company relocates when the first design partner gives it a reason to.',
+		title: 'Licensing is open, and the next measurement is named',
+		body: 'The architecture, the results and the reasoning are released in full on publication, and what is sold is not the research but a licence to the accountability it produces. Commercial evaluation is open to ML teams, starting read-only on their own infrastructure, and pre-bookings are being taken. The measurement that decides how much training compute this saves comes next: how far ahead of the global loss curve the per-component signal fires. Transformer scale follows it. Neither has been measured yet, and both are stated here before anyone has to ask.',
 	},
 ];
 
@@ -117,7 +108,6 @@ const timeline = [
 const principalFacts = [
 	{ k: 'Accountable for', v: 'The calibrated bound, the record behind it, and every claim published against either.' },
 	{ k: 'Background', v: 'Technical founder. Before ORMAS, ran a twelve-month AI-run e-commerce experiment.' },
-	{ k: 'Based', v: 'Dhaka. Relocation follows the first design partner.' },
 ];
 
 // THE FOUNDER SECTION. Facts only, each one checkable: the role, what he built, the paper he
@@ -134,24 +124,24 @@ const founderFacts = [
 const founderBio = [
 	'Rokib Al Dhin Raadh founded Oxiedo and leads it as CEO. He is the inventor of ORMAS, the training architecture the company licenses: a neural network that records every change it makes to itself while it trains, names the part that broke, and repairs it.',
 	'He started on the question in 2023: can a neural network give a truthful account of what it does to itself, while it does it? He spent 2024 and 2025 on research, the first attempt failing against its own destruction suite, and reached the first working version on 11 July 2026. He designed the architecture, wrote the code, ran every experiment and wrote the paper, which has been public since 1 August 2026. On 30 September 2026 his paper on the stability theory behind it was accepted for a poster at DeepMath 2026, the Conference on the Mathematical Theory of Deep Neural Networks.',
-	'Before ORMAS he ran a twelve-month AI-run e-commerce experiment. He is based in Dhaka, and he is the person who signs the licence and answers for every claim on this site.',
+	'Before ORMAS he ran a twelve-month AI-run e-commerce experiment. He is the person who signs the licence and answers for every claim on this site.',
 ];
 
 const what = [
 	{
 		n: '01',
 		title: 'What Oxiedo is',
-		body: 'A licensing company. What it licenses is train-time accountability: the architecture that makes a neural network keep a bounded, logged account of every change it makes to itself, as it makes it, which is the account that says what the model took from each source it was given. It exists in no standard architecture and no tool recovers it afterwards. It has to be built into how the model learns. We built it, and we license it to institutions holding data under obligation.',
+		body: 'A company opening the black box of neural networks. What it licenses is train-time accountability: ORMAS, the architecture that makes a network keep a bounded, logged account of every change it makes to itself, as it makes it, and name the component that broke when a run goes wrong. That account exists in no standard architecture and no tool recovers it afterwards. It has to be built into how the model learns. We built it, and we license it to the ML teams who pay for training.',
 	},
 	{
 		n: '02',
 		title: 'Why it matters',
-		body: 'Data is the asset of the next decade and most of the valuable part of it is locked. Hospital records, bank ledgers, assay runs and licensed corpora sit behind regulation and contract, unused, because handing them to a model means handing them to something that afterwards cannot say what it did with them. Enough of it to change how medicine is practised, how risk is priced and how systems are built to fail safely, and almost none of it usable. The constraint is an accounting one rather than a technical one. Nobody holding that data is being careless, and nobody holding it is wrong to hold it under the conditions that exist. What is missing is the account that would make opening it defensible, and that account cannot be recovered later. It has to be built into how the model learns.',
+		body: 'Every team training a model pays for compute, and a run that breaks is paid for twice. A standard network cannot say which of its parts failed, so the safe response to a loss spike or a slow degradation is to rewind to a checkpoint and spend the compute again, often without learning why it happened. The constraint is visibility rather than capability. Nobody running those jobs is being careless; the architecture simply keeps no account of what it did to itself, and that account cannot be recovered afterwards. It has to be built into how the model learns.',
 	},
 	{
 		n: '03',
 		title: 'What we are doing about it',
-		body: 'Turning one property into one product, licensed to institutions that hold data under obligation. Transparency is the mechanism rather than the goal. The goal is that data currently locked by regulation and contract becomes data an institution can defensibly train on, because the record now exists to show what was taken from it and to take it back out on request. Behind those doors are applications nobody has reached, in sectors that have never had a model trained on their own data because the data was never releasable. The mechanism is published so it can be checked, and the release is committed in the licence rather than promised in a blog post.',
+		body: 'Opening the box for the people who already pay for what it hides. On CIFAR-10 and CIFAR-100 the architecture names a destroyed component two steps after the damage, where a standard network offers nothing to inspect. The aim is that a failed run becomes a diagnosis rather than a rerun. How far ahead of the loss curve the signal fires, which decides how much compute that saves, is the next measurement. The same record points further: a network that can show what it took from each source is one a custodian of regulated data could defensibly train, and that is the horizon. The mechanism is published so it can be checked, and the release is committed in the licence rather than promised in a blog post.',
 	},
 ];
 
@@ -170,15 +160,15 @@ const principles = [
 	},
 	{
 		title: 'Validate at the earliest point validation is possible',
-		body: 'The study that decides four of the seven features runs a third of the way through the build, not at the end. Running it late costs the same and buys nothing. Running it early preserves the option to change course.',
+		body: 'The study that decides how far the architecture reaches runs a third of the way through the build, not at the end. Running it late costs the same and buys nothing. Running it early preserves the option to change course.',
 	},
 	{
 		title: 'State the limit before it is found',
 		body: 'Every run where it loses is published on the technology page: adversarial weight injection (−1.0 pp), a 100× weight explosion (−0.9 pp), and ResNet-18, where an uninstrumented network recovers slightly better (92.3% vs 91.6%). In fields whose central complaint is that vendors overstate their approximations, being exact about their own limit is the position rather than a caveat on it.',
 	},
 	{
-		title: 'One product, not a portfolio',
-		body: 'A bank, a hospital and an AI lab buy the same mechanism and call it by three different nouns, because the thing all three are really buying is the ability to use data they already hold. That is a property of the architecture rather than a marketing decision, and it is why there is one licence rather than seven contracts.',
+		title: 'One problem first',
+		body: 'The architecture can do more than one job, and the first one is chosen deliberately: training runs nobody can see inside, because that cost is already on somebody\'s invoice. The wider uses, regulated data above all, follow from the same record rather than from a second product, and the <a href="/manifesto">manifesto</a> sets them out. Focus is a decision about order, not about ambition.',
 	},
 ];
 
@@ -195,9 +185,9 @@ const failBlockHtml = failLines
 const standing = [
 	{ k: 'Built', v: '16,316 lines across 85 files. 383 controlled experiments, four architecture families, 67 archived runs reproducible from seed.' },
 	{ k: 'Evidence', v: '383 controlled experiments across four architecture families, every run regenerating from seed.' },
-	{ k: 'Stage', v: 'Pre-deployment. The architecture is complete, commercial licensing is open, and pre-bookings are being taken.' },
+	{ k: 'Stage', v: 'The architecture is complete, commercial licensing is open, and pre-bookings are being taken.' },
 	{ k: 'The binding constraint', v: 'No clinical, biological, financial or defence data has ever touched this system. Every result is CIFAR-10 or CIFAR-100.' },
-	{ k: 'What is open', v: 'Commercial leadership, research engineering, and a first dataset partnership.' },
+	{ k: 'What comes next', v: 'The lead time of the per-component signal over the global loss curve, then transformer scale.' },
 ];
 
 // ONE TRAIL, TWO CONSUMERS: the banner a reader sees and the BreadcrumbList a crawler
@@ -207,10 +197,10 @@ const trail = [{ label: 'Home', href: '/' }, { label: 'About' }];
 
 ---
 
-<Page title="About Oxiedo: founded by Rokib Al Dhin Raadh" description={"Oxiedo was founded by Rokib Al Dhin Raadh, its CEO and the inventor of ORMAS. The founder, the origin of the research, the accountability behind the licence, and where the company honestly stands today."} ogImagePath="/og/about-v3.png" trail={trail}>
+<Page title="About Oxiedo: founded by Rokib Al Dhin Raadh" description={"Oxiedo was founded by Rokib Al Dhin Raadh, its CEO and the inventor of ORMAS. The founder, the origin of the research, the accountability behind the licence, and the work on opening the black box of neural networks."} ogImagePath="/og/about-v3.png" trail={trail}>
 	<PageBanner
 		eyebrow="ABOUT"
-		title="We build the thing that lets locked data be used."
+		title="We are opening the black box of neural networks."
 		trail={trail}
 	/>
 
@@ -255,9 +245,9 @@ const trail = [{ label: 'Home', href: '/' }, { label: 'About' }];
 		<Eyebrow>ORIGIN</Eyebrow>
 		<h2 class="section-title">One question in 2023, two years of research, then the company the answer required.</h2>
 		<p class="section-lede">
-			Nothing here was planned from the beginning. The work began as a research question two years
-			before there was a legal person behind it, the company went where the problem was, and the
-			problem turned out to be considerably larger than the one it set out to solve.
+			Nothing here was planned from the beginning. The work began as a research question and spent
+			two years as research before anything was built to sell, the company went where the problem
+			was, and the problem turned out to be considerably larger than the one it set out to solve.
 		</p>
 		<ol class="ab-timeline">
 			{timeline.map((t) => (
@@ -309,7 +299,7 @@ const trail = [{ label: 'Home', href: '/' }, { label: 'About' }];
 					<span class="ab-principle-n tabular">{String(i + 1).padStart(2, '0')}</span>
 					<div>
 						<h3>{p.title}</h3>
-						<p>{p.body}</p>
+						<p set:html={p.body} />
 					</div>
 				</li>
 			))}
@@ -355,7 +345,7 @@ const trail = [{ label: 'Home', href: '/' }, { label: 'About' }];
 			<Eyebrow>WHAT WE ARE LOOKING FOR</Eyebrow>
 			<h2 class="ab-dark-title">We are hiring across research, commercial and regulatory.</h2>
 			<p class="ab-dark-lede">
-				A dataset partner above all, then a commercial lead, a research engineer, and two single consultations
+				A research engineer, a commercial lead, a dataset partner, and two single consultations
 				that between them unblock the largest part of the product. The commitment shape is stated
 				on each one, because some of them are not jobs.
 			</p>
@@ -370,11 +360,11 @@ const trail = [{ label: 'Home', href: '/' }, { label: 'About' }];
 		<div class="ab-entity">
 			<div>
 				<p class="ab-entity-label">Entity</p>
-				<p>Oxiedo · A licensing company · Delaware C-corporation formed at close · Founder based in Dhaka · Until then, contracting and payments run through an existing UK-registered company, which is named in full in any agreement</p>
+				<p>Oxiedo · The contracting entity is named in full in any agreement</p>
 			</div>
 			<div>
 				<p class="ab-entity-label">Contact</p>
-				<p>Every message is read by a person and answered within a few days. We are open to early investment conversations ahead of a priced round.</p>
+				<p>Every message is read by a person and answered within a few days.</p>
 				<Button variant="tertiary" href="/contact">Get in touch</Button>
 			</div>
 		</div>

@@ -7,9 +7,8 @@ licence. It is NOT an open source licence as defined by the Open Source Initiati
 Oxiedo does not describe it as one: the restriction on production use in section 3 is
 the whole point of it, and that restriction is incompatible with the OSI definition.
 
-Oxiedo ("we") is the licensor. Oxiedo is a research company in formation; the legal entity
-that grants this licence is named in full in the released copy, and any successor entity is
-bound by section 4.
+Oxiedo ("we") is the licensor. The legal entity that grants this licence is named in full
+in the released copy, and any successor entity is bound by section 4.
 
 
 1. ACCEPTANCE
@@ -131,7 +130,7 @@ structure of the PolyForm licence family, which is well-tested source-available 
 adapted to Oxiedo's terms. Have a solicitor review it before the Software is released,
 paying particular attention to: the section 3(b) evidence clause, which is unusual and is
 the commercially load-bearing one; the section 4 survival wording, which needs to bind a
-successor properly under the law of the governing jurisdiction; the licensor's legal name,
-which changes on the Delaware reincorporation; and the governing law and forum clause,
-deliberately absent here until that completes.
+successor properly under the law of the governing jurisdiction; the licensor's legal name;
+and the governing law and forum clause, deliberately absent here until the licensor's legal
+name is settled.
 --------------------------------------------------------------------------------------

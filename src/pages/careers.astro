@@ -4,8 +4,7 @@
 // their presence there pushed the actual company story down the page.
 //
 // Every role keeps its TRUE commitment shape in the meta line — equity, a single engagement, one
-// consultation, a research partnership — because this is a pre-revenue, unfunded company and
-// presenting a one-off consultation as a salaried post is the one claim on this page a reader
+// consultation, a research partnership — because presenting a one-off consultation as a salaried post is the one claim on this page a reader
 // could act on and be wrong about.
 //
 // Vocabulary updated in transit: "features" -> "applications", per the product reframe.
@@ -30,15 +29,15 @@ import FormField from '../components/FormField.astro';
 // No headcount, no counts of what is missing, no apologising for the stage.
 const roles = [
 	{
-		id: 'dataset-partner',
-		title: 'Dataset partner',
-		meta: 'Research partnership · no fee in either direction',
+		id: 'researcher',
+		title: 'Research engineer',
+		meta: 'Equity or contract · full-time preferred',
 		flag: 'Priority engagement',
-		lede: 'We are looking for an institution holding data it cannot currently vouch for.',
+		lede: 'Ownership of the experimental programme that extends the architecture.',
 		body: [
-			'Two situations qualify: a labelled corpus suspected of being dirty, or a training run that degraded in a way nobody could account for afterwards. Those are the two conversations we most want to have.',
-			'We run the diagnostic and the institution receives the report. The data never leaves the customer environment, because the architecture has no outbound route. That is a property of how it is built rather than an undertaking anyone has to take on trust. Findings are published jointly, or not at all, at the institution\'s discretion.',
-			'What we require: authority to approve a research engagement, and a corpus with a real obligation attached to it: clinical, financial, or held under a deletion clause.',
+			'Two questions sit at the centre of it. Does the per-component health signal lead the global loss curve, and by how much? And does inter-component disagreement separate mislabelled data from data that is merely hard?',
+			'The second decides how far the product reaches, which is why it is scheduled before the build rather than after it. The role designs the experiments capable of falsifying the thesis, and co-authors the result either way.',
+			'What we require: published experimental work, fluency in PyTorch at the architecture level rather than the training-loop level, and the discipline to run a study that could return a negative.',
 		],
 	},
 	{
@@ -46,23 +45,23 @@ const roles = [
 		title: 'Commercial lead',
 		meta: 'Equity · full-time',
 		flag: null,
-		lede: 'Commercial leadership across the regulated markets this sells into.',
+		lede: 'Commercial leadership, starting with the ML teams that pay for training compute.',
 		body: [
-			'This role belongs to someone who has stood on the buying side of the table in one regulated domain: inside a hospital’s AI group, a bank’s model risk function, a biotech’s data organisation, or coordinating a multi-site research consortium. Knowing how that budget is released, and who has to sign, is the qualification.',
-			'The commercial side belongs to this role entirely: first engagements, partnership terms, and the relationships that decide which market opens first.',
-			'What we require: a network in one of the five markets that cannot be built from the outside, and enough technical fluency to hold a CTO’s questions without needing to be the architect.',
+			'This role belongs to someone who has stood on the buying side of ML infrastructure: inside an AI lab, a platform team that owns a training cluster, or an organisation whose compute bill is large enough to have an owner. Knowing how that budget is released, and who has to sign, is the qualification.',
+			'The commercial side belongs to this role entirely: first evaluations, licence terms, and the relationships that decide where the architecture is proven first.',
+			'What we require: a network among ML leads that cannot be built from the outside, and enough technical fluency to hold a CTO’s questions without needing to be the architect.',
 		],
 	},
 	{
-		id: 'researcher',
-		title: 'Research engineer',
-		meta: 'Equity or contract · full-time preferred',
+		id: 'dataset-partner',
+		title: 'Dataset partner',
+		meta: 'Research partnership · no fee in either direction',
 		flag: null,
-		lede: 'Ownership of the experimental programme that extends the architecture.',
+		lede: 'We are looking for an institution holding data it cannot currently vouch for.',
 		body: [
-			'Two questions sit at the centre of it. Does the per-component health signal lead the global loss curve, and by how much? And does inter-component disagreement separate mislabelled data from data that is merely hard?',
-			'The second decides how far the product reaches, which is why it is scheduled before the build rather than after it. The role designs the experiments capable of falsifying the thesis, and co-authors the result either way.',
-			'What we require: published experimental work, fluency in PyTorch at the architecture level rather than the training-loop level, and the discipline to run a study that could return a negative.',
+			'Two situations qualify: a labelled corpus suspected of being dirty, or a training run that degraded in a way nobody could account for afterwards. Those are the two conversations we most want to have.',
+			'We run the diagnostic and the institution receives the report. The data never leaves the customer environment, because the architecture has no outbound route. That is a property of how it is built rather than an undertaking anyone has to take on trust. Findings are published jointly, or not at all, at the institution\'s discretion.',
+			'What we require: authority to approve a research engagement, and a corpus with a real obligation attached to it: clinical, financial, or held under a deletion clause.',
 		],
 	},
 	{
@@ -98,7 +97,7 @@ const trail = [{ label: 'Home', href: '/' }, { label: 'Careers' }];
 
 ---
 
-<Page title="Careers: open research and commercial roles" description={"Open positions at Oxiedo — commercial leadership, research engineering, and specialist regulatory engagements across five regulated markets."} trail={trail}>
+<Page title="Careers: open research and commercial roles" description={"Open positions at Oxiedo: research engineering, commercial leadership, a dataset partnership, and specialist regulatory engagements, all in service of opening the black box of neural networks."} trail={trail}>
 	<PageBanner
 		eyebrow="CAREERS"
 		title="We are hiring across research, commercial and regulatory."
@@ -109,10 +108,10 @@ const trail = [{ label: 'Home', href: '/' }, { label: 'Careers' }];
 		<div class="car-intro">
 			<div>
 				<p class="car-lede">
-					Oxiedo is building the architecture that lets a regulated institution prove what its
-					models did. The roles below are the ones that decide how fast that reaches the market —
-					commercial leadership, the experimental programme, and two specialist engagements that
-					gate specific applications.
+					Oxiedo is opening the black box of neural networks, starting with the training runs ML
+					teams currently pay for twice. The roles below are the ones that decide how fast that
+					reaches the market: the experimental programme, commercial leadership, a dataset
+					partnership, and two specialist engagements that gate specific applications.
 				</p>
 				<p class="car-lede">
 					Each one states what it owns and what it requires. The commitment shape is on every
@@ -122,9 +121,9 @@ const trail = [{ label: 'Home', href: '/' }, { label: 'Careers' }];
 			</div>
 			<div class="car-facts">
 				<dl>
-					<div><dt>Stage</dt><dd>Pre-seed, commercially open</dd></div>
+					<div><dt>Stage</dt><dd>Commercially open</dd></div>
 					<div><dt>How we work</dt><dd>Direct. No recruiters, no screening layer, no take-home</dd></div>
-					<div><dt>Location</dt><dd>Remote. The founder is based in Dhaka</dd></div>
+					<div><dt>Location</dt><dd>Remote</dd></div>
 					<div><dt>Reply time</dt><dd>A few days, usually less. Every message read by a person</dd></div>
 				</dl>
 			</div>
@@ -164,8 +163,7 @@ const trail = [{ label: 'Home', href: '/' }, { label: 'Careers' }];
 				</p>
 				<p>
 					If it is not a fit we say so directly rather than going quiet. If it is, the next
-					conversation is with the people who built the architecture, with no screening round in
-					between.
+					conversation is about the work itself, with no screening round in between.
 				</p>
 			</div>
 			<Button variant="primary" href="#apply">Apply</Button>
@@ -174,7 +172,7 @@ const trail = [{ label: 'Home', href: '/' }, { label: 'Careers' }];
 
 	<section class="section container reveal" id="apply">
 		<Eyebrow>APPLY</Eyebrow>
-		<h2 class="car-apply-title">One form, and it reaches the people who built the architecture.</h2>
+		<h2 class="car-apply-title">One form, read in full by a person, with no screen in between.</h2>
 		<p class="car-apply-lede">
 			No tracking system, no automated screen, no acknowledgement email written by somebody else.
 			A poor fit gets a direct answer rather than silence to interpret.
