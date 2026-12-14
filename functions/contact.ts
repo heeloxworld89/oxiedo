@@ -31,25 +31,27 @@ interface Env {
 
 const INTENTS: Record<string, string> = {
 	book: 'Legacy intent, no longer sent by any form',
-	'pre-book': 'Pre-book a deployment',
-	invest: 'Investment conversation',
+	'pre-book': 'Pre-book an evaluation',
+	falsify: 'Falsification specification',
 	press: 'Press enquiry',
 	data: 'Data protection request',
 	apply: 'Application',
 	other: 'Other',
 };
 
-// Mirrors the `required` attributes in src/pages/contact.astro's four forms — the client's
-// HTML5 validation is not trustworthy on its own, so required fields are re-checked here.
-// Fields not listed (e.g. invest-thesis) are genuinely optional and must not be rejected empty.
+// Mirrors the `required` attributes in src/pages/contact.astro's forms and the /careers form — the
+// client's HTML5 validation is not trustworthy on its own, so required fields are re-checked here.
+// Fields not listed (e.g. falsify-context) are genuinely optional and must not be rejected empty.
 const REQUIRED_FIELDS: Record<string, string[]> = {
 	book: ['book-name', 'book-org', 'book-frequency', 'book-cost', 'book-stack'],
 	// UPDATED 2026-09-07 with the rewritten form. These names must match the `required` fields in
 	// src/pages/contact.astro exactly — the old list named prebook-solution/-approach/-timeline,
 	// which no longer exist, so every pre-book submission would have been rejected with a 400
 	// naming a field the sender could not see.
-	'pre-book': ['prebook-org', 'prebook-email', 'prebook-regulation', 'prebook-context'],
-	invest: ['invest-name', 'invest-email', 'invest-org'],
+	// UPDATED 2026-12-14: the obligation question (prebook-regulation) is replaced by the compute
+	// question (prebook-stack). The investment intent is removed.
+	'pre-book': ['prebook-org', 'prebook-email', 'prebook-stack', 'prebook-context'],
+	falsify: ['falsify-name', 'falsify-email'],
 	press: ['press-name', 'press-email', 'press-outlet', 'press-message'],
 	data: ['data-name', 'data-email', 'data-request'],
 	apply: ['apply-role', 'apply-name', 'apply-email', 'apply-why'],
@@ -104,7 +106,7 @@ async function sendEmail(
 		// inbox goes to the sender rather than to us.
 		reply_to:
 			fields['prebook-email'] ??
-			fields['invest-email'] ??
+			fields['falsify-email'] ??
 			fields['press-email'] ??
 			fields['data-email'] ??
 			fields['apply-email'] ??

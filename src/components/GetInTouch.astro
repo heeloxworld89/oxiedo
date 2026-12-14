@@ -13,7 +13,7 @@
 import Button from './Button.astro';
 
 export interface Props {
-	variant?: 'book' | 'pre-book' | 'invest' | 'other';
+	variant?: 'book' | 'pre-book' | 'other';
 	heading?: string;
 	solutionName?: string;
 }
@@ -28,20 +28,14 @@ const copy = {
 		submit: 'Start the conversation',
 	},
 	'pre-book': {
-		title: 'Pre-book a deployment',
-		lede: 'One licence, no price list. Terms are agreed per institution and written into the contract, and pre-booking fixes them ahead of general availability.',
+		title: 'Pre-book an evaluation',
+		lede: 'One licence, no price list. An evaluation starts read-only, on the team\u2019s own infrastructure, and pre-booking fixes terms ahead of general availability.',
 		bring: [
-			'What is being trained, and roughly at what scale',
-			'The obligation driving it: SR 26-2, the EU AI Act, Article 17, a PCCP, an internal policy',
-			'What a failed run currently costs to diagnose',
+			'What is being trained, on what hardware, and at what scale',
+			'What a failed or degraded run currently costs',
+			'How a failure is diagnosed today',
 		],
-		submit: 'Pre-book a deployment',
-	},
-	invest: {
-		title: 'Investment conversation',
-		lede: 'Send a thesis and we will say whether this is a fit before sending anything.',
-		bring: ['Stage, sector and check size', 'Whether the fund leads'],
-		submit: 'Open a conversation',
+		submit: 'Pre-book an evaluation',
 	},
 	other: {
 		title: 'Start a conversation',

@@ -25,8 +25,8 @@ const FORM_ENDPOINT = 'https://formsubmit.co/ajax/raadh@oxiedo.com';
 // Human-readable intent names, used in the subject line so a message is triageable from the inbox
 // list without opening it.
 const INTENTS: Record<string, string> = {
-	'pre-book': 'pre-booking a deployment',
-	invest: 'investment conversation',
+	'pre-book': 'pre-booking an evaluation',
+	falsify: 'falsification specification',
 	press: 'press enquiry',
 	data: 'data protection request',
 	apply: 'application',
@@ -35,10 +35,9 @@ const INTENTS: Record<string, string> = {
 
 const CONFIRMATIONS: Record<string, string> = {
 	'pre-book': 'Received, and read personally. A reply follows within a few days, usually less.',
-	invest: 'Received. We will reply to say whether this is a fit for the thesis. If it is, the material follows; if it is not, we say so plainly.',
-	press: 'Received. Replies come from the people who built the architecture, usually within a few days. A stated deadline gets a faster answer.',
+	press: 'Received, and read by a person. A reply follows within a few days, usually less. A stated deadline gets a faster answer.',
 	data: 'Received. Data requests are answered within five working days, and a deletion request is acted on immediately and confirmed in writing.',
-	apply: 'Received, and it reaches the people who built the architecture. A poor fit gets a direct answer rather than silence.',
+	apply: 'Received, and read in full by a person. A poor fit gets a direct answer rather than silence.',
 	other: 'Received. We read everything personally and reply within a few days, usually less.',
 };
 
@@ -87,8 +86,8 @@ function validateField(input: Field) {
 // a second status paragraph after each form. The data-form-bound marker makes init idempotent.
 export default function init() {
 // Bound by ACTION, not by class. This selector was '.contact-form', which silently stopped
-// matching the four forms on /contact when they were renamed to .contact-panel in the switching
-// -form rebuild, and never matched .invest-form at all — so the two highest-value pages on the
+// matching the forms on /contact when they were renamed to .contact-panel in the switching
+// -form rebuild, and never matched the other page forms at all — so the highest-value pages on the
 // site lost inline validation, async submit and the status message with no error anywhere. The
 // forms still posted natively, so nothing looked wrong. Keying on the endpoint means any form
 // that submits to it is enhanced, and a future class rename cannot break the binding again.
