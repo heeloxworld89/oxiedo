@@ -381,3 +381,81 @@
 	gap: var(--space-md) var(--space-xl);
 	margin-top: var(--space-xl);
 }
+
+/* ── V · THE MOONSHOT (2026-12-14) ─────────────────────────────────────────────────────────
+   Light band, so it does not run into the dark IV band above. Each horizon is a card with three
+   labelled rows; "First" sits behind a dashed rule in the same card, so the limit reads as part
+   of the claim, not as small print under it. */
+.mf-moon {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--space-lg);
+	margin: var(--space-2xl) 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.mf-moon-item {
+	min-width: 0;
+	padding: var(--space-lg);
+	background: var(--bg-base);
+	border: 1px solid var(--border-hairline);
+	border-top: 3px solid var(--accent-dark);
+	border-radius: 6px;
+}
+
+.mf-moon-n {
+	font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+	font-size: var(--text-small);
+	color: var(--accent-dark);
+}
+
+.mf-moon-title {
+	margin-top: var(--space-xs);
+	font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+	font-size: 1.375rem;
+	font-weight: 500;
+	line-height: 1.25;
+}
+
+.mf-moon-rows {
+	margin: var(--space-md) 0 0;
+	display: grid;
+	gap: var(--space-md);
+}
+
+.mf-moon-rows dt {
+	font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+	font-size: 0.75rem;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--text-secondary);
+}
+
+.mf-moon-rows dd {
+	margin: var(--space-xs) 0 0;
+	font-size: var(--text-small);
+	line-height: 1.7;
+	color: var(--text-primary);
+}
+
+.mf-moon-first {
+	padding-top: var(--space-md);
+	border-top: 1px dashed var(--border-hairline);
+}
+
+.mf-moon-first dd { color: var(--text-secondary); }
+
+.mf-moon-sources {
+	margin-top: var(--space-xl);
+	font-size: var(--text-small);
+	color: var(--text-secondary);
+}
+
+.mf-moon-sources summary { cursor: pointer; font-weight: 600; }
+.mf-moon-sources ul { margin-top: var(--space-sm); padding-left: 1.25rem; display: grid; gap: var(--space-xs); }
+
+@media (min-width: 900px) {
+	.mf-moon { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl); }
+	.mf-moon-item:last-child { grid-column: 1 / -1; }
+}
