@@ -10,11 +10,11 @@
 // WHY THIS PAGE HAS SEARCH. Research on FAQ UX is consistent that a search field is the single
 // largest improvement available to any page past roughly twenty questions, and that filtering
 // beats anchor-jumping because it removes what does not match rather than merely moving the
-// viewport. This page has 55. It gets both, plus a live count so the filter's effect is visible
+// viewport. This page is well past that. It gets both, plus a live count so the filter's effect is visible
 // rather than inferred.
 //
 // WHY <details> RATHER THAN THE Accordion COMPONENT. Accordion.astro renders open and depends on
-// accordion.ts to collapse, so without JS the page is 55 open answers. Native <details> is closed
+// accordion.ts to collapse, so without JS the page is every answer, open. Native <details> is closed
 // by default with no JS at all, is keyboard-operable for free, and lets the browser's own find
 // function reach text inside collapsed panels. On the one page most likely to be read by someone
 // searching for a single specific answer, that is the correct primitive.
@@ -26,9 +26,15 @@ import Page from '../layouts/Page.astro';
 import Eyebrow from '../components/Eyebrow.astro';
 import Button from '../components/Button.astro';
 import PageBanner from '../components/PageBanner.astro';
-import { faqs, faqCategories } from '../data/faq';
+import { visibleFaqs, faqCategories } from '../data/faq';
 
+// HIDDEN ENTRIES. Retired questions stay in data/faq.ts with `hidden: true`. Everything on this
+// page reads `faqs` below, so a hidden entry reaches neither the markup, the search index (built
+// from the markup) nor the JSON-LD, and every count is computed rather than typed.
+const faqs = visibleFaqs();
 const countFor = (id: string) => faqs.filter((f) => f.cat === id).length;
+// A category whose every entry is hidden has no chip and no heading.
+const categories = faqCategories.filter((c) => countFor(c.id) > 0);
 
 // FAQPage. This used to be emitted from its own <script> block further down the
 // file, which is the exact mistake Base.astro's graph comment warns against: two
@@ -61,8 +67,8 @@ const trail = [{ label: 'Home', href: '/' }, { label: 'FAQ' }];
 ---
 
 <Page
-	title="FAQ: ORMAS, licensing and compliance"
-	description={"The questions a technical evaluation, a security review and a procurement process actually ask, answered without hedging — including the uncomfortable ones."}
+	title="FAQ: ORMAS, compute and the evidence"
+	description={"The questions an ML team asks about ORMAS: what it does to a training run, what is measured and what is not, how it runs, and the uncomfortable ones, answered without hedging."}
 	schema={jsonLd}
 	trail={trail}
 >
@@ -74,9 +80,9 @@ const trail = [{ label: 'Home', href: '/' }, { label: 'FAQ' }];
 
 	<section class="section-tight container">
 		<p class="faq-lede">
-			These are the questions that actually get asked in a technical evaluation, a security
-			review and a procurement process — including the ones with uncomfortable answers. Where
-			something is not established, it says so and says why.
+			These are the questions an ML team asks when it evaluates ORMAS, followed by the ones a
+			security review and a procurement process add, including those with uncomfortable answers.
+			Where something is not established, it says so and says why.
 		</p>
 
 		<div class="faq-search">
@@ -86,7 +92,7 @@ const trail = [{ label: 'Home', href: '/' }, { label: 'FAQ' }];
 				type="search"
 				id="faq-q"
 				class="faq-search-input"
-				placeholder="Search — try &ldquo;GDPR&rdquo;, &ldquo;cost&rdquo;, &ldquo;on-premise&rdquo;, &ldquo;scale&rdquo;"
+				placeholder="Search — try &ldquo;compute&rdquo;, &ldquo;overhead&rdquo;, &ldquo;on-premise&rdquo;, &ldquo;scale&rdquo;"
 				autocomplete="off"
 			/>
 			<kbd class="faq-search-key" aria-hidden="true">/</kbd>
@@ -96,7 +102,7 @@ const trail = [{ label: 'Home', href: '/' }, { label: 'FAQ' }];
 			<button type="button" class="faq-chip is-active" data-cat="all">
 				Everything <span class="faq-chip-n tabular">{faqs.length}</span>
 			</button>
-			{faqCategories.map((c) => (
+			{categories.map((c) => (
 				<button type="button" class="faq-chip" data-cat={c.id}>
 					{c.label} <span class="faq-chip-n tabular">{countFor(c.id)}</span>
 				</button>
@@ -110,7 +116,7 @@ const trail = [{ label: 'Home', href: '/' }, { label: 'FAQ' }];
 
 	<section class="section-tight container">
 		<div class="faq-body">
-			{faqCategories.map((c) => (
+			{categories.map((c) => (
 				<section class="faq-cat" data-cat={c.id}>
 					<div class="faq-cat-head">
 						<h2 class="faq-cat-title">{c.label}</h2>
@@ -137,7 +143,7 @@ const trail = [{ label: 'Home', href: '/' }, { label: 'FAQ' }];
 				<p class="faq-empty-title">Nothing matches that.</p>
 				<p class="faq-empty-body">
 					If the question is not here, it is one worth answering. Ask it directly and the reply
-					comes from the person who built the architecture.
+					comes from the people who built the architecture.
 				</p>
 				<Button variant="primary" href="/contact">Ask it directly</Button>
 			</div>
@@ -149,8 +155,8 @@ const trail = [{ label: 'Home', href: '/' }, { label: 'FAQ' }];
 			<Eyebrow>STILL DECIDING</Eyebrow>
 			<h2 class="faq-closing-title">The fastest way through this is a conversation.</h2>
 			<p class="faq-closing-lede">
-				Bring what is being trained, what obligation attaches to it, and what a failure currently
-				costs to diagnose. Those three answers settle relevance faster than any page can.
+				Bring what is being trained, on what hardware, and what a failed run currently costs.
+				Those three answers settle relevance faster than any page can.
 			</p>
 			<div class="faq-closing-cta">
 				<Button variant="primary" href="/contact">Start a conversation</Button>

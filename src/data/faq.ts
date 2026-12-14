@@ -29,6 +29,13 @@
 // discusses a competitor or the category, the organising line is that every other tool inspects a
 // model that has already finished training, while ORMAS produces the record as it trains — which
 // splits an existing, budgeted market rather than inventing one.
+//
+// REVISED 2026-12-14, the compute refocus. The page now leads with what ORMAS does for an ML team
+// (a failed run is diagnosed by component rather than paid for twice) and states that the compute
+// saving is a goal until lead time over the loss curve is measured. Entries that only made sense
+// with named features, five sectors, licence tiers, fundraising or company-status disclosure carry
+// `hidden: true`: kept here, restorable, and filtered out of the page, the search index and the
+// JSON-LD. No visible entry links to a deactivated route.
 
 export type FaqCategoryId =
 	| 'product'
@@ -53,18 +60,26 @@ export interface FaqItem {
 	/** Paragraphs. Plain text — the JSON-LD joins them, so no markup here. */
 	a: string[];
 	link?: { href: string; label: string };
+	/**
+	 * Retired, not deleted. A hidden entry is left out of the page, the client-side search index
+	 * and the FAQPage JSON-LD, and can be restored by removing the flag.
+	 */
+	hidden?: boolean;
 }
+
+/** The entries a reader sees. Every consumer filters through this rather than reading `faqs`. */
+export const visibleFaqs = (): FaqItem[] => faqs.filter((f) => !f.hidden);
 
 // Ordered the way an evaluation runs: what is it, is it true, how does it run, what leaves the
 // building, what does it satisfy, what does it cost, who are you.
 export const faqCategories: FaqCategory[] = [
-	{ id: 'product', label: 'What it is', blurb: 'The one-line thesis, the architecture behind it, and what it is not.' },
+	{ id: 'product', label: 'What it is', blurb: 'What ORMAS does for a training run, the architecture behind it, and what it is not.' },
 	{ id: 'evidence', label: 'Evidence & limits', blurb: 'The results, the benchmarks they were measured on, and where it loses.' },
 	{ id: 'deploy', label: 'Running it', blurb: 'Where it executes, what it costs to run, and what integration involves.' },
-	{ id: 'data', label: 'Data, IP & security', blurb: 'What we receive, who owns what, and what happens to the records.' },
+	{ id: 'data', label: 'Data, IP & security', blurb: 'What we receive, who owns what, and the legal and security position.' },
 	{ id: 'compliance', label: 'Compliance', blurb: 'The frameworks an evaluator will hold this against, answered individually.' },
 	{ id: 'commercial', label: 'Licence & commercial', blurb: 'The licence, what is free, what is not, and how terms are agreed.' },
-	{ id: 'company', label: 'The company', blurb: 'Who is behind it, how it is funded, and what happens if it fails.' },
+	{ id: 'company', label: 'The company', blurb: 'Who is behind it, and what happens if it fails.' },
 ];
 
 export const faqs: FaqItem[] = [
@@ -74,25 +89,25 @@ export const faqs: FaqItem[] = [
 		cat: 'product',
 		q: 'What does Oxiedo do, in one sentence?',
 		a: [
-			'The most valuable data in the world is locked up, and ORMAS is the architecture that opens it.',
-			'The longer version runs like this. Data is the asset in every market that matters now, and the best of it sits unused behind regulation and contract. It sits there because training on it means handing it to a model that afterwards cannot say what it did with it, and no custodian signs that. ORMAS makes a network keep a true account of what it took from every source as it trains. The account is the thing a custodian needs in order to release anything.',
-			'Everything else on this site is a consequence of that sentence. The architecture is the mechanism. The seven features are jobs done with data. The five sectors are where locked data is worth the most.',
+			'Oxiedo is opening the black box of neural networks, so that ML teams stop paying twice for the same training.',
+			'The longer version runs like this. When a training run breaks today, the loss curve shows that something went wrong and says nothing about what, so the usual remedy is to rewind to a checkpoint and pay for the same compute again. ORMAS, the training architecture Oxiedo builds, makes each component of a network report its own health as it trains, so a failure is named by component and step rather than discovered later as a collapsed curve. A diagnosis replaces a rerun.',
+			'The black box is not fully open, and nothing on this site says it is. What is measured today is that a destroyed component is named two steps after the damage, on CIFAR. How far ahead of the loss curve that signal fires, which is what decides how much compute is saved, is the next measurement.',
 		],
-		link: { href: '/', label: 'The thesis on one page' },
+		link: { href: '/compute', label: 'Where the compute goes' },
 	},
 	{
-		id: 'unlock-regulated-data',
+		id: 'compute-saving',
 		cat: 'product',
-		q: 'How does transparency unlock data that regulation currently blocks?',
+		q: 'How much training compute does it save?',
 		a: [
-			'Regulation rarely bans training outright. It requires that the holder of the data can say what happened to it, keep it inside a stated boundary, and remove it on request with something a third party can check. Standard architectures fail all three, so the safe answer for a custodian is no.',
-			'An ORMAS-trained model changes what can be answered. What the model took from a given source is a named part rather than a diffuse influence spread over every parameter. That part can be shown to an auditor, bounded, and removed on instruction with a signed certificate of what was removed. The refusal that follows from the honest answer stops following.',
-			'The consequence is commercial rather than academic. A data holder who can be given those answers can license data they will not license today, and the institution that can generate the answers is the one they license it to first.',
+			'That figure has not been measured, and it is not claimed. The saving depends on lead time: how many steps ahead of a visible degradation in the loss curve the per-component signal crosses its own threshold. The earlier it fires, the less of a run is rewound, and a named component turns a blind restart into a targeted one.',
+			'Lead time is the next measurement in the programme, specified in advance and costed at 8.4 GPU-hours. Until it is run, the saving is the goal and the mechanism rather than a result. What is measured is the detection itself: on CIFAR, a destroyed component is named two steps after the damage.',
 		],
-		link: { href: '/sectors', label: 'Where that data sits' },
+		link: { href: '/technology', label: 'The measurements that decide it' },
 	},
 	{
 		id: 'is-this-a-data-product',
+		hidden: true,
 		cat: 'product',
 		q: 'Is ORMAS a data product or a machine learning product?',
 		a: [
@@ -102,6 +117,7 @@ export const faqs: FaqItem[] = [
 	},
 	{
 		id: 'seven-separate-products',
+		hidden: true,
 		cat: 'product',
 		q: 'Are the seven applications seven separate products?',
 		a: [
@@ -109,10 +125,10 @@ export const faqs: FaqItem[] = [
 			'They carry plain names such as The Proofreader and The Diary rather than mechanism names, because the person who signs for a deployment owns the data problem and not the mathematics that solves it. Naming a feature after the job makes it obvious which one answers a question already on the table.',
 			'Nothing is priced per feature. A licensee enables what the deployment requires, and the scope goes into the contract rather than onto a meter.',
 		],
-		link: { href: '/product', label: 'The seven features' },
 	},
 	{
 		id: 'why-five-sectors',
+		hidden: true,
 		cat: 'product',
 		q: 'Why five sectors? Does that mean five different solutions?',
 		a: [
@@ -120,7 +136,6 @@ export const faqs: FaqItem[] = [
 			'What differs between the five is the obligation driving the purchase, the person who signs, and how long the sale takes. The record, the architecture and the licence are identical.',
 			'Sectors outside the five are reached by the same licence on the same terms.',
 		],
-		link: { href: '/sectors', label: 'The five sectors' },
 	},
 	{
 		id: 'what-is-ormas',
@@ -140,7 +155,7 @@ export const faqs: FaqItem[] = [
 		a: [
 			'Every one of those methods inspects a model that has already finished training. They build a second, simpler model of the first and report what the approximation says. They are estimates of a system from outside it, they disagree with each other on the same input, and their output is not stable enough to put in front of a regulator who is entitled to ask how the number was produced.',
 			'ORMAS does not approximate. The attribution is a quantity the network computes about itself while training, bounded by construction. There is no surrogate, no sampling, and no post-hoc reconstruction that could be run a second time and return a different answer.',
-			'The distinction matters commercially rather than philosophically: an approximation is an opinion about a model, and an opinion cannot be entered as evidence. The record is produced at train time or it is not produced at all, which is why this competes for the model-risk budget rather than the explainability one.',
+			'The distinction matters practically rather than philosophically: an approximation is an opinion about a model, and an opinion can neither tell an engineer which component to fix nor be entered as evidence. The record is produced at train time or it is not produced at all.',
 		],
 	},
 	{
@@ -158,22 +173,23 @@ export const faqs: FaqItem[] = [
 		cat: 'product',
 		q: 'Is it a model, a library, a wrapper, or a training method?',
 		a: [
-			'A training architecture, delivered as software that runs in the customer environment. The customer brings the task, the data and the compute; ORMAS determines how the network is structured and how the backward pass is instrumented.',
+			'A training architecture, delivered as software that runs on the team\u2019s own infrastructure. The team brings the task, the data and the compute; ORMAS determines how the network is structured and how the backward pass is instrumented.',
 			'It is not a pre-trained model, and it is not a monitoring layer bolted onto one. The property it delivers cannot be added to a network after training, which is the entire reason it has to sit at the architecture level.',
 		],
 	},
 	{
 		id: 'seven-applications',
+		hidden: true,
 		cat: 'product',
 		q: 'Which of the seven features should a first deployment start with?',
 		a: [
 			'The order they appear in on the product page is the recommendation. They are ordered by how hard each one is to say yes to, from sending a single file through to agreeing a bound with a regulator before training begins.',
 			'The first, The Proofreader, attaches to a model already trained and never modifies it, which is why it is the usual place to start. The last, The Update Engine, asks for a limit signed off in advance. Most institutions want to watch the telemetry for a full cycle before letting anything touch a model, and the read-only mode exists for exactly that.',
 		],
-		link: { href: '/product', label: 'The seven features' },
 	},
 	{
 		id: 'three-signals',
+		hidden: true,
 		cat: 'product',
 		q: 'What are the three signals?',
 		a: [
@@ -200,6 +216,16 @@ export const faqs: FaqItem[] = [
 			'An unbounded chain is why attribution in a standard deep network is intractable: the causal path from a parameter to the loss runs through the entire remaining architecture. Fixing the length of that path is what converts attribution from an estimation problem into a measurement.',
 		],
 	},
+	{
+		id: 'unlock-regulated-data',
+		cat: 'product',
+		q: 'What does transparency make possible beyond compute?',
+		a: [
+			'Data that cannot be used today. Regulation rarely bans training outright. It requires that the holder of the data can say what happened to it, keep it inside a stated boundary, and remove it on request with something a third party can check. Standard architectures fail all three, so the safe answer for a custodian is no.',
+			'A network that keeps an account of itself changes what can be answered, because what it took from a given source can become a named part rather than a diffuse influence spread over every parameter. That is the longer horizon rather than the first use, and none of it has yet been demonstrated on regulated data. The first use is the training run; the manifesto sets out why the horizon still matters.',
+		],
+		link: { href: '/manifesto', label: 'The wider horizon' },
+	},
 
 	// ---------------------------------------------------------------- EVIDENCE
 	{
@@ -220,7 +246,7 @@ export const faqs: FaqItem[] = [
 		a: [
 			'CIFAR-10 and CIFAR-100. That is the honest scope of the published evidence and it is stated on every page where a result appears.',
 			'No clinical, biological, financial or defence data has ever touched this system. The mechanism is domain-independent by construction, operating on the backward pass rather than on the semantics of the input. But a mechanism being domain-independent is an argument, and an argument is not a result.',
-			'Closing that gap is what the dataset partnership on the careers page exists to do, and it is the single largest thing standing between the result and the fields it was built for.',
+			'Closing that gap is what a dataset partnership is for, and the careers page sets out what one involves.',
 		],
 	},
 	{
@@ -229,7 +255,7 @@ export const faqs: FaqItem[] = [
 		q: 'Has this been independently verified?',
 		a: [
 			'Reviewed, yes; independently replicated, not yet. The stability analysis behind ORMAS was reviewed and accepted for a poster at DeepMath 2026, the Conference on the Mathematical Theory of Deep Neural Networks. No third party has yet re-run the experiments, and that boundary is drawn here rather than left to be discovered. The method is public: the preprint by founder Rokib Al Dhin Raadh has been on Zenodo since 1 August 2026 (doi.org/10.5281/zenodo.21730363), and anyone can check it.',
-			'What an evaluating institution or an investor can have now, under a short agreement, is the full experimental archive: 383 runs, each regenerating from seed, including the ones that failed. Third-party verification is a meaningful signal, it is not yet held, and it is not claimed anywhere on this site. Seeded reproducibility is the stronger signal in any case, because it puts the check in the evaluator\u2019s hands rather than asking anyone to take our word for a number.',
+			'What an evaluating team can have now, under a short agreement, is the full experimental archive: 383 runs, each regenerating from seed, including the ones that failed. Third-party verification is a meaningful signal, it is not yet held, and it is not claimed anywhere on this site. Seeded reproducibility is the stronger signal in any case, because it puts the check in the evaluator\u2019s hands rather than asking anyone to take our word for a number.',
 		],
 	},
 	{
@@ -239,6 +265,7 @@ export const faqs: FaqItem[] = [
 		a: [
 			'In three published runs. Under adversarial weight injection it finishes 1.0 percentage point behind a parameter-matched baseline. Under a 100× weight explosion it finishes 0.9 pp behind. And on ResNet-18, a standard network with no instrumentation recovers slightly better from the same damage: 92.3% against 91.6%.',
 			'Each is a real deficit and each is small. The adversarial one has a known cause: crafted weights keep activation statistics looking normal, which evades exactly what ORMAS monitors, and there is no current mitigation. All three are on the technology page, next to a +70.3 pp recovery advantage under structural collapse, and any evaluator should weigh them against the failure modes their own systems actually meet.',
+			'A later one-seed rerun of the headline lesion also favoured a plain reset: 83.3%, against 78.5% for ORMAS and 77.5% for ReDo. ORMAS carries dropout and the plain reset does not, so the comparison is confounded, and a five-seed rerun with matched dropout settles it. Resetting a dead unit is prior art in any case. The claim is the detector and the record, not the reset.',
 		],
 	},
 	{
@@ -246,8 +273,9 @@ export const faqs: FaqItem[] = [
 		cat: 'evidence',
 		q: 'What has not been established?',
 		a: [
-			'Three things, and they are the outer edge of what is claimed anywhere on this site: behaviour at frontier scale, behaviour on any regulated dataset, and behaviour in production over time. No deployment, pilot or customer exists, so none of the three has been observed, and nothing here is sold as though it had been.',
+			'Three things, and they are the outer edge of what is claimed anywhere on this site: behaviour at frontier scale, behaviour on any regulated dataset, and behaviour in production over time. None of the three has been observed yet, and nothing here is sold as though it had been.',
 			'Everything inside that boundary is claimed without hedging: 383 controlled experiments across four architecture families, 67 archived runs that regenerate from seed, and every run where it loses published alongside the rest. The technology page carries a section drawing the same line, written before anyone asked for it.',
+			'One measurement inside that boundary is also still open: how far ahead of the loss curve the component signal fires, which decides how much training compute is saved. It is the next measurement, and until it is run the saving is stated as a goal.',
 		],
 		link: { href: '/technology', label: 'What is not established' },
 	},
@@ -257,7 +285,7 @@ export const faqs: FaqItem[] = [
 		q: 'Does it scale to large models?',
 		a: [
 			'The bottleneck is 4,416 parameters and is shared, so the instrumentation cost does not grow with model size the way the model does. The architecture has no scale-dependent term in it.',
-			'That is the structural argument, and it is a good one. It is not the same as having run it at frontier scale, which has not been done and is listed among the things a first partner would establish.',
+			'That is the structural argument, and it is a good one. It is not the same as having run it at frontier scale, which has not been done and is listed among the things still to be established.',
 		],
 	},
 	{
@@ -286,7 +314,7 @@ export const faqs: FaqItem[] = [
 		cat: 'deploy',
 		q: 'Where does it run?',
 		a: [
-			'Inside the customer environment, on existing hardware, against the data. On-premise, in their own cloud tenancy, or in an air-gapped enclave.',
+			'Inside the licensee\u2019s own environment, on existing hardware, against the data. On-premise, in their own cloud tenancy, or in an air-gapped enclave.',
 			'There is no hosted service, no inference endpoint and no control plane operated by us. The software has no outbound route, which is an architectural property rather than a policy commitment: a policy can be broken and a system with no network path cannot be.',
 		],
 		link: { href: '/data', label: 'The full data position' },
@@ -297,7 +325,7 @@ export const faqs: FaqItem[] = [
 		q: 'Does it need to contact you to run? Licence checks, telemetry, updates?',
 		a: [
 			'No. Not for licence validation, not for telemetry, not for updates. It runs with no connection outward from the network.',
-			'This is the first question every security reviewer in a regulated environment asks, and the answer determines whether the rest of the review happens at all.',
+			'This is the first question every security reviewer asks, and the answer determines whether the rest of the review happens at all.',
 		],
 	},
 	{
@@ -323,9 +351,9 @@ export const faqs: FaqItem[] = [
 		cat: 'deploy',
 		q: 'What does the instrumentation cost in compute?',
 		a: [
-			'Two different numbers, and conflating them would flatter the answer. In parameters the cost is a bounded constant: the bottleneck is 4,416 shared parameters and the local chain is fixed at four operations, so it does not scale with the model. In wall-clock throughput it is not a constant. The full system has been measured at 1.35\u00d7 on a graph backbone.',
-			'Most of that 1.35\u00d7 is gradient surgery, which monitoring does not need. The read-only path runs none of it, and its wall-clock cost has been characterised as negligible but not separately benchmarked, so it is a measurement we will run against the customer configuration rather than quote. Anyone sizing a frontier run should assume the full figure until that measurement exists.',
-			'Set against it is the cost of the failure it prevents. A frontier run that dies at 60 percent and is restarted blind burns thousands of GPU-hours to reach the same checkpoint twice. The telemetry is not a tax on training; it is what stops an organisation paying for the same training more than once.',
+			'Two different numbers, and conflating them would flatter the answer. In parameters the cost is a bounded constant: the bottleneck is 4,416 shared parameters and the local chain is fixed at four operations, so it does not scale with the model. In wall-clock throughput it is not a constant. The full system has been measured at 1.35\u00d7 on a graph backbone and 2.16\u00d7 on a CNN, and the gap between those two is unfused Python loops rather than algorithmic complexity.',
+			'Most of that 1.35\u00d7 is gradient surgery, which monitoring does not need. The read-only path runs none of it, and its wall-clock cost has been characterised as negligible but not separately benchmarked, so it is a measurement we will run against a team\u2019s own configuration rather than quote. Anyone sizing a frontier run should assume the full figure until that measurement exists.',
+			'Set against it is the cost of the failure it prevents. A frontier run that dies at 60 percent and is restarted blind burns thousands of GPU-hours to reach the same checkpoint twice. The telemetry is not meant as a tax on training; it is meant to stop an organisation paying for the same training more than once. How much it recovers depends on lead time over the loss curve, which is the next measurement.',
 		],
 	},
 	{
@@ -343,7 +371,7 @@ export const faqs: FaqItem[] = [
 		q: 'What does integration actually involve on our side?',
 		a: [
 			'Defining the network under the ORMAS architecture and routing the telemetry it emits into wherever run records are already kept. The second part is usually the shorter one.',
-			'The people who need to be in the room are the team that owns model training and whoever owns evidence retention. It is not a platform migration.',
+			'The people who need to be in the room are the team that owns model training and whoever owns the run records. It is not a platform migration.',
 		],
 	},
 
@@ -373,22 +401,23 @@ export const faqs: FaqItem[] = [
 		cat: 'data',
 		q: 'Who owns the models we train and the records they produce?',
 		a: [
-			'The licensee does, without qualification: the weights, the training data, the telemetry and the compliance records. We claim no interest in the outputs of a licensed deployment and no right to inspect them.',
+			'The licensee does, without qualification: the weights, the training data, the telemetry and the run records. We claim no interest in the outputs of a licensed deployment and no right to inspect them.',
 			'The licence covers the architecture. It does not reach what is built with it.',
 		],
 	},
 	{
 		id: 'records-after-contract',
+		hidden: true,
 		cat: 'data',
 		q: 'If our licence ends, can we still read the records we already produced?',
 		a: [
 			'Yes, permanently. Records are written in a documented, open format that does not require our software to interpret, and they live in customer storage rather than ours.',
 			'A compliance record that becomes unreadable when a commercial relationship ends is not a compliance record. Retention obligations outlive vendor contracts routinely. The EU AI Act alone requires logs to be kept for at least six months, and sector rules run to years, so artefact survival is written into the licence rather than left to goodwill.',
 		],
-		link: { href: '/licensing', label: 'Artefact survival in the licence' },
 	},
 	{
 		id: 'escrow',
+		hidden: true,
 		cat: 'data',
 		q: 'Is source code escrow available?',
 		a: [
@@ -398,6 +427,7 @@ export const faqs: FaqItem[] = [
 	},
 	{
 		id: 'security-posture',
+		hidden: true,
 		cat: 'data',
 		q: 'What is your security posture as a supplier?',
 		a: [
@@ -410,14 +440,15 @@ export const faqs: FaqItem[] = [
 		cat: 'data',
 		q: 'You are going to publish the mechanism. What stops a competitor building it?',
 		a: [
-			'Nothing will stop them reproducing it once it is out, and that is intentional: a result nobody can check is worth nothing in the fields this sells into.',
-			'What a reimplementation does not come with is the calibration behind the bound, the adversarial suite the architecture was hardened against, the archived experimental record, or a counterparty who will stand behind a number in the filing. Institutions under obligation are not buying source code. They are buying somebody who is accountable for it.',
+			'Nothing will stop them reproducing it once it is out, and that is intentional: a result nobody can check is worth nothing to a team deciding where to spend its compute.',
+			'What a reimplementation does not come with is the calibration behind the bound, the adversarial suite the architecture was hardened against, the archived experimental record, or a counterparty who will stand behind a number. A team licensing ORMAS is not buying source code. It is buying somebody who is accountable for it.',
 		],
 	},
 
 	// ---------------------------------------------------------------- COMPLIANCE
 	{
 		id: 'makes-us-compliant',
+		hidden: true,
 		cat: 'compliance',
 		q: 'Does this make us compliant?',
 		a: [
@@ -427,6 +458,7 @@ export const faqs: FaqItem[] = [
 	},
 	{
 		id: 'eu-ai-act',
+		hidden: true,
 		cat: 'compliance',
 		q: 'How does this bear on the EU AI Act?',
 		a: [
@@ -437,6 +469,7 @@ export const faqs: FaqItem[] = [
 	},
 	{
 		id: 'iso-42001',
+		hidden: true,
 		cat: 'compliance',
 		q: 'Does it help with ISO/IEC 42001?',
 		a: [
@@ -447,6 +480,7 @@ export const faqs: FaqItem[] = [
 	},
 	{
 		id: 'nist-ai-rmf',
+		hidden: true,
 		cat: 'compliance',
 		q: 'How does this map to the NIST AI Risk Management Framework?',
 		a: [
@@ -456,17 +490,18 @@ export const faqs: FaqItem[] = [
 	},
 	{
 		id: 'gdpr-position',
-		cat: 'compliance',
+		cat: 'data',
 		q: 'Under GDPR, are you a controller or a processor?',
 		a: [
-			'Under a deployment licence, neither, in respect of the data. The customer remains the controller. A processor is a party that processes personal data on behalf of a controller, and where we do not receive, store, transmit or access it, no such processing occurs.',
-			'For an evaluation sent to us, we are the customer\'s processor and a DPA is executed before any transfer. For this website, we are the controller of what is submitted through it.',
-			'The contracting entity is stated precisely, because a controller has to be identifiable before anything is submitted. Oxiedo contracts through a UK-registered company, and that company is the controller for anything submitted through this site: UK GDPR and the Data Protection Act 2018 apply to it as home law, and EU GDPR applies under Article 3(2) for data subjects in the Union. A Delaware C-corporation is formed when the pre-seed closes, and until contracting moves to it the UK-registered company remains the controller. The entity is named in full in any agreement and before any data is transferred to us.',
+			'Under a deployment licence, neither, in respect of the data. The licensee remains the controller. A processor is a party that processes personal data on behalf of a controller, and where we do not receive, store, transmit or access it, no such processing occurs.',
+			'For an evaluation sent to us, we are the licensee\'s processor and a DPA is executed before any transfer. For this website, we are the controller of what is submitted through it.',
+			'A controller has to be identifiable, so it is stated here: the controller for anything submitted through this site is the Oxiedo contracting entity, named in full in any agreement and before any data is transferred. UK GDPR and the Data Protection Act 2018 apply to it as home law, and EU GDPR applies under Article 3(2) for data subjects in the Union.',
 		],
 		link: { href: '/data', label: 'Positions under GDPR and HIPAA' },
 	},
 	{
 		id: 'hipaa',
+		hidden: true,
 		cat: 'compliance',
 		q: 'Do we need a business associate agreement?',
 		a: [
@@ -476,6 +511,7 @@ export const faqs: FaqItem[] = [
 	},
 	{
 		id: 'fda-pccp',
+		hidden: true,
 		cat: 'compliance',
 		q: 'How does this relate to an FDA predetermined change control plan?',
 		a: [
@@ -483,30 +519,30 @@ export const faqs: FaqItem[] = [
 			'A model that modifies itself and records each change against a declared bound produces exactly the artefact that requirement describes. Of the 1,451 FDA-cleared AI-enabled devices at the end of 2025, roughly 8 percent carry a PCCP. The constraint has been the ability to evidence adherence, not willingness to file.',
 			'Oxiedo makes no regulatory submission on a customer\'s behalf and holds no clearance. The submission and its contents remain the customer\'s.',
 		],
-		link: { href: '/sectors/medical-ai', label: 'The medical AI position' },
 	},
 	{
 		id: 'model-risk',
+		hidden: true,
 		cat: 'compliance',
 		q: 'How does this sit with model risk management supervision?',
 		a: [
 			'SR 26-2, effective 17 April 2026, supersedes SR 11-7 as the interagency model risk guidance. The requirement an institution has always struggled with is effective challenge: independent validation with sufficient information to actually challenge a model rather than review documentation about it.',
 			'A validator who can see per-component attribution and a change record is performing effective challenge. A validator handed a loss curve and a model card is performing a document review, and examiners have been increasingly explicit about the difference.',
 		],
-		link: { href: '/sectors/regulated-finance', label: 'The finance position' },
 	},
 	{
 		id: 'soc2',
-		cat: 'compliance',
+		cat: 'data',
 		q: 'Do you hold SOC 2 or ISO 27001?',
 		a: [
-			'Neither, and both are planned once first engagements fund the audit. Claiming otherwise would be the fastest way to fail a diligence process that verifies certificates directly.',
-			'What is worth weighing is what those attestations cover. Both assess controls over data a vendor holds. Under a deployment licence we hold no customer data, which is why most of a security questionnaire resolves structurally rather than by attestation.',
+			'Neither yet, and both are planned. Claiming otherwise would be the fastest way to fail a diligence process that verifies certificates directly.',
+			'What is worth weighing is what those attestations cover. Both assess controls over data a vendor holds. Under a deployment licence we hold no licensee data, which is why most of a security questionnaire resolves structurally rather than by attestation.',
 		],
 		link: { href: '/data', label: 'What is held and what is not' },
 	},
 	{
 		id: 'regulator-accept',
+		hidden: true,
 		cat: 'compliance',
 		q: 'Will a regulator accept these records?',
 		a: [
@@ -518,13 +554,13 @@ export const faqs: FaqItem[] = [
 	// ---------------------------------------------------------------- LICENCE & COMMERCIAL
 	{
 		id: 'licence-model',
+		hidden: true,
 		cat: 'commercial',
 		q: 'What licence is this under?',
 		a: [
 			'A research licence. Free for research, teaching and evaluation, including commercial evaluation, from the moment the release lands. Production use is licensed separately.',
 			'It is not an open source licence and is not described as one. Open source has a specific meaning and this does not meet it: the restriction on production use is the entire point.',
 		],
-		link: { href: '/licensing', label: 'The licence in full' },
 	},
 	{
 		id: 'free-scope',
@@ -533,10 +569,12 @@ export const faqs: FaqItem[] = [
 		a: [
 			'Read the architecture, reproduce every experiment, teach from it, publish on it, and evaluate it against their own workload, including inside a commercial organisation deciding whether to buy. Evaluation access is available now under a short agreement; everything else follows the release.',
 			'What the free licence does not carry is production deployment, the calibrated bound, the assurance work, or a counterparty. An open licence has no counterparty: it cannot be named in a filing, it cannot stand behind a declaration, and there is nobody to hold to it.',
+			'The licence is a research licence, not an open source one. Open source has a specific meaning and this does not meet it: the restriction on production use is the point.',
 		],
 	},
 	{
 		id: 'academic-use',
+		hidden: true,
 		cat: 'commercial',
 		q: 'We are a university lab. Is there anything to sign?',
 		a: [
@@ -549,8 +587,8 @@ export const faqs: FaqItem[] = [
 		cat: 'commercial',
 		q: 'What does a deployment licence cost?',
 		a: [
-			'There is no price list. The figure is agreed per institution against scale of deployment and the assurance work involved, and written into the contract.',
-			'This is not evasion. A published number would be wrong for nearly every reader of it, and the variable that matters, what a failure in the customer environment costs, is one the customer can calculate before the first conversation and we cannot calculate at all.',
+			'There is no price list. The figure is agreed per organisation against the scale of the deployment and the assurance work involved, and written into the contract.',
+			'This is not evasion. A published number would be wrong for nearly every reader of it, and the variable that matters, what a failed run costs the team, is one the team can calculate before the first conversation and we cannot calculate at all.',
 		],
 	},
 	{
@@ -558,8 +596,8 @@ export const faqs: FaqItem[] = [
 		cat: 'commercial',
 		q: 'What does pre-booking mean?',
 		a: [
-			'Agreeing deployment terms now, ahead of general availability, and shaping the integration around the customer environment while that is still possible.',
-			'Early partners influence what the production system prioritises, because the requirements are still open. There is no artificial limit on how many are accepted and no countdown attached to it.',
+			'Agreeing evaluation and deployment terms now, ahead of general availability, and shaping the integration around the team\u2019s own environment while that is still possible. An evaluation starts read-only.',
+			'Early teams influence what the production system prioritises, because the requirements are still open. There is no artificial limit on how many are accepted and no countdown attached to it.',
 		],
 		link: { href: '/contact', label: 'Start a conversation' },
 	},
@@ -568,8 +606,8 @@ export const faqs: FaqItem[] = [
 		cat: 'commercial',
 		q: 'Can we evaluate before committing?',
 		a: [
-			'Yes, and it is the expected path. Evaluation access is available now under a short agreement, and free and unrestricted once the research release is out. Either way it runs entirely in the customer environment against the workload, with nothing reaching us.',
-			'Where a customer would rather we assessed a checkpoint directly, that is a scoped evaluation with a DPA executed first.',
+			'Yes, and it is the expected path. Evaluation access is available now under a short agreement, and free and unrestricted once the research release is out. Either way it runs entirely on the team\u2019s own infrastructure against the workload, with nothing reaching us.',
+			'Where a team would rather we assessed a checkpoint directly, that is a scoped evaluation with a DPA executed first.',
 		],
 	},
 	{
@@ -578,7 +616,7 @@ export const faqs: FaqItem[] = [
 		q: 'What support comes with a licence?',
 		a: [
 			'Direct engineering access to the people who built the architecture. There is no support tier structure and no account management layer in between.',
-			'We hold no standing credentials to any customer environment. Where a support question requires us to see something, the customer decides what to share and shares it deliberately, and that transfer carries evaluation terms.',
+			'We hold no standing credentials to any licensee environment. Where a support question requires us to see something, the licensee decides what to share and shares it deliberately, and that transfer carries evaluation terms.',
 		],
 	},
 
@@ -589,9 +627,9 @@ export const faqs: FaqItem[] = [
 		q: 'Who founded Oxiedo?',
 		a: [
 			'Oxiedo was founded by Rokib Al Dhin Raadh, its Founder & CEO and the inventor of ORMAS. He designed the architecture, wrote the code, ran all 383 controlled experiments, and is the sole author of the ORMAS preprint (Zenodo, 1 August 2026). Before ORMAS he ran a twelve-month AI-run e-commerce experiment.',
-			'Oxiedo is a licensing company. What it licenses is train-time accountability: ORMAS, the training architecture, licensed to institutions that hold regulated data and carry the obligation to account for what a model did with it. A Delaware C-corporation is formed when the pre-seed closes, and until then the company contracts through an existing registered company, named in full in any agreement.',
-			'Rokib Al Dhin Raadh, founder and CEO, is accountable for the architecture: it was designed, built and adversarially tested under that name, and the counterparty an institution contracts with is the party that wrote it. That accountability is the substance of the licence. Institutions under obligation are not buying a repository; they are buying somebody who will stand behind a number in a filing.',
-			'Commercial, research and regulatory roles are open, and the full position on structure and funding is set out on the investor page rather than buried.',
+			'Oxiedo builds and licenses ORMAS, a training architecture that makes a neural network account for itself as it trains. The first use is the training run that fails where nobody can see; the wider one is data that cannot be used today.',
+			'Rokib Al Dhin Raadh, founder and CEO, is accountable for the architecture: it was designed, built and adversarially tested under that name, and the counterparty a licensee contracts with is the party that wrote it. That accountability is the substance of the licence. A team licensing ORMAS is not buying a repository; it is buying somebody who will stand behind the result.',
+			'Commercial, research and regulatory roles are open, and the careers page sets them out.',
 		],
 		link: { href: '/about#founder', label: 'About the founder' },
 	},
@@ -601,21 +639,22 @@ export const faqs: FaqItem[] = [
 		q: 'How much of this actually exists?',
 		a: [
 			'16,316 lines of ORMAS code across 85 files (around 37,000 including the experiment infrastructure), 383 controlled experiments across four architecture families, and 67 archived runs that regenerate from seed. The architecture is complete and the experimental programme is closed.',
-			'The right way to weigh that is not to take it on trust. Every run regenerates from seed, and the mechanism is released in full on publication, so the work becomes checkable in a way that a larger team behind a permanently closed implementation never is.',
+			'The right way to weigh that is not to take it on trust. Every run regenerates from seed, and the mechanism is released in full on publication, so the work is checkable rather than asserted.',
 		],
 	},
 	{
 		id: 'funding',
+		hidden: true,
 		cat: 'company',
 		q: 'Are you raising?',
 		a: [
 			'We are open to early investment conversations ahead of a priced round, alongside commercial licensing and pre-booking.',
 			'The investor case rests on one architectural result, published and reproducible, in markets where the obligation to produce evidence is arriving on a legislated timetable rather than a speculative one.',
 		],
-		link: { href: '/invest', label: 'The investment position' },
 	},
 	{
 		id: 'no-customers',
+		hidden: true,
 		cat: 'company',
 		q: 'Why should we engage a company with no paying customers?',
 		a: [
@@ -624,16 +663,26 @@ export const faqs: FaqItem[] = [
 		],
 	},
 	{
+		id: 'why-engage-now',
+		cat: 'company',
+		q: 'Why engage now rather than wait?',
+		a: [
+			'Because every established tool inspects a model that has already finished training, and an inspection performed afterwards is an approximation however long the vendor has been selling it. ORMAS produces the record as the model trains. That is a different answer to a problem every team already pays for, the compute spent on runs that fail, and teams that engage early shape the integration while the requirements are still open.',
+			'What is normally opaque about a new architecture is not opaque here. The release commitment is written into the licence, every experiment regenerates from seed, every result where it loses is disclosed on this site, and the falsification test is specified in advance.',
+		],
+	},
+	{
 		id: 'company-fails',
 		cat: 'company',
 		q: 'What happens to us if Oxiedo fails?',
 		a: [
-			'Everything that matters stays with the licensee. Once the architecture is released it cannot be withdrawn, because the licence makes that irrevocable, and escrow covers the implementation before then. The models, weights and records sit in the customer environment and were never in ours. The records are written in a documented open format that needs no software of ours to read, and remain readable indefinitely.',
+			'Everything that matters stays with the licensee. Once the architecture is released it cannot be withdrawn, because the licence makes that irrevocable, and escrow covers the implementation before then. The models, weights and records sit in the licensee\u2019s environment and were never in ours. The records are written in a documented open format that needs no software of ours to read, and remain readable indefinitely.',
 			'Escrow covers the production implementation. This is the concentration-risk question every procurement function is right to ask, and the answer is structural rather than reassuring: there is no switch we could throw that would take anything away from a licensee.',
 		],
 	},
 	{
 		id: 'roadmap-dependency',
+		hidden: true,
 		cat: 'company',
 		q: 'How much of what you sell depends on work not yet done?',
 		a: [
@@ -643,6 +692,7 @@ export const faqs: FaqItem[] = [
 	},
 	{
 		id: 'the-name',
+		hidden: true,
 		cat: 'company',
 		q: 'Where does the name come from?',
 		a: [
@@ -654,8 +704,8 @@ export const faqs: FaqItem[] = [
 		cat: 'company',
 		q: 'How do we start a conversation?',
 		a: [
-			'Through the contact page. Every message is read by a person and answered within a few days, and the first reply comes from the person who built the architecture rather than from a qualification process.',
-			'Useful things to bring: what is being trained, what obligation attaches to it, and what a failure currently costs to diagnose.',
+			'Through the contact page. Every message is read by a person and answered within a few days, and the first reply comes from the people who built the architecture rather than from a qualification process.',
+			'Useful things to bring: what is being trained, on what hardware, and what a failed run currently costs.',
 		],
 		link: { href: '/contact', label: 'Contact' },
 	},
