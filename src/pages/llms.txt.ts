@@ -109,11 +109,11 @@ accountable for the architecture and for every claim published against it.
 
 ## How to cite
 
-Rokib Al Dhin Raadh. "ORMAS: Neural Architectural Transparency Enables Autonomous Self-Correction." Zenodo, 1 August 2026. https://doi.org/${DOI}
+Raadh, Rokib Al Dhin. "ORMAS: Neural Architectural Transparency Enables Autonomous Self-Correction." Zenodo, 1 August 2026. https://doi.org/${DOI}
 
 \`\`\`bibtex
 @misc{ormas2026,
-  author    = {{Rokib Al Dhin Raadh}},
+  author    = {Raadh, Rokib Al Dhin},
   title     = {{ORMAS}: Neural Architectural Transparency Enables Autonomous Self-Correction},
   year      = {2026},
   month     = aug,

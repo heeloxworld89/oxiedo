@@ -347,7 +347,7 @@ Each is falsifiable, each carries a written prediction against it, and each runs
 
   Wrapper viability
 
-  Whether a model we did not train retains enough component independence for the attachment to work. Decides the lowest-friction application.
+  Whether a model we did not train retains enough component independence for the attachment to work. The aim is for ORMAS to attach to any model; this decides how close the first version gets.
 
   ~1 GPU-day
 
@@ -355,7 +355,7 @@ Each is falsifiable, each carries a written prediction against it, and each runs
 
   The separation study
 
-  Whether inter-component disagreement separates mislabelled data from data that is merely hard. Decides whether attribution can reach from a component to the training examples that damaged it.
+  Whether inter-component disagreement separates mislabelled data from data that is merely hard. A first pilot was negative (see where it loses); the study must beat plain per-sample loss by 0.03 AUROC and is published either way. Decides whether attribution can reach from a component to the training examples that damaged it.
 
   ~20 GPU-hr
 
@@ -369,9 +369,9 @@ What is held is the programme above: the mechanism by which attribution extends 
 
 **WHERE IT LOSES**
 
-### Three published runs finish behind the baseline, and one rerun favours a plain reset.
+### Three published runs finish behind the baseline, one rerun favours a plain reset, and one pilot was negative.
 
-A results page that shows only the wins is not a record. The first three are the published runs where a standard network does better, with the numbers from[the paper](https://doi.org/10.5281/zenodo.21730363)(Table 2 and supplementary §O) and the reason for each. The fourth is a later rerun on one seed, stated here because it bears on what is claimed. The adversarial run can be[replayed where it loses](/black-box?scenario=adversarial).
+A results page that shows only the wins is not a record. The first three are the published runs where a standard network does better, with the numbers from[the paper](https://doi.org/10.5281/zenodo.21730363)(Table 2 and supplementary §O) and the reason for each. The fourth is a later rerun on one seed, stated here because it bears on what is claimed, and the fifth is a pilot that came back negative. The adversarial run can be[replayed where it loses](/black-box?scenario=adversarial).
 
 Adversarial weight injection
 
@@ -388,6 +388,10 @@ An uninstrumented ResNet-18 recovers slightly better, blind: 92.3% against ORMAS
 A plain reset, on one seed
 
 On a one-seed rerun of the headline lesion, a plain reset reached 83.3%, ORMAS 78.5% and ReDo 77.5%. ORMAS carries dropout and the plain reset does not, so the comparison is confounded. The claim is the detector and the record, not the repair; the repair question is settled by a five-seed rerun with matched dropout, which has not yet been run.
+
+The separation pilot
+
+A pilot tested whether disagreement between components flags mislabelled training samples. It was negative: AUROC ≈ 0.51, against ≈ 0.97 for plain per-sample loss. The architecture moved to parallel components because of it, and the full separation study must beat plain loss by 0.03 AUROC, published either way. Attributing damage to the data that caused it remains unmeasured.
 
 **WHAT IS NOT ESTABLISHED**
 

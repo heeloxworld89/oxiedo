@@ -237,7 +237,7 @@ Integration is a change to how the network is defined and trained, not a change 
 
 Not retroactively, and this is the honest constraint at the centre of the product. The account is generated during training. A model already trained under a standard architecture never produced the quantity, and nothing can recover it afterwards. That is precisely the problem ORMAS exists to solve, so it would be incoherent to claim otherwise.
 
-What applies to an existing model is a scoped assessment of a checkpoint, agreed per evaluation; attaching the health signal to a network not built under ORMAS is the wrapper-viability measurement, not yet run. Forward from that, models trained under ORMAS carry the record natively.
+What applies to an existing model is a scoped assessment of a checkpoint, agreed per evaluation; attaching the health signal to any model, including one not built under ORMAS, is what the work is aimed at, and whether that holds is the wrapper-viability measurement, not yet run. Forward from that, models trained under ORMAS carry the record natively.
 
 #### What does the instrumentation cost in compute?
 

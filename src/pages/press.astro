@@ -113,17 +113,18 @@ const heldReleases = [
 void heldReleases;
 
 // The citation, built only from what this site already publishes about the paper: title, sole
-// author, date and DOI. The author is one braced literal, exactly as the site writes the name,
-// because the site states no family/given split and BibTeX would otherwise guess one.
+// author, date and DOI. The author is "Raadh, Rokib Al Dhin": family name first, exactly as the
+// Zenodo creators field records it (confirmed by the founder 2026-12-14), so citation managers
+// split the name the way the DOI record does.
 const PREPRINT = {
 	title: 'ORMAS: Neural Architectural Transparency Enables Autonomous Self-Correction',
-	author: 'Rokib Al Dhin Raadh',
+	author: 'Raadh, Rokib Al Dhin',
 	year: '2026',
 	month: 'aug',
 	doi: '10.5281/zenodo.21730363',
 };
 const bibtex = `@misc{ormas2026,
-  author    = {{${PREPRINT.author}}},
+  author    = {${PREPRINT.author}},
   title     = {${PREPRINT.title.replace('ORMAS:', '{ORMAS}:')}},
   year      = {${PREPRINT.year}},
   month     = ${PREPRINT.month},
@@ -258,7 +259,7 @@ const trail = [{ label: 'Home', href: '/' }, { label: 'Press' }];
 		<Eyebrow as="h2">CITATION</Eyebrow>
 		<h2 class="press-h2">Cite the preprint.</h2>
 		<p class="press-prose">
-			Rokib Al Dhin Raadh. “{PREPRINT.title}.” Zenodo, 1 August 2026.{' '}
+			Raadh, Rokib Al Dhin. “{PREPRINT.title}.” Zenodo, 1 August 2026.{' '}
 			<a href={`https://doi.org/${PREPRINT.doi}`} rel="noopener noreferrer" target="_blank">doi.org/{PREPRINT.doi}</a>
 		</p>
 		<pre class="press-bibtex"><code>{bibtex}</code></pre>

@@ -82,11 +82,11 @@ Oxiedo is the company building ORMAS, opening the black box of neural networks s
 
 ### Cite the preprint.
 
-Rokib Al Dhin Raadh. “ORMAS: Neural Architectural Transparency Enables Autonomous Self-Correction.” Zenodo, 1 August 2026. [doi.org/10.5281/zenodo.21730363](https://doi.org/10.5281/zenodo.21730363)
+Raadh, Rokib Al Dhin. “ORMAS: Neural Architectural Transparency Enables Autonomous Self-Correction.” Zenodo, 1 August 2026. [doi.org/10.5281/zenodo.21730363](https://doi.org/10.5281/zenodo.21730363)
 
 ```
 @misc{ormas2026,
-  author    = {{Rokib Al Dhin Raadh}},
+  author    = {Raadh, Rokib Al Dhin},
   title     = {{ORMAS}: Neural Architectural Transparency Enables Autonomous Self-Correction},
   year      = {2026},
   month     = aug,

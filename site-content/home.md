@@ -157,7 +157,7 @@ The diagnostics run with corrections switched off. The full signal is emitted an
 
 #### One line around the training loop
 
-For a network defined under the ORMAS architecture, the training loop is wrapped in one line: a context manager or callback, never a required base class. Attaching it to a network that was not built that way is the wrapper-viability measurement, not yet run. The signal exports to JSONL, a webhook, or the experiment tracker already in place.
+For a network defined under the ORMAS architecture, the training loop is wrapped in one line: a context manager or callback, never a required base class. Attaching it to any model, including one not built that way, is what the work is aimed at; whether such a network keeps enough component independence is the wrapper-viability measurement, not yet run. The signal exports to JSONL, a webhook, or the experiment tracker already in place.
 
 05
 

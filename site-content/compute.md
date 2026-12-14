@@ -173,7 +173,7 @@ The aim is that a run which breaks is diagnosed by component instead of rewound 
 
   #### One line around the training loop
 
-  For a network defined under the ORMAS architecture, the training loop is wrapped in one line: a context manager or callback, never a required base class. Attaching it to a network that was not built that way is the wrapper-viability measurement, not yet run. It runs inside the team's own environment, with nothing sent out.
+  For a network defined under the ORMAS architecture, the training loop is wrapped in one line: a context manager or callback, never a required base class. Attaching it to any model, including one not built that way, is what the work is aimed at; whether such a network keeps enough component independence is the wrapper-viability measurement, not yet run. It runs inside the team's own environment, with nothing sent out.
 
 **THE OBJECTIONS**
 

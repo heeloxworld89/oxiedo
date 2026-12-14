@@ -101,7 +101,15 @@ Files: `src/pages/index.astro`, `src/components/HeroModel.astro`, `src/component
 5. Take screenshots of changed pages.
 6. Push and post the preview.
 
-## Founder confirmations still open
+## Founder answers (2026-12-14)
+- Attach to any model: that is the aim; wrapper viability is still unmeasured. The copy now says both.
+- Archive: 383 controlled experiments, 67 archived runs. Confirmed.
+- Separation pilot: it was run and was negative. Now stated on /technology (where it loses, and the programme).
+- Zenodo author: "Raadh, Rokib Al Dhin". BibTeX and the plain citation follow it.
+- Release: "the code and full archive follow in the research release", as worded. Confirmed.
+- Off-site profiles: the founder will link ORCID, Scholar, LinkedIn and GitHub to oxiedo.com; add them to sameAs once the URLs exist.
+
+## Founder confirmations still open (as first listed)
 - C-01: the exact integration story.
 - S1: the archive count.
 - The ReDo wording against the preprint.

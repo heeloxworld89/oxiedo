@@ -43,12 +43,13 @@ const headline = [
 ];
 
 // Milestone-based de-risking, which is what this class of evaluation runs on. Every figure comes
-// from the experiment programme. None of the four has been run.
+// from the experiment programme. None of the four has been run in full; the separation study
+// had a negative pilot (October 2026), stated in `losses` below (founder-confirmed 2026-12-14).
 const ladder = [
 	{ cost: 'Zero GPU', name: 'Archive analysis', what: 'The weak form of the central question, answered on a laptop against 67 archived run records. It costs nothing and nobody has done it.' },
 	{ cost: '8.4 GPU-hr', name: 'Monitoring lead time', what: 'How many steps ahead of a visible degradation in global loss per-component health crosses its own threshold. This is the measurement that decides how much training compute a component-level signal saves: the earlier it fires, the less of a run is rewound.' },
-	{ cost: '~1 GPU-day', name: 'Wrapper viability', what: 'Whether a model we did not train retains enough component independence for the attachment to work. Decides the lowest-friction application.' },
-	{ cost: '~20 GPU-hr', name: 'The separation study', what: 'Whether inter-component disagreement separates mislabelled data from data that is merely hard. Decides whether attribution can reach from a component to the training examples that damaged it.' },
+	{ cost: '~1 GPU-day', name: 'Wrapper viability', what: 'Whether a model we did not train retains enough component independence for the attachment to work. The aim is for ORMAS to attach to any model; this decides how close the first version gets.' },
+	{ cost: '~20 GPU-hr', name: 'The separation study', what: 'Whether inter-component disagreement separates mislabelled data from data that is merely hard. A first pilot was negative (see where it loses); the study must beat plain per-sample loss by 0.03 AUROC and is published either way. Decides whether attribution can reach from a component to the training examples that damaged it.' },
 ];
 
 // THE HEADLINE COMPARISON, AS A CHART.
@@ -195,6 +196,7 @@ const losses = [
 	{ k: 'Weight explosion (100×)', v: '85.1% against 86.0%: 0.9 pp behind. Both networks recover almost at once; the paper reads it as ORMAS not over-correcting when the damage is mild.' },
 	{ k: 'ResNet-18, stages killed', v: 'An uninstrumented ResNet-18 recovers slightly better, blind: 92.3% against ORMAS at 91.6% (three seeds). ORMAS names the damage through 264 attributed corrections; the standard network says nothing about it.' },
 	{ k: 'A plain reset, on one seed', v: 'On a one-seed rerun of the headline lesion, a plain reset reached 83.3%, ORMAS 78.5% and ReDo 77.5%. ORMAS carries dropout and the plain reset does not, so the comparison is confounded. The claim is the detector and the record, not the repair; the repair question is settled by a five-seed rerun with matched dropout, which has not yet been run.' },
+	{ k: 'The separation pilot', v: 'A pilot tested whether disagreement between components flags mislabelled training samples. It was negative: AUROC \u2248 0.51, against \u2248 0.97 for plain per-sample loss. The architecture moved to parallel components because of it, and the full separation study must beat plain loss by 0.03 AUROC, published either way. Attributing damage to the data that caused it remains unmeasured.' },
 ];
 
 const open = [
@@ -605,13 +607,14 @@ const techLd = {
 
 	<section class="section container reveal" id="where-it-loses">
 		<Eyebrow>WHERE IT LOSES</Eyebrow>
-		<h2 class="section-title">Three published runs finish behind the baseline, and one rerun favours a plain reset.</h2>
+		<h2 class="section-title">Three published runs finish behind the baseline, one rerun favours a plain reset, and one pilot was negative.</h2>
 		<p class="section-lede">
 			A results page that shows only the wins is not a record. The first three are the published
 			runs where a standard network does better, with the numbers from
 			<a href="https://doi.org/10.5281/zenodo.21730363" rel="noopener noreferrer" target="_blank">the paper</a>
 			(Table 2 and supplementary §O) and the reason for each. The fourth is a later rerun on one
-			seed, stated here because it bears on what is claimed. The adversarial run can be
+			seed, stated here because it bears on what is claimed, and the fifth is a pilot that came back
+			negative. The adversarial run can be
 			<a href="/black-box?scenario=adversarial">replayed where it loses</a>.
 		</p>
 		<div class="catsplit">
