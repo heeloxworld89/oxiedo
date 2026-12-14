@@ -401,7 +401,7 @@
 		radial-gradient(1px 1px at 92% 27%, rgba(243, 241, 234, 0.6), transparent 60%),
 		radial-gradient(1px 1px at 7% 84%, rgba(243, 241, 234, 0.45), transparent 60%),
 		radial-gradient(ellipse 80% 50% at 50% 100%, rgba(67, 56, 202, 0.45), transparent 70%),
-		linear-gradient(180deg, #0B0D1C 0%, var(--bg-dark) 45%, #1E1A4F 100%);
+		linear-gradient(180deg, color-mix(in srgb, var(--bg-dark) 65%, black) 0%, var(--bg-dark) 45%, color-mix(in srgb, var(--bg-dark) 72%, var(--accent-dark)) 100%);
 	padding-block: clamp(5rem, 10vw, 9rem);
 }
 
@@ -458,7 +458,7 @@
 .mf-moon-headline em {
 	font-style: italic;
 	font-weight: 500;
-	background: linear-gradient(90deg, var(--accent-on-dark), #F3F1EA);
+	background: linear-gradient(90deg, var(--accent-on-dark), var(--text-on-dark));
 	-webkit-background-clip: text;
 	background-clip: text;
 	color: transparent;
@@ -748,3 +748,10 @@
 @media (max-width: 699px) {
 	.mf-moon-orb { width: 11rem; top: -4.5rem; right: -4.5rem; opacity: 0.45; }
 }
+
+/* The moon's colours come from the palette (gate 1: no raw values outside tokens.css). */
+.mf-moon-glow-a { stop-color: var(--accent-on-dark); stop-opacity: 0.22; }
+.mf-moon-glow-b { stop-color: var(--accent-on-dark); stop-opacity: 0; }
+.mf-moon-face-a { stop-color: var(--text-on-dark); }
+.mf-moon-face-b { stop-color: var(--accent-on-dark); }
+.mf-moon-crater { fill: var(--bg-dark); opacity: 0.12; }
