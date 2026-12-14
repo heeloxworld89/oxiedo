@@ -4,8 +4,7 @@
  * WHAT IT ARGUES, in one frame. On the left, a neural network — layers of units,
  * connections, the ordinary thing. One of its units is called out and magnified on
  * the right, and it is open: inside is the bounded four-operation chain, and around
- * that, in shells, everything the bound makes possible — the six capabilities, the
- * seven features.
+ * that, on a shell, the six capabilities the bound makes possible.
  *
  * That is the company's sentence as a picture. A standard unit cannot be opened
  * because its gradient path runs through everything downstream and has no fixed
@@ -19,20 +18,19 @@
  * Atom visualisers have drawn structure that way for a century because it reads
  * instantly as a thing with an inside.
  *
- * EVERY LINE IS DATA. Each chord from a feature to a capability is a row of the
- * capability matrix in data/features.ts; each sector's line runs to that sector's own
- * primaryFeature in data/sectors.ts. Add a feature and the picture redraws itself
- * correctly, because it is drawn from the files the pages are drawn from.
+ * 2026-12-14, THE FEATURE SHELL CAME OFF. The site no longer presents the
+ * architecture as seven named features, so the seven chips, their chords to the
+ * capabilities and their popover panels are gone. The outer shell stays as an empty
+ * orbit: it is what makes the figure read as one object with an interior, and it is
+ * the one shell whose silhouette changes as the model turns, which the panel check
+ * uses to prove the model is moving.
  *
  * SVG, DRIVEN BY A PROJECTION. The geometry is solved twice: once at build, baking a
  * camera into the markup so the figure is three-dimensional with JavaScript off, and
- * again every frame once the model mounts, into the same elements. The eighteen
- * labels are the product and sector names — navigational content — so they stay real
- * text. Painted into a canvas they would lose find-in-page, translation, selection
+ * again every frame once the model mounts, into the same elements. The six
+ * capability labels are content, so they stay real text. Painted into a canvas they would lose find-in-page, translation, selection
  * and every screen reader.
  */
-import { features } from '../data/features';
-import { sectors } from '../data/sectors';
 
 /* A WIDE ARTBOARD, because the column is wide. The previous figure was 820x820 in a
    container capped by height, so preserveAspectRatio fitted it by the short edge and
@@ -61,25 +59,25 @@ import { sectors } from '../data/sectors';
    lever that makes the names bigger on screen without shrinking the object. The
    sectors have not gone anywhere: they are the five questions above this figure and
    they have their own pages. */
-const W = 700;
+/* 2026-12-14: 600x500, down from 700x540. With the feature chips gone the widest
+   labels left are the six capability words, and a smaller box prints them larger. */
+const W = 600;
 /* Measured against the worst case the leash allows: an outer anchor reaches
    0.76 x 272 above or below the centre, a label may travel 78 further, and half a
    chip is 14 more — 306 either side of CY. Anything taller is dead artboard, which
    preserveAspectRatio centres and the page cannot close. */
-const H = 540;
+const H = 500;
 
 // The opened node.
-const CX = 350;
-const CY = 270;
+const CX = 300;
+const CY = 250;
 const R_CORE = 88;
 /* Three shells that clear each other's labels: a chip is 28 tall and a pill 26, so
    94 units of gap between rings leaves room for a label on each without the solver
    having to fling them. */
 const R_CAPS = 124;
-const R_FEAT = 196;
-
-const CHIP_W = 146;
-const CHIP_H = 28;
+/* The outer orbit. Empty since 2026-12-14; see the header. */
+const R_OUTER = 196;
 
 /* ── the camera ─────────────────────────────────────────────────────────────────
    Orthographic. A perspective divide turns a circle into a shape SVG has no
@@ -101,7 +99,7 @@ const PITCH0 = 0.86;
  *  different tilts are an object with an interior, which is the entire point. */
 const SHELLS = {
 	caps: { tilt: 0.0, roll: 0.0 },
-	feat: { tilt: 0.55, roll: 0.42 },
+	outer: { tilt: 0.55, roll: 0.42 },
 };
 
 interface P3 { x: number; y: number; z: number }
@@ -141,30 +139,18 @@ const ring = (r: number, i: number, n: number, shell: { tilt: number; roll: numb
 const CAP_ORDER = ['ACCOUNT', 'PROTECT', 'REPAIR', 'DETECT', 'ISOLATE', 'SUPPRESS'] as const;
 
 const capPts = CAP_ORDER.map((name, i) => ({ name, ...ring(R_CAPS, i, CAP_ORDER.length, SHELLS.caps) }));
-const featPts = features.map((f, i) => ({ feature: f, ...ring(R_FEAT, i, features.length, SHELLS.feat) }));
-
-/* THE MATRIX, as chords: one per cell of the capability matrix. */
-const chords = featPts.flatMap((fp) =>
-	fp.feature.capabilities
-		.map((cap) => capPts.find((c) => c.name === cap))
-		.filter((c): c is NonNullable<typeof c> => Boolean(c))
-		.map((c) => ({
-			key: `${fp.feature.id}-${c.name}`,
-			fa: fp.a, ca: c.a,
-			x1: fp.x, y1: fp.y, x2: c.x, y2: c.y,
-		})),
-);
 
 const ops = ['LayerNorm', 'Linear ↓', 'PReLU', 'Linear ↑'];
 
-/* ── WHAT EACH THING IS, FOR THE PANEL THAT OPENS WHEN IT IS CLICKED ───────────
-   Read from data/features.ts and data/sectors.ts, the same files the pages use, so
-   a panel cannot say something the feature's own page contradicts. The capability
-   panels are derived rather than written: a capability IS the set of features that
-   consume it, and that set is the capability matrix. */
+/* ── WHAT EACH CAPABILITY IS, FOR THE PANEL THAT OPENS WHEN IT IS CLICKED ──────
+   Rewritten 2026-12-14. The panels used to be derived from data/features.ts and
+   data/sectors.ts ("Used by N of the seven features", "Reaches <sectors>"); the site
+   no longer presents either. Each now says what the capability does to a training
+   run, in the terms an ML team uses, and the meta line states what is measured and
+   what is not, so no panel claims more than /technology does. */
 interface Panel {
 	id: string;
-	kind: 'feature' | 'sector' | 'capability';
+	kind: 'capability';
 	name: string;
 	question: string;
 	body: string;
@@ -172,48 +158,42 @@ interface Panel {
 	href?: string;
 }
 
-const panels: Panel[] = [
-	...features.map((f) => ({
-		id: `p-${f.id}`,
-		kind: 'feature' as const,
-		name: f.name,
-		question: f.question,
-		body: f.summary,
-		meta: (() => {
-			const serves = sectors.filter((s) => s.primaryFeature === f.id).map((s) => s.name);
-			return serves.length
-				? `Needs: ${f.requires} · Way in for ${serves.join(' · ')}`
-				: `Needs: ${f.requires}`;
-		})(),
-		href: `/product/${f.id}`,
-	})),
-	/* NO SECTOR CARDS. Nothing on the object opens one any more, and a popover in the
-	   markup that no control can reach is dead weight in the page. The five sectors
-	   are the five questions above this figure, each with its own page. */
-	/* A CAPABILITY IS NOT WRITTEN ANYWHERE, so it is not written here either. There is
-	   no prose for the six in data/, and a definition composed for a tooltip would be
-	   a claim about the architecture that nothing in the archive backs. What a
-	   capability demonstrably IS, from the data alone, is the set of features that use
-	   it and the sectors those features are the way into — so the panel says that, and
-	   sends the reader to a page that does have the prose. */
-	...CAP_ORDER.map((cap) => {
-		const users = features.filter((f) => f.capabilities.includes(cap));
-		const reach = sectors.filter((sec) => users.some((f) => f.id === sec.primaryFeature));
-		return {
-			id: `p-cap-${cap.toLowerCase()}`,
-			kind: 'capability' as const,
-			name: cap,
-			question: 'One of the six capabilities the bounded chain makes possible.',
-			body: users.length === 1
-				? `Used by one of the seven features: ${users[0].name}.`
-				: `Used by ${users.length} of the seven features: ${users.map((f) => f.name).join(', ')}.`,
-			meta: reach.length
-				? `Reaches ${reach.map((sec) => sec.name).join(' · ')}`
-				: 'No sector enters through it directly.',
-			href: '/technology',
-		};
-	}),
-];
+const CAP_TEXT: Record<(typeof CAP_ORDER)[number], { body: string; meta: string }> = {
+	ACCOUNT: {
+		body: 'Writes every change the network makes to itself as it happens: the component, the step, the diagnosis, the magnitude and the declared limit it stayed inside.',
+		meta: 'A by-product of the backward pass, not a log assembled afterwards.',
+	},
+	PROTECT: {
+		body: 'Gates a failing component out of the forward path while its health is low, so one damaged region cannot degrade the layers that follow it.',
+		meta: 'Switched off in read-only mode, like every correction.',
+	},
+	REPAIR: {
+		body: 'Applies a bounded, logged correction to the named component, inside a limit declared per diagnosis, rather than rolling the whole run back to a checkpoint.',
+		meta: 'Measured on CIFAR: +70.3 points recovered after a layer was destroyed mid-training.',
+	},
+	DETECT: {
+		body: 'Every component emits its own health signal as it trains, so a failure is named by component and step instead of inferred later from the loss curve.',
+		meta: 'Measured on CIFAR: two destroyed components named two steps after the damage.',
+	},
+	ISOLATE: {
+		body: 'Gives a named set of training samples capacity of its own, with the binding recorded, so what the network learned from them stays addressable.',
+		meta: 'A property of the architecture. The study that measures it has not yet run.',
+	},
+	SUPPRESS: {
+		body: 'Removes an isolated component so the model is trained on without it, with a bounded statement of what changed.',
+		meta: 'A property of the architecture. The study that measures it has not yet run.',
+	},
+};
+
+const panels: Panel[] = CAP_ORDER.map((cap) => ({
+	id: `p-cap-${cap.toLowerCase()}`,
+	kind: 'capability' as const,
+	name: cap,
+	question: 'One of the six capabilities the bounded chain makes possible.',
+	body: CAP_TEXT[cap].body,
+	meta: CAP_TEXT[cap].meta,
+	href: '/technology',
+}));
 
 const fmtDep = (d: number) => (0.34 + ((d + 1) / 2) * 0.66).toFixed(3);
 ---
@@ -235,27 +215,17 @@ const fmtDep = (d: number) => (0.34 + ((d + 1) / 2) * 0.66).toFixed(3);
 	>
 		<desc id="hm-desc">
 			One unit of a neural network, magnified and shown open: at its centre the bounded
-			four-operation chain — LayerNorm, Linear down, PReLU, Linear up — and around it three
-			shells carrying the six capabilities the bound makes possible and the seven features
-			built from those capabilities. Each line between the shells is one row of the
-			capability matrix.
+			four-operation chain — LayerNorm, Linear down, PReLU, Linear up — and around it a
+			shell carrying the six capabilities the bound makes possible: account, protect,
+			repair, detect, isolate and suppress.
 		</desc>
 
 		{/* ── shells ──────────────────────────────────────────────────────────── */}
 		<g>
 			<ellipse data-shell="caps" data-r={R_CAPS} cx={CX} cy={CY} rx={R_CAPS} ry={R_CAPS * 0.76} class="hm-shell" />
-			<ellipse data-shell="feat" data-r={R_FEAT} cx={CX} cy={CY} rx={R_FEAT} ry={R_FEAT * 0.76} class="hm-shell" />
+			<ellipse data-shell="outer" data-r={R_OUTER} cx={CX} cy={CY} rx={R_OUTER} ry={R_OUTER * 0.76} class="hm-shell" />
 		</g>
 
-		<g>
-			{chords.map((c) => (
-				<line
-					data-chord={c.key} data-fa={c.fa} data-ca={c.ca}
-					data-fr={R_FEAT} data-cr={R_CAPS}
-					x1={c.x1} y1={c.y1} x2={c.x2} y2={c.y2} class="hm-chord"
-				/>
-			))}
-		</g>
 
 		{/* ── the leaders ───────────────────────────────────────────────────────
 		    IN THEIR OWN GROUP, AND BEFORE THE NUCLEUS. A leader runs from a label to
@@ -270,10 +240,8 @@ const fmtDep = (d: number) => (0.34 + ((d + 1) / 2) * 0.66).toFixed(3);
 		    than a box the size of the leader. It was reporting four labels "covering
 		    the nucleus" when what crossed the nucleus was four lines. */}
 		<g>
-			{[...capPts.map((c) => ({ id: `p-cap-${c.name.toLowerCase()}`, x: c.x, y: c.y })),
-			  ...featPts.map((fp) => ({ id: `p-${fp.feature.id}`, x: fp.x, y: fp.y })),
-			  ].map((a) => (
-				<line class="hm-leader" data-leader={a.id} x1={a.x} y1={a.y} x2={a.x} y2={a.y} />
+			{capPts.map((c) => (
+				<line class="hm-leader" data-leader={`p-cap-${c.name.toLowerCase()}`} x1={c.x} y1={c.y} x2={c.x} y2={c.y} />
 			))}
 		</g>
 
@@ -329,35 +297,12 @@ const fmtDep = (d: number) => (0.34 + ((d + 1) / 2) * 0.66).toFixed(3);
 			))}
 		</g>
 
-		{/* ── features ────────────────────────────────────────────────────────── */}
-		<g>
-			{featPts.map((fp) => (
-				<g
-					data-orb="feat" data-a={fp.a} data-r={R_FEAT}
-					data-w={CHIP_W} data-h={CHIP_H} data-id={fp.feature.id}
-					data-hm-panel={`p-${fp.feature.id}`}
-					role="button" tabindex="0"
-					aria-label={`${fp.feature.name} — what this feature does`}
-					style={`opacity:${fmtDep(fp.dep)}`}
-				>
-					{/* THE ANCHOR IS THE TRUTH. The dot is where this feature actually sits on
-					    its shell; the chip is only the name, free to slide aside when another
-					    name wants the same pixels. The leader that joins them is drawn in a
-					    group of its own, further up — see the note there. */}
-					<rect x={fp.x - CHIP_W / 2} y={fp.y - CHIP_H / 2} width={CHIP_W} height={CHIP_H} rx="5" class="hm-chip" data-cull />
-					<text x={fp.x} y={fp.y + 4} text-anchor="middle" class="hm-chip-text">{fp.feature.name}</text>
-					<circle cx={fp.x} cy={fp.y} r="3.6" class="hm-chip-dot hm-anchor" />
-				</g>
-			))}
-		</g>
-
 	</svg>
 
 	{/* ONE PANEL PER THING, IN THE MARKUP.
 	    Real content, not strings assembled in JavaScript: it is in the HTML for a
 	    crawler and a screen reader whether or not the model ever mounts, and every
-	    word of it comes from the same data files the product and sector pages are
-	    built from. The native popover attribute carries the rest — top layer, light
+	    word of it is written in CAP_TEXT above, against what /technology states. The native popover attribute carries the rest — top layer, light
 	    dismiss, Escape, focus return — none of which is worth reimplementing. */}
 	<div class="hm-panels">
 		{panels.map((p) => (
@@ -376,7 +321,7 @@ const fmtDep = (d: number) => (0.34 + ((d + 1) / 2) * 0.66).toFixed(3);
 		{/* THE LEGEND CARRIES WHAT THE MESH USED TO SAY. The network beside the node was
 		    the thing that made "one unit" true rather than asserted, and it has gone;
 		    the words have to do that work now, in real text at a real size. */}
-		<span>One unit of a neural network · six capabilities · seven features</span>
+		<span>One unit of a neural network, opened · six capabilities</span>
 		<span class="hm-drive" data-hm-hint hidden>Drag to turn it</span>
 	</figcaption>
 </figure>
@@ -384,17 +329,17 @@ const fmtDep = (d: number) => (0.34 + ((d + 1) / 2) * 0.66).toFixed(3);
 <script>
 	/* The same geometry the build baked, re-solved every frame into the same elements.
 	   One source of shape, two renderers, no duplicated DOM. */
-	const CX = 350;
-	const CY = 270;
+	const CX = 300;
+	const CY = 250;
 	const R_CORE = 88;
-	const W = 700;
-	const H = 540;
+	const W = 600;
+	const H = 500;
 	const YAW0 = -0.35;
 	const PITCH0 = 0.86;
 	const SHELLS: Record<string, { tilt: number; roll: number }> = {
 		caps: { tilt: 0.0, roll: 0.0 },
-		feat: { tilt: 0.55, roll: 0.42 },
-		};
+		outer: { tilt: 0.55, roll: 0.42 },
+	};
 
 	interface V3 { x: number; y: number; z: number }
 	const rotX = (p: V3, a: number): V3 =>
@@ -486,15 +431,7 @@ const fmtDep = (d: number) => (0.34 + ((d + 1) / 2) * 0.66).toFixed(3);
 			if (o.w) continue;
 			try { o.textW = (o.text?.getComputedTextLength?.() ?? 74) + 6; } catch { /* not laid out yet */ }
 		}
-		/* Radii come off the elements, not from constants retyped in here. The first
-		   pass hardcoded 118 / 196 / 272 in the script as well as in the frontmatter,
-		   which is two sources of truth for one geometry and a silent mis-draw the
-		   moment either moves. */
-		const chords = [...svg.querySelectorAll<SVGLineElement>('[data-chord]')].map((el) => ({
-			el, fa: num(el, 'data-fa'), ca: num(el, 'data-ca'),
-			fr: num(el, 'data-fr'), cr: num(el, 'data-cr'),
-			key: el.getAttribute('data-chord') || '',
-		}));
+		/* Radii come off the elements, not from constants retyped in here. */
 		const shellEls = [...svg.querySelectorAll<SVGEllipseElement>('[data-shell]')].map((el) => ({
 			el, shell: el.getAttribute('data-shell') as string, r: num(el, 'data-r'),
 		}));
@@ -505,8 +442,6 @@ const fmtDep = (d: number) => (0.34 + ((d + 1) / 2) * 0.66).toFixed(3);
 		let aimPitch = 0;
 		let frozenEl: Element | null = null;   // the label the pointer is resting on
 		const order: Element[] = [];           // the depth order the DOM is currently in
-		let hovered = '';    // a feature id: lights the chords leaving that feature
-		let hoverCap = '';   // a capability name: lights the chords arriving at it
 		let dragging = false;
 		let lastX = 0;
 		let lastY = 0;
@@ -931,18 +866,6 @@ const fmtDep = (d: number) => (0.34 + ((d + 1) / 2) * 0.66).toFixed(3);
 				}
 			}
 
-			for (const c of chords) {
-				const a = project(c.fr, c.fa, 'feat');
-				const b = project(c.cr, c.ca, 'caps');
-				c.el.setAttribute('x1', String(a.x)); c.el.setAttribute('y1', String(a.y));
-				c.el.setAttribute('x2', String(b.x)); c.el.setAttribute('y2', String(b.y));
-				/* The dash matters: a bare startsWith would also light every chord of a
-				   feature whose id merely begins with this one's. */
-				const lit = (hovered !== '' && c.key.startsWith(`${hovered}-`)) ||
-					(hoverCap !== '' && c.key.endsWith(`-${hoverCap}`));
-				c.el.classList.toggle('is-lit', lit);
-				c.el.classList.toggle('is-dim', (hovered !== '' || hoverCap !== '') && !lit);
-			}
 			raf = requestAnimationFrame(frame);
 		}
 
@@ -983,8 +906,23 @@ const fmtDep = (d: number) => (0.34 + ((d + 1) / 2) * 0.66).toFixed(3);
 			aimPitch = clamp(aimPitch + (e.clientY - lastY) * 0.004, -0.5, 0.5);
 			lastX = e.clientX; lastY = e.clientY;
 		};
+		/* THE PANEL OPENS ON CLICK, NOT ON POINTERUP. Current Chromium runs popover
+		   light dismiss on the click that follows a pointerup, so a panel shown from
+		   the pointerup handler was dismissed by its own click a moment later: the
+		   toggle fired "closed" and nothing stayed open. Measured 2026-12-14 in
+		   Chrome 158, at every width, by scripts/check-hero-panels.mjs. pointerup only
+		   decides whether the press was a click (it did not travel past the slop); the
+		   click itself, which light dismiss has already handled by the time it reaches
+		   this listener, opens the panel. */
+		let clickOn: SVGGElement | null = null;
+		const onClick = () => {
+			if (!clickOn) return;
+			const t = clickOn;
+			clickOn = null;
+			openFor(t);
+		};
 		const onUp = (e: PointerEvent) => {
-			if (pressed && !dragging && downOn) openFor(downOn as SVGGElement);
+			clickOn = e.type === 'pointerup' && pressed && !dragging && downOn ? (downOn as SVGGElement) : null;
 			pressed = false;
 			dragging = false;
 			downOn = null;
@@ -1014,16 +952,7 @@ const fmtDep = (d: number) => (0.34 + ((d + 1) / 2) * 0.66).toFixed(3);
 			const el = (t as Element | null)?.closest?.('[data-hm-panel]') ?? null;
 			if (el === frozenEl) return;
 			frozenEl = el as SVGGElement | null;
-			if (!el) {
-				hovered = '';
-				hoverCap = '';
-				spinAim = reduced ? 0 : 1;
-				return;
-			}
-			spinAim = 0;
-			const who = el.getAttribute('data-id') || '';
-			hovered = el.getAttribute('data-orb') === 'feat' ? who : '';
-			hoverCap = el.getAttribute('data-orb') === 'caps' ? who : '';
+			spinAim = el ? 0 : reduced ? 0 : 1;
 		};
 		const onHover = (e: PointerEvent) => {
 			if (openPanel || dragging) return;   // an open panel keeps its own subject
@@ -1107,8 +1036,6 @@ const fmtDep = (d: number) => (0.34 + ((d + 1) / 2) * 0.66).toFixed(3);
 			openPanel.classList.remove('is-open');
 			openPanel = null;
 			frozenEl = null;
-			hovered = '';
-			hoverCap = '';
 			spinAim = reduced ? 0 : 1;
 		};
 
@@ -1121,9 +1048,6 @@ const fmtDep = (d: number) => (0.34 + ((d + 1) / 2) * 0.66).toFixed(3);
 			closePanel();
 			openPanel = panel;
 			spinAim = 0;
-			const who = el.getAttribute('data-id') || '';
-			hovered = el.getAttribute('data-orb') === 'feat' ? who : '';
-			hoverCap = el.getAttribute('data-orb') === 'caps' ? who : '';
 			/* ONE MECHANISM AT A TIME. Setting .is-open AND calling showPopover() meant
 			   the browser could close the popover on Escape or a click outside while
 			   the class stayed behind — and .is-open forces display:block, so the panel
@@ -1200,6 +1124,7 @@ const fmtDep = (d: number) => (0.34 + ((d + 1) / 2) * 0.66).toFixed(3);
 		svg.addEventListener('pointermove', onMove);
 		svg.addEventListener('pointerup', onUp);
 		svg.addEventListener('pointercancel', onUp);
+		svg.addEventListener('click', onClick);
 
 		/* ── THE LOOP RUNS ONLY WHILE THE FIGURE IS ON THE PAGE ──────────────────
 		   Suspended rather than torn down when the viewport shrinks past the
@@ -1371,10 +1296,6 @@ const fmtDep = (d: number) => (0.34 + ((d + 1) / 2) * 0.66).toFixed(3);
 	/* ── shells ──────────────────────────────────────────────────────────────── */
 	.hm-shell { fill: none; stroke: var(--text-on-dark); stroke-opacity: 0.16; stroke-width: 1; }
 
-	.hm-chord { stroke: var(--accent-on-dark); stroke-opacity: 0.2; stroke-width: 0.8; }
-	.hm-chord { transition: stroke-opacity 180ms ease, stroke 180ms ease; }
-	.hm-chord.is-lit { stroke-opacity: 0.95; stroke-width: 1.5; }
-	.hm-chord.is-dim { stroke-opacity: 0.05; }
 
 	/* ── nucleus ─────────────────────────────────────────────────────────────── */
 	.hm-core-disc { fill: var(--bg-dark); fill-opacity: 0.94; }
@@ -1397,7 +1318,7 @@ const fmtDep = (d: number) => (0.34 + ((d + 1) / 2) * 0.66).toFixed(3);
 		fill-opacity: 0.8;
 	}
 
-	/* ── the three shells' contents ──────────────────────────────────────────── */
+	/* ── the capability shell ──────────────────────────────────────────── */
 	.hm-cap-dot { fill: var(--accent-on-dark); }
 	.hm-cap-text {
 		font-family: var(--mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
@@ -1405,18 +1326,9 @@ const fmtDep = (d: number) => (0.34 + ((d + 1) / 2) * 0.66).toFixed(3);
 		letter-spacing: 0.12em;
 		fill: var(--text-on-dark);
 	}
-	.hm-chip { fill: var(--bg-dark); fill-opacity: 0.92; stroke: var(--rule-on-dark); stroke-width: 1; }
-	.hm-chip-text { font-family: var(--mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace); font-size: 11px; fill: var(--text-on-dark); }
-	/* Only the feature shell is interactive: hovering one traces its capabilities. */
-	[data-orb="feat"] { cursor: pointer; }
 
-	/* SVG defaults an unfilled shape to black, which on this ground is a hole. The
-	   three shells keep the colours they carry at full width: the feature chip's
-	   hairline, the sector pill's accent, so the object still distinguishes its
-	   three orbits once the names are gone. */
 	/* The anchor is always drawn: it is the label's real position on the shell, and
 	   the only thing that makes a leader line mean anything. */
-	.hm-chip-dot { fill: var(--accent-on-dark); fill-opacity: 0.75; }
 	.hm-leader {
 		stroke: var(--accent-on-dark);
 		stroke-opacity: 0.4;
@@ -1427,7 +1339,6 @@ const fmtDep = (d: number) => (0.34 + ((d + 1) / 2) * 0.66).toFixed(3);
 	   again when the disc passes in front of it, so it is switched several times a
 	   turn. Fading is the difference between a mark appearing and a pixel blinking. */
 	.hm-anchor { transition: opacity 160ms linear; }
-	[data-orb='feat'] .hm-chip-dot { fill: var(--rule-on-dark); fill-opacity: 1; }
 
 	/* COMPACT: THE OBJECT, WITHOUT THE NAMES IT HAS NO ROOM FOR — but not a field of
 	   empty boxes, which is what hiding the text alone produced. Measured on a 390px
@@ -1439,10 +1350,6 @@ const fmtDep = (d: number) => (0.34 + ((d + 1) / 2) * 0.66).toFixed(3);
 	.hm.is-compact [data-orb] text,
 	.hm.is-compact .hm-op-text { display: none; }
 	.hm.is-compact .hm-leader { display: none; }
-	.hm.is-compact .hm-chip {
-		fill: transparent;
-		stroke: transparent;
-	}
 	.hm.is-compact .hm-core-cap { font-size: 7px; }
 
 	.hm-legend {
@@ -1457,7 +1364,6 @@ const fmtDep = (d: number) => (0.34 + ((d + 1) / 2) * 0.66).toFixed(3);
 	.hm-drive:not([hidden]) { display: block; margin-top: 4px; opacity: 0.8; }
 
 	@media (prefers-reduced-motion: reduce) {
-		.hm-chord { transition: none; }
 		/* The mesh keeps its colour and its dash; it just stops travelling. */
 		.hm-panel:popover-open, .hm-panel.is-open { animation: none; }
 	}

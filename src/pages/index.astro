@@ -1,140 +1,115 @@
 ---
-// HOME — rewritten 2026-09-07 for a single audience: the buyer.
+// HOME — rewritten 2026-12-14 around one thesis, for one reader: the ML lead.
 //
-// Three decisions from the founder drive this file:
+//   "We are opening the black box of neural networks, so ML teams stop paying twice for the
+//    same training."
 //
-//   1. THE HERO LEADS WITH THE CAPABILITY, not the problem and not the category. "The first
-//      neural network that names its own broken part." NOT "the first" — that was a priority
-//      claim, and a priority claim is the one sentence on a site like this that a technical
-//      reader attacks before reading anything else. It cannot be defended (somebody will always
-//      produce a 2019 paper), it is not needed by the argument, and losing it costs nothing: the
-//      sentence is just as strong describing the property instead of claiming precedence.
-//      The evidence row underneath is then
-//      earning that sentence rather than decorating an abstract one.
-//   2. THE SLOT COUNT IS GONE. The scarcity is real and stays — three Charter slots a quarter is
-//      a capacity policy — but the previous "2 of 3 remain" meter rendered one slot as already
-//      taken, which asserts a customer commitment. Policy, not a countdown.
-//   3. WRITTEN FOR THE BUYER. Investors have /invest and it is in the nav; researchers have
-//      /paper. The old closing grid put an investor card at the same weight as the commercial
-//      one on a page that has ten seconds to qualify an ML lead or a risk owner. It is gone.
+// Spec: docs/superpowers/specs/2026-12-14-focus-compute-design.md. Every team trains models
+// now and every one of them pays for compute. A run breaks where nobody can see, so the remedy
+// is a rerun from the last checkpoint; ORMAS names the component that broke, at the step it
+// broke. Transparency is the advantage; regulated data is the later horizon, and it lives on
+// /manifesto rather than here.
 //
-// SECTION ORDER is a funnel, and the order is the argument:
-//   hero (what it is) -> problem (why you care) -> mechanism (why nobody else has it)
-//   -> features (what you get) -> evidence (proof) -> markets (is this me?)
-//   -> why now (why not next year) -> charter (what to do)
+// THE ONE RULE THIS PAGE MUST NOT BREAK: the compute saving is not measured. The measured fact
+// is that a destroyed component is named two steps after the damage, on CIFAR. How far ahead of
+// the loss curve the signal fires decides how much compute is saved, and that is the next
+// measurement. Every sentence about saving is written as the aim, and the boundary is stated
+// beside the evidence.
 //
-// TWO SECTIONS ARE NEW. "What it costs you today" and "Why now" did not exist on this page. The
-// first is the agitation step the page never had — it went from a headline straight to a
-// mechanism explanation, which asks a visitor to care about a solution before naming a problem.
-// The second is the only urgency argument here tied to something external and dated rather than
-// to our own release schedule.
+// SECTION ORDER:
+//   hero (what it is, what is measured) -> what an ML team gets -> what a blind run costs
+//   (sourced figures, the 60-percent vignette) -> the replay -> the frontier quotes -> the
+//   evidence and the boundary -> the talk -> the comparison -> beyond compute -> pre-booking
 //
-// REMOVED FROM THIS PAGE: the adversarial-weight-injection limitation paragraph. It is a real
-// result and it stays published — it is on the technology page under "What was not tested" and in /faq at
-// full length. The second section of the homepage, before the offer has been made, is the wrong
-// place for it: it was answering an objection no visitor had formed yet.
+// REMOVED 2026-12-14: the seven-feature table, the five-sector ledger and market rows, THE
+// CATEGORY and WHY NOW (both move to /manifesto), and the unsourced $16,000–$24,000 recovery
+// figure. No feature or sector names appear on this page.
 import Page from '../layouts/Page.astro';
 import Eyebrow from '../components/Eyebrow.astro';
 import TalkVideo from '../components/TalkVideo.astro';
 import HeroVisual from '../components/HeroVisual.astro';
-import SectorGraphic from '../components/SectorGraphic.astro';
-import { sectors } from '../data/sectors';
-import { features } from '../data/features';
 import Button from '../components/Button.astro';
 import ReplayDemo from '../components/ReplayDemo.astro';
 
-// Which markets each use case serves, read from data/sectors.ts so the mapping cannot drift from
-// the sector pages. `12 §3` "Where Each Product Lands" is the source: the Proofreader is the only
-// one that enters every market, and saying so is worth more than listing five names.
-const marketsFor = (id: string) => {
-	const served = sectors.filter((s) => s.features.includes(id));
-	if (served.length === sectors.length) return 'Serves all five markets';
-	return served.map((s) => s.name).join(' · ');
-};
-
-
-// THE COST TABLE. Rewritten 2026-09-07. Two prior versions of this section were wrong in
-// instructive ways, and the notes are here so neither gets rebuilt.
-//
-// VERSION 1 was three generic cards with no market specificity.
-//
-// VERSION 2 was a five-market, three-column ledger with four sub-points per market. Two faults:
-//
-//   LENGTH. Roughly 700 words in the second section of a homepage. It was a document, and the
-//   reader it is written for scans this section in about ten seconds.
-//
-//   THE FIGURES DID NOT HOLD. They were four different kinds of number presented as one kind:
-//     · $200M–$500M     what a frontier run costs — not a loss anyone books
-//     · $145.5B         top-20 pharma R&D: a TAM figure, and `12 §2` is explicit that TAM is
-//                       the wrong lens and the right question is what the failure already costs
-//     · 47.3% / 10.0%   our own parameter-matched baselines, presented as the industry's loss.
-//                       Circular, and a technical reader catches it immediately.
-//   Only the retrain-from-scratch figure was a cost an actual buyer actually pays.
-//
-// SO: one row per market, one consequence, one cost — and the cost column says what is true
-// rather than forcing a currency figure into markets that have no published one. Three markets
-// carry a number because a number exists. Two carry the consequence, because inventing a figure
-// there would be the only fabricated thing on the page.
-const ledger = [
+// WHAT AN ML TEAM GETS. Every line is a property already stated on the site (the AI Training
+// material, /black-box, /technology). The overhead figures are the measured ones for the full
+// system; the read-only path has not been benchmarked on its own, and the copy says so.
+const gets = [
 	{
-		id: 'ai-training',
-		market: 'AI Training',
-		breaks: 'A run degrades silently. The loss curve moves only once the damage is thousands of steps old, so recovery means discarding everything since the last checkpoint.',
-		cost: '$16,000–$24,000',
-		costUnit: 'per two-hour recovery',
+		title: 'A health signal for every component, every step',
+		body: 'Each component carries its own bounded learning path, so it reports its own health as a by-product of the arithmetic the network is already doing. Nothing samples it, and no observer computes it from outside.',
 	},
 	{
-		id: 'medical-ai',
-		market: 'Medical AI',
-		breaks: 'An audit asks what the training changed. No record of it exists, because no architecture in clinical use produces one. The model therefore goes back.',
-		cost: '12–36 months',
-		costUnit: 'added to market entry',
+		title: 'The record',
+		body: 'Component, step, diagnosis, magnitude, and the declared limit it stayed inside. Instead of “the loss moved at step 40,200”, it reads: node 1, dead, step 39,493.',
 	},
 	{
-		id: 'regulated-finance',
-		market: 'Regulated Finance',
-		breaks: 'Under SR 26-2 a model that cannot be audited component by component will not clear validation, and an unvalidated model does not reach production.',
-		cost: 'The programme',
-		costUnit: 'written off in full',
+		title: 'Read-only first',
+		body: 'The diagnostics run with corrections switched off. The full signal is emitted and nothing touches the weights, so the first evaluation modifies nothing.',
 	},
 	{
-		id: 'data-obligation',
-		market: 'Data Obligation',
-		breaks: 'A data licence terminates. The clause covers anything trained on it, and retraining from scratch is the only remedy that satisfies the clause.',
-		cost: '$100,000–$500,000',
-		costUnit: 'per deletion request',
+		title: 'One line around the training loop',
+		body: 'A context manager or callback, never a required base class. The signal exports to JSONL, a webhook, or the experiment tracker already in place.',
 	},
 	{
-		id: 'defense-safety-critical',
-		market: 'Defense & Safety-Critical',
-		breaks: 'A system modifies itself in the field and cannot account for it afterwards. That is not a finding a programme remediates.',
-		cost: 'The deployment',
-		costUnit: 'ended, not remediated',
+		title: 'The same model',
+		body: 'Same architecture, same inference cost, no change to the serving path. Training overhead for the full system is measured at 1.35× on a graph backbone and 2.16× on a CNN; the read-only path has not been separately benchmarked.',
+	},
+	{
+		title: 'On the team\'s own infrastructure',
+		body: 'Runs inside the environment the team already trains in. No hosted tier, no metering, and no telemetry leaving it.',
 	},
 ];
 
-// THE COMPARISON — the section the sale is made in. Third rewrite, and the notes matter because
-// the first two failed in opposite directions.
-//
-// V1 said "No answer exists" five times. A rhetorical device, not an analysis, and an evaluator
-// who knows SHAP and Weights & Biases exist discounts the section the moment it pretends
-// otherwise.
-//
-// V2 fixed that and broke something worse. It ran on the ink at --text-small and opacity 0.62,
-// which computes to roughly 3.1:1 against #16182B — under the 4.5:1 floor for body text. The most
-// important section on the site became the least readable one. It also drifted into the
-// vocabulary of the paper: backward pass, saliency methods, probing classifiers, local gradient
-// chain, correction tensor.
-//
-// THE READER IS NOT AN ML ENGINEER. It is the person who has to answer an auditor, sign off a
-// model, or explain a deletion request to a client. They know their own domain, not ours. So the
-// rule for this copy is: state the concept in their language, give the concrete example, stop.
-// Name a tool where naming it is the evidence — SHAP, MLflow — and go no further into mechanism
-// than the sentence needs.
+// WHAT A RUN NOBODY CAN SEE INSIDE COSTS. Every figure here is already published on the site
+// with its source (the AI Training material, now /compute), and the five sources are linked
+// beneath the table. The $15M row is OUR estimate, built from the Llama 3 interruption count,
+// and it says so in its own row. The unsourced $16,000–$24,000 recovery figure that used to
+// sit on this page is gone.
+const costs = [
+	{
+		run: 'Llama 3 405B · 16,384 H100s',
+		what: 'Unexpected interruptions in a single 54-day pre-training run, roughly one every three hours. Faulty GPUs caused 148 of them; HBM3 memory another 72.',
+		figure: '419',
+		unit: 'interruptions in 54 days',
+	},
+	{
+		run: 'The same run, priced',
+		what: 'Our estimate. At 30-minute checkpointing, each interruption at that scale repeats roughly 4,096 GPU-hours of work; across 419 interruptions that is about 1.7M GPU-hours, priced below on-demand H100 rates. The run itself completed.',
+		figure: '$15M',
+		unit: 'lost to restarts, estimated',
+	},
+	{
+		run: 'One 540B-parameter run',
+		what: 'More than twenty loss spikes, each requiring a checkpoint rewind and several hundred skipped batches. The published mitigation is to restart about 100 steps before the spike and skip 200–500 batches.',
+		figure: '20+',
+		unit: 'loss spikes, each a rewind',
+	},
+	{
+		run: 'One 65B-parameter run',
+		what: 'Thirty additional days, spent entirely on recovering from loss spikes rather than on training.',
+		figure: '129.3 MWh',
+		unit: 'of additional energy',
+	},
+];
+
+const costSources = [
+	{ name: 'Meta · Llama 3 training interruptions (Tom\'s Hardware)', url: 'https://www.tomshardware.com/tech-industry/artificial-intelligence/faulty-nvidia-h100-gpus-and-hbm3-memory-caused-half-of-the-failures-during-llama-3-training-one-failure-every-three-hours-for-metas-16384-gpu-training-cluster' },
+	{ name: 'Llama 3 interruption breakdown (Data Center Dynamics)', url: 'https://www.datacenterdynamics.com/en/news/meta-report-details-hundreds-of-gpu-and-hbm3-related-interruptions-to-llama-3-training-run/' },
+	{ name: 'ZClip · adaptive spike mitigation for LLM pre-training', url: 'https://arxiv.org/html/2504.02507' },
+	{ name: 'PaLM · loss spikes and checkpoint rewind', url: 'https://arxiv.org/pdf/2204.02311' },
+	{ name: 'Characterization of LLM development in the datacenter', url: 'https://arxiv.org/pdf/2403.07648' },
+];
+
+// THE COMPARISON. The frame is unchanged: the question, how it is answered today, and with
+// ORMAS. Rewritten 2026-12-14 for an ML team. The deletion and auditor rows became the two
+// compute questions (how much is rolled back, how long until the cause is known), and the
+// data row no longer implies the separation study has run. Every ORMAS cell is either
+// measured (with its conditions) or stated as the aim.
 const matrix = [
 	{
 		q: 'What failed, and when?',
-		industry: 'A performance chart. It moves only after the damage is done, and it cannot describe anything smaller than the whole run.',
+		industry: 'A loss curve. It moves only after the damage is done, and it cannot describe anything smaller than the whole run.',
 		ormas: 'The component, the step it happened on, and how severe it was.',
 	},
 	{
@@ -143,29 +118,29 @@ const matrix = [
 		ormas: 'A record, written at the moment of the change, by the system that made it.',
 	},
 	{
+		q: 'How much of the run is rolled back?',
+		industry: 'Everything since the last checkpoint. The cost of the remedy is set by the checkpoint interval, not by the size of the fault.',
+		ormas: 'The aim is the component that failed, from the step it failed. How far ahead of the loss curve the signal fires decides what that saves, and it is the next measurement.',
+	},
+	{
+		q: 'How long until the cause is known?',
+		industry: 'Often never. A spike that cannot be reproduced cannot be explained, and the post-mortem works from an aggregate curve.',
+		ormas: 'On CIFAR, two steps after the damage, by name. Transformer scale is not yet measured.',
+	},
+	{
 		q: 'Which data caused the damage?',
 		industry: 'Current methods cannot tell bad data apart from genuinely difficult data, so they discard both, and the difficult examples were the valuable half.',
-		ormas: 'The two are told apart, and neither is discarded.',
+		ormas: 'The record narrows the search to one component at one step. Telling bad data from hard data is a study not yet run.',
 	},
 	{
-		q: 'Can one source be removed later?',
-		industry: 'Only by retraining the model from the beginning, at six figures each time the request is made.',
-		ormas: 'What the model built from that source is a named, removable part. Remove it, and issue a certificate of what was removed.',
-	},
-	{
-		q: 'What does accountability cost to run?',
-		industry: 'A second model, trained and maintained alongside the first.',
-		ormas: 'Nothing. One model deploys, at the same size and inference cost as the model that would have shipped regardless.',
-	},
-	{
-		q: 'Will an auditor accept it?',
-		industry: 'A written account of what the team intended to do.',
-		ormas: 'Evidence of what the training actually did, signed and unalterable.',
+		q: 'What does it cost to run?',
+		industry: 'Another dashboard, or a second model trained and maintained alongside the first.',
+		ormas: 'Nothing at inference: one model, at the same size and serving cost. In training, the full system measured 1.35× on a graph backbone and 2.16× on a CNN.',
 	},
 ];
 
 // Named, and credited with what they are genuinely good at. Naming them is the evidence that this
-// is a category distinction rather than a boast — which is what 13_COPY_RULES requires.
+// is a category distinction rather than a boast.
 const alternatives = [
 	{
 		name: 'SHAP · LIME · Integrated Gradients',
@@ -180,8 +155,8 @@ const alternatives = [
 		body: 'Run a second model to get a second opinion, then use it to decide which data to throw away.',
 	},
 	{
-		name: 'Retraining from scratch',
-		body: 'The only method that genuinely removes a data source from a model. Six figures, per request, and at scale it is not done at all.',
+		name: 'Rerun from checkpoint',
+		body: 'Solves crash recovery, which is a real and different problem. It says how to resume, never what to fix, and it buys back the same compute a second time.',
 	},
 ];
 
@@ -234,30 +209,14 @@ const frontierLearning = [
 	},
 ];
 
-// Tied to published, dated obligations rather than to our own release schedule — the one urgency
-// argument on this page that does not depend on us.
-const whyNow = [
-	{
-		framework: 'EU AI Act · Article 12',
-		body: 'High-risk AI systems must keep automatic, immutable records of events across the system lifecycle. ORMAS emits that record as a physical property of training rather than as a logging layer bolted alongside it.',
-	},
-	{
-		framework: 'SR 26-2 · SS1/23',
-		body: 'The interagency guidance that replaced SR 11-7 in April 2026 keeps the disciplines that matter: model inventory, independent validation and documented change control. A model that cannot be audited component by component cannot be validated, and a model that is not validated is not deployed.',
-	},
-	{
-		framework: 'GDPR · Article 17',
-		body: 'The right to erasure is being enforced against trained models, not only against databases. Compliance vendors have already named the category they need (unlearning-ready architectures) ahead of any supply existing.',
-	},
-];
 ---
 
 <Page
-	title="Oxiedo: AI that can see inside itself, and fix what it finds"
-	description="ORMAS is a neural network architecture that names the part of itself that broke while it trains, repairs it, and keeps what it learned. Accepted for a poster at DeepMath 2026."
+	title="Oxiedo: open the black box, stop paying twice for training"
+	description="ORMAS opens the black box of neural networks so ML teams stop paying twice for training: a failed run is diagnosed by component, not rerun."
 >
-	<!-- 1. HERO. Capability-led: the headline states the thing nothing else can do, and the three
-	     figures beneath it are the evidence for that specific sentence, not general credentials. -->
+	{/* 1. HERO. The headline is kept verbatim (the founder's hook line). Beneath it, three
+	     measured figures; beside it, the compute thesis in three beats. */}
 	<section class="hero">
 		<div class="hero-inner container">
 			<div class="hero-copy">
@@ -267,19 +226,12 @@ const whyNow = [
 					<span class="hero-news-text">DeepMath 2026 · poster · the stability theory behind ORMAS</span>
 					<span class="hero-news-arrow" aria-hidden="true">→</span>
 				</a>
-				<Eyebrow>ORMAS · A NEW KIND OF NEURAL NETWORK</Eyebrow>
-				{/* 2026-09-24, second pass. "For forty years, networks learned blind" read as a riddle to
-				    anyone outside the field. This says the two things the product does in words a
-				    non-specialist parses on first read: it sees inside itself (the per-component
-				    record) and fixes what it finds (the measured self-repair). Optimistic, plain, and
-				    no priority claim. Locked data stays the payoff of the answer beneath. */}
+				<Eyebrow>ORMAS · OPENING THE BLACK BOX OF NEURAL NETWORKS</Eyebrow>
 				<h1 class="hero-headline">
 					AI that can see inside itself, and fix what it finds.
 				</h1>
-				{/* THE PROOF ROW. Fills the left column under the headline on the two-column layout,
-				    where it otherwise stood empty while the lede ran long on the right. Three
-				    measured figures, each the evidence for one verb in the headline. Hidden below
-				    1024px, where the columns stack and it would push the CTAs off the first screen. */}
+				{/* THE PROOF ROW. Three measured figures, each the evidence for one verb in the
+				    headline. Hidden below 1024px, where the columns stack. */}
 				<ul class="hero-proof">
 					<li><span class="hero-proof-figure tabular">+70.3</span><span class="hero-proof-label">points recovered after a layer was destroyed mid-training</span></li>
 					<li><span class="hero-proof-figure tabular">94.6%</span><span class="hero-proof-label">kept after learning a new task, with no replay</span></li>
@@ -287,39 +239,23 @@ const whyNow = [
 				</ul>
 			</div>
 			<div class="hero-lede">
-				{/* 2026-09-26. Was "Machines that cannot lie." / "Not about the world. About themselves." —
-				    an absolute that partners discount on sight. Replaced by the measured result it stood
-				    for: destroy part of the network mid-run, and it names the damaged parts two steps
-				    later (the archived replay on /black-box), repairs them and logs each change. */}
-				<p class="hero-subhead">Break it mid-training. It tells you what broke.</p>
-				{/* THE SAME WORDS, IN THE THREE BEATS THEY ALREADY HAVE.
-				    This was one paragraph of five sentences set at a single size and opacity, and
-				    the copy underneath it is not one thing: it is a disambiguation of the four
-				    words above, then the problem, then the answer. Run together they read as a
-				    wall, the pivot at "ORMAS makes" is invisible, and the most important sentence
-				    on the page is the fourth line of a grey block.
-
-				    Nothing here is rewritten. The beats are separated and given a hierarchy —
-				    brightest at the qualifier, recessive through the problem, lifted again by a
-				    rule at the answer — so the eye lands on the claim rather than having to find
-				    it. */}
+				<p class="hero-subhead">Break it mid-training. It names what broke.</p>
+				{/* THE THREE BEATS: the qualifier, the problem (a run breaks where nobody can see,
+				    so the remedy is a rerun), and the answer (the component is named, at the step).
+				    The saving is stated as what the work is for, never as a result. */}
 				<p class="hero-qualifier">Two steps later, by name. Then it repairs itself.</p>
 				<p class="hero-problem">
-					The labs building the most powerful networks on earth say they cannot see inside them, or
-					teach them to learn without forgetting.
+					A training run breaks where nobody can see it. The loss curve moves only after the
+					damage is done and cannot name the part that failed, so the remedy is a rerun from the
+					last checkpoint, and the same compute is paid for twice.
 				</p>
 				<p class="hero-answer">
-					<strong>ORMAS</strong> makes a network record every change it makes to itself, as it
-					happens: it names the part that broke, repairs it, and keeps what it learned. That record
-					unlocks the world's most valuable data.
+					<strong>ORMAS</strong> opens the black box. Every component of the network reports
+					its own health as it trains, so a failure is named by component, at the step it
+					happened. We are building it so ML teams stop paying twice for the same training.
 				</p>
 				<div class="hero-cta-row">
 					<Button variant="primary" href="/contact">Pre-book ORMAS</Button>
-					{/* 2026-09-24. Was "See the technology". /black-box is the live instrument — an archived
-					    run replayed, with a narrated tour on desktop — and it is the strongest thing on
-					    the site, so the hero's second door goes there. The label names what the replay shows — a
-					    network destroyed mid-run that names the damage and recovers — and is sized to keep
-					    both buttons on one row at every width from 390px up. */}
 					<Button variant="secondary" href="/black-box">Watch it heal itself</Button>
 				</div>
 				{/* The same announcement, placed under the buttons on narrow screens so it never pushes
@@ -332,133 +268,147 @@ const whyNow = [
 			</div>
 		</div>
 
-		{/* Full width, beneath the copy. It was a 1200x560 strip pinned beside a headline column,
-		    which is why it read small no matter what the copy did — at roughly 45% of the
-		    container there was never room for the labels. */}
 		<div class="hero-art container">
 			<HeroVisual />
 		</div>
 
-		{/* The trust strip. This was three research figures and a "All figures: CIFAR-10 /
-		    CIFAR-100" line — a results table from a paper, in the first viewport of a commercial
-		    site. With no customer logos to show, the five markets do the job a logo bar does:
-		    they say this is a product with buyers rather than a study with results. The evidence
-		    numbers moved down into the evidence section, which is what that section is for. */}
+		{/* THE TRUST STRIP. It was five sector links. Since 2026-12-14 it states where the
+		    research stands in one line: what is measured, and what is measured next. With no
+		    logos to show, the honest boundary is the strongest thing to put here. */}
 		<div class="hero-trust">
 			<div class="hero-trust-inner container">
-				<p class="hero-trust-label">Five sectors where the data is locked and worth the most</p>
+				<p class="hero-trust-label">Where the research stands</p>
 				<ul class="hero-trust-list">
-					{sectors.map((s) => (
-						<li><a href={`/sectors/${s.id}`}>{s.name}</a></li>
-					))}
+					<li><a href="/black-box">Measured · a destroyed component named two steps later, on CIFAR</a></li>
+					<li><a href="/technology">Next · lead time over the loss curve</a></li>
+					<li><a href="/technology">Then · transformer scale</a></li>
 				</ul>
 			</div>
 		</div>
 	</section>
 
-	<!-- 2. THE PROBLEM. New section. The page previously went from the headline straight into a
-	     mechanism explanation, which asks a visitor to care about an answer before a question has
-	     been put to them. Three failures, each with the cost already being paid for it. -->
+	{/* 2. WHAT AN ML TEAM GETS. Replaces THE PRODUCT and the seven-feature table. Six
+	     properties, each already stated elsewhere on the site, none of them a feature name. */}
 	<section class="section container reveal">
-		<Eyebrow>THE PRODUCT</Eyebrow>
-		<h2 class="section-title">ORMAS is one product, and its job is to make data usable that cannot be used today.</h2>
+		<Eyebrow>WHAT AN ML TEAM GETS</Eyebrow>
+		<h2 class="section-title">A training run that names the part that broke, at the step it broke.</h2>
 		<p class="section-lede">
-			Training procedure is unaffected. Data, objective and resulting model are unchanged. What
-			changes is the account that exists alongside the model. What the model took from each source
-			is held as a named part that can be watched, repaired, audited, traced back to the data that
-			produced it, and removed on instruction. That account is the condition on which data a
-			custodian will not release today becomes data they can release.
+			Data, objective, training procedure and resulting model are unchanged. What changes is that
+			each component of the network can account for itself while the run is still recoverable.
+			The aim is direct: roll back the component that failed rather than the whole run, so the
+			same compute is not bought twice. How much that saves depends on how far ahead of the loss
+			curve the signal fires, and that is the next measurement.
 		</p>
 
 		<div class="deliverables">
 			<p class="block-label">What is delivered</p>
 			<div class="deliverables-grid">
-				<div class="deliverable">
-					<p class="deliverable-n tabular">01</p>
-					<h3>The model</h3>
-					<p>
-						Deploys exactly as it would have done. Same architecture, same inference cost, no
-						change to the serving path.
-					</p>
-				</div>
-				<div class="deliverable">
-					<p class="deliverable-n tabular">02</p>
-					<h3>The named parts</h3>
-					<p>
-						What the model learned from each source, held as a discrete addressable object, bound
-						to the record of the data that justified it, and removable.
-					</p>
-				</div>
-				<div class="deliverable">
-					<p class="deliverable-n tabular">03</p>
-					<h3>The record</h3>
-					<p>
-						Every change training made: which component, at which step, under which diagnosis, by
-						how much, and inside what declared limit. Signed, and diffable against the last
-						approved version.
-					</p>
-				</div>
-			</div>
-		</div>
-
-		<div class="ftable">
-			{/* A mono label, not a second headline. This block previously opened with an h3
-			    reading "Seven features. One licence." — a second title competing with the section's
-			    own, saying less than it, and breaking the symmetry with "What is delivered" above.
-			    Both blocks are labelled the same way now; the section has one headline. */}
-			<p class="block-label">The seven features</p>
-			<p class="ftable-note">
-				ORMAS is one product. The seven below are its features, not seven separate products. Each
-				is the same architecture asked to do a different job with data, and each is named after
-				the job rather than the mechanism, because the person who buys it owns the data problem
-				and not the mathematics underneath it. They are ordered by what each one asks of the
-				licensee. The first needs a file and never touches the model. The last needs a limit
-				agreed with a reviewer in advance. <strong>Other combinations exist. These are the seven
-				worth naming.</strong>
-			</p>
-
-			<div class="ftable-head">
-				<span>The feature</span>
-				<span>What it does</span>
-				<span>What it requires</span>
-			</div>
-
-			{features.map((f, i) => (
-				<div class="ftable-row">
-					<div class="ftable-id">
-						<p class="ftable-index tabular">{String(i + 1).padStart(2, '0')}</p>
-						<a class="ftable-name" href={`/product/${f.id}`}>{f.name}</a>
-						<p class="ftable-q">{f.question}</p>
-						<p class="ftable-markets">{marketsFor(f.id)}</p>
+				{gets.map((g, i) => (
+					<div class="deliverable">
+						<p class="deliverable-n tabular">{String(i + 1).padStart(2, '0')}</p>
+						<h3>{g.title}</h3>
+						<p>{g.body}</p>
 					</div>
-					<div class="ftable-does">
-						<p>{f.summary}</p>
-						<ul class="ftable-caps">
-							{f.capabilities.map((c) => <li>{c}</li>)}
-						</ul>
-					</div>
-					<p class="ftable-asks">{f.requires}</p>
-				</div>
-			))}
+				))}
+			</div>
 		</div>
 
 		<p class="product-closer">
-			ORMAS is licensed as a single architecture, deployed on customer infrastructure. Scope is
-			agreed per institution and written into the contract. One integration, one contract, and
-			nothing priced per feature.
+			One architecture, evaluated first in read-only mode on the team's own infrastructure. Terms
+			are agreed per organisation.
 		</p>
 
-		<Button variant="secondary" href="/product">See the product in full</Button>
+		<Button variant="secondary" href="/technology">Read the technology</Button>
 	</section>
 
-	<!-- 2b. THE REPLAY. Moved here 2026-09-18, from its first position after the evidence ladder.
+	{/* 3. WHAT A RUN NOBODY CAN SEE INSIDE COSTS. Replaces the five-sector ledger. Sourced
+	     compute figures only, with the sources linked, then the 60-percent vignette that turns
+	     the figures into one run. */}
+	<section class="band band--surface section reveal">
+		<div class="container">
+			<Eyebrow>WHAT IT COSTS</Eyebrow>
+			<h2 class="section-title">What a run nobody can see inside costs.</h2>
+			<p class="section-lede">
+				A training run is the most expensive thing most AI organisations own, and it is supervised
+				by the one instrument that cannot see inside it. When something goes wrong, the loss curve,
+				the gradient-norm chart and the checkpoint all report the same thing at the same time:
+				something went wrong. None of them names which part, or when it started. These are the
+				figures the field already publishes about itself.
+			</p>
+
+			<div class="ledger">
+				<div class="ledger-head">
+					<span>The run</span>
+					<span>What happened</span>
+					<span class="ledger-head-cost">The figure</span>
+				</div>
+				{costs.map((row) => (
+					<div class="ledger-row">
+						<p class="ledger-run">{row.run}</p>
+						<span class="ledger-breaks">{row.what}</span>
+						<span class="ledger-cost">
+							<span class="ledger-cost-figure tabular">{row.figure}</span>
+							<span class="ledger-cost-unit">{row.unit}</span>
+						</span>
+					</div>
+				))}
+			</div>
+
+			<p class="home-sources">
+				Sources:{' '}
+				{costSources.map((src, i) => (
+					<>
+						<a href={src.url} rel="noopener noreferrer" target="_blank">{src.name}</a>{i < costSources.length - 1 ? '; ' : '.'}
+					</>
+				))}
+			</p>
+
+			<p class="problem-closer">
+				Every figure above has the same cause. The instrument reports the symptom, after the fact,
+				at the level of the whole run, so recovery discards work that was never damaged.
+			</p>
+
+			<div class="scenario home-scenario">
+				<div class="scenario-col">
+					<p class="scenario-label">A frontier run fails at 60 percent · current practice</p>
+					<p class="scenario-body">
+						The loss curve reports degradation around step 40,000. It cannot identify the component
+						responsible, because no such quantity was ever computed. The run therefore restarts
+						from the last clean checkpoint without a diagnosis, and the same compute is purchased
+						twice. At frontier scale that is thousands of GPU-hours spent returning to a position
+						already held.
+					</p>
+				</div>
+				<div class="scenario-col scenario-col--after">
+					<p class="scenario-label">The same run, trained under ORMAS</p>
+					<p class="scenario-body">
+						The network reports the component, the step at which it failed, the magnitude of the
+						change, and the declared bound it remained inside. No second system estimates this
+						after the fact. It is a quantity the network computed about itself during training,
+						and reading it back carries no additional cost.
+					</p>
+				</div>
+			</div>
+			<p class="scenario-note">
+				The aim is the step after that: roll back the component that failed rather than the whole
+				run. How far ahead of the loss curve the signal fires decides how much compute that saves,
+				and it is the next measurement we run.
+			</p>
+
+			<div class="hero-cta-row">
+				<Button variant="secondary" href="/compute">Read where training compute goes</Button>
+			</div>
+		</div>
+	</section>
+
+	{/* 4. THE REPLAY. Moved here 2026-09-18, from its first position after the evidence ladder.
 	     Down there it was a footnote to a figure that had already been stated. Directly after the
 	     product introduction it does the work the prose cannot: the section above claims the model
 	     arrives with an account of itself, and a reader has no picture of what that means until
-	     they watch one being written. Claim, then demonstration, then the measured results. -->
+	     they watch one being written. Claim, then demonstration, then the measured results. */}
 	<section class="section container reveal">
 		<Eyebrow>SEE IT</Eyebrow>
-		<h2 class="section-title">What that account looks like while it is being written.</h2>
+		<h2 class="section-title">What that record looks like while it is being written.</h2>
 		<p class="section-lede">
 			Two networks of identical shape, trained on the same data with the same objective. At
 			epoch 101 two convolutional stages are destroyed in both. One sits at chance level for the
@@ -477,11 +427,11 @@ const whyNow = [
 	</section>
 
 
-	<!-- 2c. THE FRONTIER. Added 2026-09-24. The field's leaders name two problems as unsolved:
+	{/* 5. THE FRONTIER. Added 2026-09-24. The field's leaders name two problems as unsolved:
 	     nobody can see inside a trained network, and no network keeps learning without erasing
 	     what it knew. Their words, verbatim, then the measured baseline ORMAS has against each,
 	     then the evidence in full directly beneath. Quotes and sources live in `frontierSeeing` /
-	     `frontierLearning` at the top of this file. -->
+	     `frontierLearning` at the top of this file. */}
 	<section class="section container reveal frontier">
 		<Eyebrow>THE FRONTIER</Eyebrow>
 		<h2 class="section-title">The field names two problems as unsolved. ORMAS has measured baselines against both.</h2>
@@ -544,11 +494,7 @@ const whyNow = [
 			</div>
 		</div>
 	</section>
-	<!-- 8. CLOSING. One ask, for one audience. The investor card that used to sit here at equal
-	     weight is gone — /invest is in the nav and in the footer. The citation strip that used to
-	     close the dark band is gone too: it restated the 383 experiments and the adverse result
-	     thirty lines after the qualifier below already said both, and a duplicate figure at the
-	     bottom of a page reads as padding rather than as evidence. -->
+	{/* 6. THE EVIDENCE, with the honest boundary beside it. */}
 	<section class="section container reveal">
 		<div class="evidence-split">
 			<div class="evidence-split-intro">
@@ -609,6 +555,32 @@ const whyNow = [
 			</div>
 		</div>
 
+		{/* THE HONEST BOUNDARY, added 2026-12-14. The page now leads with compute, and the
+		    compute saving is NOT measured. What is measured is that a destroyed component is
+		    named two steps after the damage, on CIFAR. How far ahead of the loss curve the
+		    signal fires decides how much compute is saved, and it is the next measurement.
+		    Stated here, beside the evidence, so the page never lets the thesis outrun it. */}
+		<div class="home-boundary">
+			<p class="block-label">Where the research stands</p>
+			<div class="catsplit">
+				<div class="catsplit-row">
+					<p class="catsplit-k">Measured today</p>
+					<p class="catsplit-v">
+						A destroyed component named two steps after the damage, and the run recovered
+						rather than restarted. Every result so far is on CIFAR-10 and CIFAR-100.
+					</p>
+				</div>
+				<div class="catsplit-row">
+					<p class="catsplit-k">Not yet measured</p>
+					<p class="catsplit-v">
+						Lead time: how far ahead of the loss curve the signal fires, which is what decides
+						how much compute a team saves. And transformer scale, with the prediction written
+						down before the run.
+					</p>
+				</div>
+			</div>
+		</div>
+
 		<p class="evidence-qualifier">
 			Its stability analysis is accepted for a poster at <a href="/technology#deepmath">DeepMath 2026</a>.
 			383 controlled experiments across four architecture families, designed, built and run by
@@ -618,11 +590,11 @@ const whyNow = [
 		</p>
 	</section>
 
-	<!-- 5a. THE TALK. Added 2026-11-14, moved here the same day at the founder's request: next to
+	{/* 7. THE TALK. Added 2026-11-14, moved here the same day at the founder's request: next to
 	     the evidence, as the outside half of it. The results above are ours; this is the theory
 	     behind them, presented to the Cohere Labs Open Science Community (ML Math series) and
 	     accepted at DeepMath 2026. Click-to-play, so the page loads no YouTube code until someone
-	     presses play (components/TalkVideo.astro). -->
+	     presses play (components/TalkVideo.astro). */}
 	<section class="section container reveal">
 		<div class="home-talk">
 			<div class="home-talk-copy">
@@ -643,99 +615,15 @@ const whyNow = [
 		</div>
 	</section>
 
-	<!-- 5. THE EVIDENCE. It was three prose cards that RE-ARGUED the comparison two sections above
-	     — "failures get a name and a time" is matrix row 1, "every correction is on the record" is
-	     matrix row 6 — followed by a separate strip of three figures. Two blocks, both partly
-	     redundant, neither carrying a measured result the comparison had not already claimed.
-	
-	     It now carries three measured results, each led by its own number, and the separate figure
-	     strip is gone into them. The comparison argues; this proves. -->
-	<section class="section container reveal">
-		<div class="scenario">
-			<div class="scenario-col">
-				<p class="scenario-label">A frontier run fails at 60 percent · current practice</p>
-				<p class="scenario-body">
-					The loss curve reports degradation around step 40,000. It cannot identify the component
-					responsible, because no such quantity was ever computed. The run therefore restarts
-					from the last clean checkpoint without a diagnosis, and the same compute is purchased
-					twice. At frontier scale that is thousands of GPU-hours spent returning to a position
-					already held.
-				</p>
-			</div>
-			<div class="scenario-col scenario-col--after">
-				<p class="scenario-label">The same run, trained under ORMAS</p>
-				<p class="scenario-body">
-					The network reports the component, the step at which it failed, the magnitude of the
-					change, and the declared bound it remained inside. No second system estimates this
-					after the fact. It is a quantity the network computed about itself during training,
-					and reading it back carries no additional cost.
-				</p>
-			</div>
-		</div>
-		<p class="scenario-note">
-			The same record answers the auditor asking which data shaped a decision and the supervisor
-			asking what changed between two approved versions. It is also what a data owner reads before
-			deciding whether their data may be trained on at all.
-		</p>
-	</section>
-
-	<section class="band band--surface section reveal">
-		<div class="container">
-			<Eyebrow>WHAT LOCKED DATA COSTS</Eyebrow>
-			<h2 class="section-title">Data is the asset. The bill arrives because nothing can account for what a model did with it.</h2>
-			<p class="section-lede">
-				Every error signal in a neural network touches every parameter at once. That property is
-				the source of a network's capability, and it is also why <em>which part of this model came
-				from that data?</em> has no available answer. Data enters the model and the trail ends
-				there. Below is what that costs, sector by sector, in the currency each one actually
-				pays.
-			</p>
-
-			<div class="ledger">
-				<div class="ledger-head">
-					<span>Market</span>
-					<span>Where it breaks</span>
-					<span class="ledger-head-cost">What it costs</span>
-				</div>
-				{/* The ROW is not a link, deliberately. It was, and two things were wrong with that:
-				    a whole-row target with no affordance navigates a reader who did not know they
-				    had clicked anything, and it leaks the funnel — this is the second section on
-				    the page, and a click here loses the reader before the product, the evidence
-				    and the offer. The markets section further down is where routing belongs, and
-				    it has real buttons. The market name stays a link, because a word styled as a
-				    link is an affordance nobody has to guess at. */}
-				{ledger.map((row) => (
-					<div class="ledger-row">
-						<a class="ledger-market" href={`/sectors/${row.id}`}>{row.market}</a>
-						<span class="ledger-breaks">{row.breaks}</span>
-						<span class="ledger-cost">
-							<span class="ledger-cost-figure tabular">{row.cost}</span>
-							<span class="ledger-cost-unit">{row.costUnit}</span>
-						</span>
-					</div>
-				))}
-			</div>
-
-			<p class="problem-closer">
-				Every figure above has the same cause. Data goes into a model and stops being something
-				anyone can point at. ORMAS keeps it addressable from the first step to the last, and the
-				bill stops arriving.
-			</p>
-		</div>
-	</section>
-
-	<!-- 3. THE COMPARISON. Back on the light ground: on the ink this ran at roughly 3.1:1 and the
-	     most important section on the site was the least readable one. The six capabilities that
-	     used to close this section have moved to THE PRODUCT, where they belong — this section is
-	     the comparison and nothing else. -->
+	{/* 8. THE COMPARISON. The frame is unchanged; the rows are an ML team's questions. */}
 	<section class="section container reveal proof">
 		<Eyebrow>THE COMPARISON</Eyebrow>
 		<h2 class="section-title">Every comparable method reconstructs what happened after the fact. ORMAS records it as it occurs.</h2>
 		<p class="section-lede">
-			Ask a finished model what it learned from a particular source of data and every tool
-			available today works the same way. It examines the finished system and produces its best
-			estimate of what must have occurred. The estimate is frequently a good one. It is also
-			unverifiable, and an estimate is not something a data owner accepts or a regulator files.
+			Ask why a run failed and every tool available today works the same way. It examines the
+			aggregate after the damage is done and produces its best estimate of what must have
+			occurred. The estimate is frequently a good one. It is also unverifiable, and it arrives
+			after the compute has been spent.
 		</p>
 		<p class="proof-statement">
 			What follows is a different class of answer altogether, written while the work is happening,
@@ -744,7 +632,7 @@ const whyNow = [
 
 		<div class="matrix" role="table" aria-label="How the question is answered today, compared with ORMAS">
 			<div class="matrix-head" role="row">
-				<span role="columnheader">The question the market is asking</span>
+				<span role="columnheader">The question an ML team is asking</span>
 				<span role="columnheader">How it is answered today</span>
 				<span role="columnheader" class="matrix-head--lit">With ORMAS</span>
 			</div>
@@ -775,168 +663,46 @@ const whyNow = [
 		</p>
 	</section>
 
-	<!-- 3b. THE CATEGORY. New band, 2026-09-21. The section above settles the technical question
-	     and stops there, which leaves the commercial one unanswered on this page: a reader who
-	     accepts that the record is a different kind of object still has to work out which budget
-	     it comes out of and who else is bidding for that budget. The frame existed only on
-	     /invest, which the buyer this page is written for does not read.
-
-	     IT IS A DIVISION, NOT AN INVENTION, and that distinction is the whole argument. A new
-	     category asks an institution to create a line item, which is the slowest purchase there
-	     is in a regulated firm. This splits a line item that is already funded, on a test — was
-	     the record written during training or after it — short enough that an evaluation form can
-	     carry it verbatim.
-
-	     THE FIVE VENDORS ARE NAMED, for the reason given over `alternatives` above: naming them
-	     and crediting what they are good at is the evidence that this is a category distinction
-	     rather than a boast. They are named on /invest already, as complements rather than
-	     casualties, and that reading is repeated here unchanged.
-
-	     NO MARKET-SIZE FIGURE. One exists and it is published on /invest with its source. It does
-	     not belong here — TAM is the wrong lens on a buyer's page, for the reason set out in the
-	     cost-table note at the top of this file, and a buyer reading how large their own problem
-	     is in aggregate learns nothing they can act on.
-
-	     A KEY/VALUE LIST, not a fourth two-column panel: the page already carries .scenario and
-	     .matrix, and a third before/after device would read as the same argument made a third
-	     time. The claim here is not that the two sides differ — the section above proved that —
-	     it is what the difference does to a budget, an evaluation and a supplier list. -->
+	{/* 9. BEYOND COMPUTE. Replaces FIVE MARKETS · ONE PRODUCT. THE CATEGORY and WHY NOW moved to
+	     /manifesto with the rest of the wider picture. Compute is the lead; this is the horizon. */}
 	<section class="band band--surface section reveal">
 		<div class="container">
-			<Eyebrow>THE CATEGORY</Eyebrow>
-			<h2 class="section-title">This market splits on one question: when was the record written?</h2>
+			<Eyebrow>BEYOND COMPUTE</Eyebrow>
+			<h2 class="section-title">Transparency is the advantage no other approach has. Compute is the first place it pays.</h2>
 			<p class="section-lede">
-				The distinction above is not only a technical one. It divides a market that is already
-				funded. AI model-risk management is bought today from ModelOp, Credo AI, Fiddler AI,
-				Arthur AI and Robust Intelligence, and all five sit on the near side of the line: they
-				begin work after the run has finished, on a model that has already made up its mind. They
-				do that job well, and they are complements rather than casualties — none of them claims
-				to account for what training did to the model, and none was built to be present while it
-				happened. ORMAS is the other side of the line.
+				A network that can account for what it did to itself is useful beyond the training bill.
+				The same record is what would let institutions holding locked data (hospitals, banks, the
+				owners of licensed corpora) allow a model to train on it, because they could see what the
+				model took from it. That is the longer horizon, and none of it is what is being measured
+				today.
 			</p>
-			<div class="catsplit">
-				<div class="catsplit-row">
-					<p class="catsplit-k">The budget</p>
-					<p class="catsplit-v">
-						Already allocated. Nothing here asks an institution to open a new line. It changes
-						what the existing one is able to buy.
-					</p>
-				</div>
-				<div class="catsplit-row">
-					<p class="catsplit-k">The question</p>
-					<p class="catsplit-v">
-						An evaluation that asked which tool explains a finished model best now has a prior
-						question to settle: whether a record of the training itself can be produced at all.
-					</p>
-				</div>
-				<div class="catsplit-row">
-					<p class="catsplit-k">The answer</p>
-					<p class="catsplit-v">
-						A method that starts after the run has ended cannot produce that record, however well
-						it is built. It is a property of when the work happens, not a verdict on how well it
-						is done.
-					</p>
-				</div>
+			<div class="hero-cta-row">
+				<Button variant="secondary" href="/manifesto">Read the manifesto</Button>
 			</div>
 		</div>
 	</section>
 
-	<!-- 4. THE PRODUCT — the introduction to what is being sold, and the informational spine of the
-	     page. It was a catalogue: a name, a question and three capability tags per feature, which
-	     tells a buyer nothing about what they receive or where to begin.
-	
-	     Two things from the corpus it was missing entirely:
-	       · the deliverable is THREE OBJECTS, not a model (`08 §5`) — a buyer who thinks they are
-	         buying a model prices it against a model
-	       · the ladder is ordered BY HOW HARD IT IS TO SAY YES (`04 §1`), which is the single most
-	         useful thing you can tell someone deciding where to start
-	
-	     The six-cell capability grid is gone. Six abstract verbs at full size told an industry
-	     reader nothing; the tags on each row carry the same information where it means something. -->
-	<section class="section container reveal">
-		<Eyebrow>FIVE MARKETS · ONE PRODUCT</Eyebrow>
-		<h2 class="section-title">Every sector that holds data has this problem. These five are where solving it is worth the most.</h2>
-		<p class="section-lede">
-			Data is the common thread. A hospital calls it the site, a bank calls it the region, a
-			biotech calls it the batch, an AI lab calls it the corpus, and a data controller calls it
-			the licensed source. Underneath, the question is identical in all five. What did the model
-			take from this, and can that be proven? These are not five products and not five solutions.
-			They are the five sectors where the answer is worth the most money today. Every other sector
-			that holds data is reached by the same licence.
-		</p>
-		<div class="sector-rows">
-			{sectors.map((sector) => {
-				const lead = features.find((f) => f.id === sector.primaryFeature);
-				return (
-					<div class="sector-row">
-						<div class="sector-row-tile">
-							<SectorGraphic id={sector.id} caption={false} />
-						</div>
-						<div class="sector-row-body">
-							<div class="sector-row-heading">
-								<h3>{sector.name}</h3>
-								<span class="sector-row-pill">{sector.axis}</span>
-							</div>
-							<p class="sector-row-question">{sector.question}</p>
-							<p class="sector-row-hook">{sector.changes}</p>
-							<div class="sector-row-footer">
-								<p class="sector-row-stat">
-									Answered by <strong>{lead ? lead.name : ''}</strong> · {sector.features.length} of 7 features in scope
-								</p>
-								<Button variant="secondary" size="small" href={`/sectors/${sector.id}`}>Read the market</Button>
-							</div>
-						</div>
-					</div>
-				);
-			})}
-		</div>
-		<Button variant="tertiary" href="/sectors">See all five markets</Button>
-	</section>
-
-	<!-- 7. WHY NOW. New section. Every other urgency argument on this site is about our own
-	     schedule, which is not the buyer's problem. These three are dated, published, and enforced
-	     by somebody else. -->
-	<section class="section container reveal">
-		<Eyebrow>WHY NOW</Eyebrow>
-		<h2 class="section-title">Accounting for what a model did with its training data is becoming statutory, with dates attached.</h2>
-		<p class="section-lede">
-			Three separate regimes now require of a trained model something standard architectures cannot
-			produce. Each one asks for evidence of what the model did with its data, attributable to a
-			named part. The institutions able to generate that record set the format the rest of the
-			market gets measured against, and they are the ones data custodians will release to first.
-		</p>
-		<div class="whynow-grid">
-			{whyNow.map((w) => (
-				<article class="whynow-item">
-					<p class="whynow-framework">{w.framework}</p>
-					<p class="whynow-body">{w.body}</p>
-				</article>
-			))}
-		</div>
-	</section>
-
-	<!-- 6. MARKETS. Reads from data/sectors.ts and frames each market by the question it asks and
-	     the feature that answers it. -->
+	{/* 10. PRE-BOOKING. One ask, for ML teams. No scarcity, no countdown, no claim of partners. */}
 	<section class="band band--dark closing reveal">
 		<div class="section container">
 			<article class="closing-card closing-card--lead closing-card--solo">
 				<Eyebrow>PRE-BOOKING</Eyebrow>
-				<h2>Pre-booking is the window in which the product is still shaped around the first deployments.</h2>
+				<h2>Pre-booking is the window in which the evaluation is still shaped around the teams that ask first.</h2>
 
 				<p>
-					There is no price list. The figure is agreed per institution and written into the
-					contract, and pre-booking fixes those terms ahead of general availability. There is no
-					limit on how many are accepted and no countdown attached to it. The reason to move
-					early is that the requirements are still open, not that the slots are scarce.
+					An evaluation starts read-only, on the team's own infrastructure: the full signal is
+					emitted and nothing touches the weights. There is no price list. Terms are agreed per
+					organisation and written into the contract. There is no limit on how many are accepted
+					and no countdown attached to it. The reason to move early is that the requirements are
+					still open, not that places are scarce.
 				</p>
 
 				<p class="closing-card-terms">
-					Early partners get flat-rate, enterprise-wide terms, their own compliance workflow built
-					into the baseline architecture, and direct engineering access rather than an account
-					manager.
+					Useful to bring: what is being trained, on what hardware, and what a failed run costs
+					today.
 				</p>
 
-				<Button variant="primary" href="/contact?intent=pre-book#pre-book">Pre-book a deployment</Button>
+				<Button variant="primary" href="/contact?intent=pre-book#pre-book">Pre-book an evaluation</Button>
 			</article>
 		</div>
 	</section>

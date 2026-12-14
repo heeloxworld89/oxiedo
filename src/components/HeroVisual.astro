@@ -1,325 +1,51 @@
 ---
-// THE HERO SYSTEM — rewritten 2026-09-07. Replaces a three-panel strip (network · record ·
-// markets) that diagrammed the SITE'S SECTIONS rather than the product, on a 1200x560 artboard
-// too short to sit beside anything.
+// THE HERO FIGURE — the question a training team cannot answer today, then a board of
+// pinned notes either side of the opened node (HeroModel): what a run nobody can see inside
+// costs on the left, what changes on the right, paired row for row.
 //
-// WHAT IT ARGUES, in one frame:
+// REWRITTEN 2026-12-14 for the compute focus. The "Five sectors. One question…" list and
+// the four mixed cost figures (two compute, one EU AI Act ceiling, one medical-approval
+// share) are gone. Every figure on the left is now a compute figure already sourced on the
+// site (the AI Training material, now /compute): the Llama 3 405B interruption count, our
+// own restart-cost estimate built from it (labelled as an estimate), the PaLM 540B loss
+// spikes and the 65B energy figure.
 //
-//   LEFT      A standard network, ghosted. Same node count, no structure you can address. A "?"
-//             where a name would be. This is the industry today: not opaque, UNNAMEABLE.
+// THE RIGHT-HAND COLUMN CLAIMS NO SAVING. Nothing measured yet says how much compute a
+// per-component signal saves; that depends on how far ahead of the loss curve it fires,
+// which is the next measurement. So the right column states the aim and the way an
+// evaluation starts, and the one measured fact (a component named two steps after the
+// damage) lives in the hero copy and the evidence section with its conditions.
 //
-//   RIGHT     ORMAS as concentric rings, built outward from the one architectural decision:
-//               core    the bounded 4-operation chain — the primitive
-//               ring 1  the six capabilities the primitive makes possible
-//               ring 2  the seven use cases, each a combination of those capabilities
-//               ring 3  the five markets, each entering through one lead feature
-//
-// THE CONNECTORS ARE REAL DATA, not decoration. Every chord from a feature to a capability is a
-// row of the capability matrix (Commercial Plan `03 §3`), read straight out of data/features.ts.
-// Every market line runs to that market's own primaryFeature in data/sectors.ts. Add a feature
-// or change a capability in the data and this diagram redraws itself correctly — it cannot go
-// out of step with the pages, because it is drawn from the same source they are.
-//
-// That is also the argument the picture is making: the web in the middle IS the reason seven
-// features are one product. You can see them sharing capabilities.
-//
-// MOTION. One build-outward pass of ~3.2s — core, capabilities, matrix, features, markets — then
-// it rests on a complete, still-legible diagram. Not a loop: ui_ux/00 §3 forbids looping
-// decoration, and once the diagram has explained itself there is nothing left to animate.
-//
-// NO JS, NO EXTERNAL ASSETS. Pure CSS keyframes with staggered delays and fill-mode: forwards,
-// so it renders identically with JavaScript disabled (Law 3). prefers-reduced-motion jumps
-// straight to the final state. Every colour is a token.
-import { features } from '../data/features';
-import { sectors } from '../data/sectors';
+// The data/features.ts and data/sectors.ts imports, and the radial-diagram geometry that
+// was computed here but no longer rendered, went with the rewrite.
 import HeroModel from './HeroModel.astro';
 
-// THREE COLUMNS, 2026-09-09. The artboard was 1400x900 with the ghost squeezed into a narrow left
-// strip and the ring taking everything else, so the figure had no room either side and the page
-// capped it at .container width on top of that. It is now 1760 wide and genuinely three-column:
-// what today costs on the LEFT, the system in the CENTRE, what replaces it on the RIGHT. The two
-// side columns are the argument; the ring is the evidence for it.
-const W = 820;
-const H = 820;
-
-// The radial system sits right of the ghost; these were chosen so the outermost market pills
-// clear the divider on the left and the artboard edge on the right.
-const CX = 410;
-const CY = 410;
-
-const R_CORE = 76;
-const R_CAPS = 130;
-const R_FEAT = 212;
-const R_MKT = 300;
-
-
-const CHIP_W = 152;
-const CHIP_H = 34;
-// 192 rather than 178: "Defense & Safety-Critical" is 25 characters, which at 11px JetBrains
-// Mono is ~165px and left only 6px of padding a side. Widening keeps the label whole rather than
-// shortening a name the rest of the site spells out in full.
-const PILL_W = 192;
-const PILL_H = 30;
-
-/* ── THE RINGS ARE TILTED PLANES, AND THEY ARE STACKED ───────────────────────────
-   Flat concentric circles say "these things are arranged around that thing". Tilting
-   the plane and lifting each ring says what the diagram actually argues: the
-   primitive is the apex and everything else is built outward AND downward from it.
-   Same data, same chords, one more true statement.
-
-   THE PROJECTION IS BAKED AT BUILD TIME, not applied in the browser. This component's
-   own rules are "renders identically with JavaScript disabled (Law 3)" and no looping
-   decoration, and both survive: the geometry arrives already three-dimensional in the
-   markup, the existing one-pass build animation is untouched, and nothing rotates on
-   a timer. The only motion added is a tilt that answers the pointer, which is a
-   response rather than an animation — at rest the figure is still.
-
-   ORTHOGRAPHIC, not perspective. A perspective divide turns the ring guides into
-   shapes SVG has no primitive for, and they would have to become paths that no longer
-   match the projected chip positions exactly. Under an orthographic tilt a circle is
-   exactly an ellipse, so the guides stay <ellipse> and every point on them lands where
-   the geometry says it does. Depth is carried by scale and opacity instead, which is
-   what the eye reads first anyway.
-
-   x is untouched by the tilt, so the horizontal extent — the one dimension with no
-   room left, with 192px pills reaching 396 of the 410 half-width — cannot change. */
-const TILT = 46 * (Math.PI / 180);
-const CT = Math.cos(TILT);
-const ST = Math.sin(TILT);
-
-/** Height of each ring above the base plane. The core is the apex. */
-const Z_MKT = 0;
-const Z_FEAT = 20;
-const Z_CAPS = 44;
-const Z_CORE = 70;
-
-/** A point on a ring plane, projected. `dep` runs -1 (far) to +1 (near). */
-const at = (r: number, a: number, z: number) => {
-	const fx = r * Math.cos(a);
-	const fy = r * Math.sin(a);
-	return {
-		x: CX + fx,
-		y: CY + fy * CT - z * ST,
-		a,
-		dep: r === 0 ? 0 : fy / r,
-	};
-};
-
-// Angles run clockwise from the top, so the first item in each ring reads at 12 o'clock
-// — which after the tilt is also the far side, so the ring opens towards the reader.
-const pos = (r: number, i: number, n: number, z: number) =>
-	at(r, ((i / n) * 360 - 90) * (Math.PI / 180), z);
-
-/** Nearer reads slightly larger and slightly brighter. Both kept gentle: this is a
- *  depth cue, and a label that shrinks enough to notice is a label that got harder to
- *  read in exchange for an effect. */
-const depthScale = (dep: number) => (1 + dep * 0.055).toFixed(4);
-const depthFade = (dep: number) => (0.78 + ((dep + 1) / 2) * 0.22).toFixed(3);
-
-const CAP_ORDER = ['ACCOUNT', 'PROTECT', 'REPAIR', 'DETECT', 'ISOLATE', 'SUPPRESS'] as const;
-
-/* ── THE CAPABILITY LABELS ARE PLACED BY SOLVING, NOT BY RULE ────────────────────
-   Flat, a fixed 28px along the radius cleared everything. Tilted, it does not: the
-   radial step keeps its full width in x but is squashed to 0.695 of itself in y, so
-   labels walk sideways into the feature chips instead of stepping clear of them.
-   Measured after the tilt: five of six overlapped a chip, against none before.
-
-   A single better rule does not exist either. PROTECT and SUPPRESS each sit 8.6° from
-   a feature chip — six capabilities against seven features will always put some pair
-   close — so "push away from the centre" fixes the ones at the sides and drives those
-   two straight into the chip above them.
-
-   So each label tries a ring of candidate offsets and takes the first that hits
-   nothing. It runs at build time, it is deterministic, and because the whole diagram
-   is generated from data/features.ts and data/sectors.ts it keeps working when a
-   feature is added or a capability renamed — which a hand-tuned offset per label
-   would not. The estimate is conservative: mono at 11px is close enough to 6.9px a
-   character, and the check below in the browser measures the real thing. */
-const CAP_FONT_W = 6.9;
-const CAP_H = 13;
-
-interface Box { l: number; r: number; t: number; b: number }
-const boxOf = (cx: number, cy: number, w: number, h: number): Box =>
-	({ l: cx - w / 2, r: cx + w / 2, t: cy - h / 2, b: cy + h / 2 });
-/* A NEGATIVE PAD: the boxes are GROWN before testing, not shrunk. A solver that
-   tests for bare contact places labels one pixel clear of a chip, which is a
-   collision to every eye that is not a bounding-box comparison. 5px of air. */
-const overlaps = (p1: Box, p2: Box, air = 5) =>
-	p1.r + air > p2.l && p1.l - air < p2.r && p1.b + air > p2.t && p1.t - air < p2.b;
-
-const capRaw = CAP_ORDER.map((name, i) => ({ name, ...pos(R_CAPS, i, CAP_ORDER.length, Z_CAPS) }));
-const featRaw = features.map((f, i) => ({ feature: f, ...pos(R_FEAT, i, features.length, Z_FEAT) }));
-const mktRaw = sectors.map((s, i) => ({ sector: s, ...pos(R_MKT, i, sectors.length, Z_MKT) }));
-
-const obstacles: Box[] = [
-	...featRaw.map((f) => boxOf(f.x, f.y, CHIP_W, CHIP_H)),
-	...mktRaw.map((m) => boxOf(m.x, m.y, PILL_W, PILL_H)),
-	/* The core's FULL box. Shrinking it to 0.78 to approximate the ellipse was wrong
-	   at the one place it mattered: an ellipse touches its bounding box at the top
-	   centre, which is exactly where ACCOUNT sits, and the solver cheerfully placed
-	   it 36px across the disc's crown. Narrower than the box at the corners is a
-	   tolerable loss; overlapping the apex is not. */
-	boxOf(CX, CY - Z_CORE * ST, R_CORE * 2, R_CORE * CT * 2),
+// What each instrument a training team already has reports when a run goes wrong. Wording
+// from the "What is used today" section of the compute material: each is credited with
+// what it genuinely does.
+const instruments = [
+	{ name: 'Loss curve', reports: 'Something moved, once enough of the model degraded to shift the average.' },
+	{ name: 'Gradient-norm chart', reports: 'Something is large, somewhere in the model.' },
+	{ name: 'Checkpointing', reports: 'Where to resume. Never what to fix.' },
+	{ name: 'Experiment tracker', reports: 'What happened to the run, not inside the model.' },
 ];
 
-/** Tried in order: straight out, straight in, the two verticals, then the diagonals,
- *  at two distances. The first clear one wins; if none is, the last is used and the
- *  browser check will say so rather than this failing silently. */
-const CAP_TRIES: Array<[number, number]> = [
-	[0, 1], [0, -1], [1, 0], [-1, 0],
-	[0.7, 0.7], [-0.7, 0.7], [0.7, -0.7], [-0.7, -0.7],
-];
-
-const capPts = capRaw.map((c) => {
-	const w = c.name.length * CAP_FONT_W;
-	const vy = c.y - (CY - Z_CAPS * ST);
-	const away = vy === 0 ? 1 : Math.sign(vy);
-	let lx = c.x;
-	let ly = c.y + away * 20;
-	for (const dist of [20, 28, 36, 46, 58]) {
-		let done = false;
-		for (const [ux, uy] of CAP_TRIES) {
-			// Prefer moving away from the centre vertically: that is where the room is.
-			const tx = c.x + ux * dist;
-			const ty = c.y + uy * dist * away;
-			if (!obstacles.some((o) => overlaps(boxOf(tx, ty, w, CAP_H), o))) {
-				lx = tx; ly = ty; done = true; break;
-			}
-		}
-		if (done) break;
-	}
-	return { ...c, lx, ly: ly + 4 };
-});
-
-const featPts = featRaw;
-const mktPts = mktRaw;
-
-/* Painter's order. With the plane tilted, a near chip genuinely overlaps a far one, and
-   source order would put the far one on top. Sorted copies: the originals stay in data
-   order, because the chords look features up by id and the reader of this file should
-   not have to know that the render order is a lie. */
-const featDraw = [...featPts].sort((p, q) => p.dep - q.dep);
-const mktDraw = [...mktPts].sort((p, q) => p.dep - q.dep);
-
-// THE MATRIX, as chords. Each is one cell of Commercial Plan `03 §3`. They are drawn first and
-// the core disc is painted over them, so a chord between two near-opposite points reads as
-// passing behind the primitive rather than through it.
-const chords = featPts.flatMap((fp) =>
-	fp.feature.capabilities
-		.map((cap) => capPts.find((c) => c.name === cap))
-		.filter((c): c is NonNullable<typeof c> => Boolean(c))
-		.map((c) => {
-			const from = at(R_FEAT - CHIP_H / 2 - 4, fp.a, Z_FEAT);
-			return {
-				key: `${fp.feature.id}-${c.name}`,
-				aa: fp.a, ba: c.a,
-				x1: from.x, y1: from.y, x2: c.x, y2: c.y,
-			};
-		})
-);
-
-// Each market enters through one feature. Two markets lead with The Diary, so two lines converge
-// on it — that convergence is true and worth seeing.
-const entries = mktPts
-	.map((mp) => {
-		const target = featPts.find((fp) => fp.feature.id === mp.sector.primaryFeature);
-		if (!target) return null;
-		const from = at(R_MKT - PILL_H / 2 - 4, mp.a, Z_MKT);
-		const to = at(R_FEAT + CHIP_H / 2 + 4, target.a, Z_FEAT);
-		return {
-			key: mp.sector.id,
-			aa: mp.a, ba: target.a,
-			x1: from.x, y1: from.y, x2: to.x, y2: to.y,
-		};
-	})
-	.filter((e): e is NonNullable<typeof e> => Boolean(e));
-
-// The four bounded operations, as a 2x2 inside the core disc.
-const ops = ['LayerNorm', 'Linear ↓', 'PReLU', 'Linear ↑'];
-
-// The ghost. Same node count as the ORMAS side's inner structure, deliberately — the point is
-// not that the standard network is smaller, it is that none of it can be addressed.
-const GX = 232;
-const GY = 268;
-const GS = 0.84; // ghost scale — the mesh is a motif, the numbers under it are the argument
-// Scaled up ~1.3x from the first draft: at the previous size the ghost occupied under half its
-// own panel and read as an afterthought rather than as the other half of the comparison.
-// THE COST OF THE LEFT-HAND PICTURE, added 2026-09-09. The standard-network panel argued its
-// point in the abstract — a tangled graph and a question mark — and left the bottom third of its
-// column empty. These are the published numbers that make the abstraction concrete, and they are
-// other people's measurements rather than ours, which is why they belong on the failure side.
-//   · MTTF collapses with cluster size: 7.9h at 1,024 GPUs, 1.8h at 16,384.
-//   · Llama 3: 419 unexpected interruptions across a 54-day run, ~8 a day.
-//   · Failures hit 0.2% of jobs and consume 18.7% of total runtime, because the long jobs are the
-//     ones that fail and each failure discards everything since the last checkpoint.
-// The fourth row is ours and is the turn: none of that tells you WHICH PART broke.
-// The answer to the last failure row, in our own measured numbers. Placed on the ORMAS side
-// because the left column asks the question and this is the reply: the same collapse, the same
-// task shift, and the one thing a loss curve cannot do.
-// WHAT IT BUYS, in the buyer's terms rather than ours. Every row is an established property or a
-// published result — nothing here depends on the source-attribution study that has not run yet.
-//   1 epoch  — defence market evidence: damage diagnosed within one epoch and repaired through 85
-//              individually attributed structural corrections.
-//   Native   — the record is a by-product of the backward pass, not a report assembled afterwards.
-//   Same     — /technology: what ships is one network of unchanged shape and unchanged inference
-//              cost, so nothing is paid for capability that is not being used.
-//   Bounded  — every correction is capped as a fraction of the component's own weight and logged.
-// SVG text does not wrap, so every label is broken into explicit lines sized to the column. At
-// 14px mono the column takes 40 characters; anything longer silently ran through the divider,
-// which is what made the middle line look like a rendering fault.
-// PAIRED ROW FOR ROW with failureRows below. This is the fix for the fault that made the two
-// columns unreadable together: the left stated the problem in money and the right answered in
-// architecture, so nothing connected "$100k+ per erasure request" to "Native". Row N on the right
-// now answers row N on the left, and the CSS holds them on a shared baseline.
-//
-// ONE ROW WAS SWAPPED OUT TO KEEP THIS HONEST. The erasure cost is the strongest number here, but
-// its real answer — telling you which data a component absorbed — is the source-attribution study
-// that has not run yet. Claiming it in the hero would be exactly the overclaim the rest of the
-// site refuses. The interruption count replaces it, and every right-hand row below is either a
-// published result or a property of the architecture.
-// PAIRED ROW FOR ROW with failureRows, and written for someone who has never trained a model.
-// The previous version read "1 epoch · Per node · Native · Bounded" — four researcher words that
-// require a glossary before they answer anything. Someone deciding whether to spend $15M should
-// not have to learn what an epoch is to see why the number changes. Same claims, plain English:
-//   Keep the run   — damage diagnosed within one epoch and repaired through attributed structural
-//                    corrections, so the run is not discarded back to the last checkpoint.
-//   No mystery     — per-node attribution: each degradation is traceable to a component.
-//   Proof, not     — the record is a by-product of the backward pass, which is what Article 12
-//   paperwork        asks a high-risk system to be capable of producing.
-//   It can change  — every correction is capped as a fraction of the component's own weight and
-//                    logged, which is the shape of evidence a change-control plan requires.
-// PAIRED ROW FOR ROW with failureRows, in plain English, and length-matched to it. The right
-// column previously ran ~20 characters longer per row, which pushed it a line taller than the
-// left on every row — so the paired rows drifted apart and the column overran the band it sits in.
-// Both sides now sit at roughly 55 characters.
-//
-// ONE ROW WAS SWAPPED OUT TO KEEP THIS HONEST: the erasure cost is the strongest number here, but
-// its real answer — which data a component absorbed — is the source-attribution study that has not
-// run. Claiming it in the hero would be the overclaim the rest of the site refuses.
-const resultRows = [
-	{ figure: 'Keep the run', unit: '', body: 'Names the component that failed, so it is repaired rather than the run rerun.' },
-	{ figure: 'No mystery', unit: '', body: 'When a run degrades, the part at fault is named.' },
-	{ figure: 'Proof, built in', unit: '', body: 'The evidence a regulator wants, written as it learns.' },
-	{ figure: 'It can change', unit: '', body: 'Every change capped and logged against a limit declared in advance.' },
-];
-
-// WHAT IT COSTS TODAY — money and exposure, each from that market's sourced evidence in
-// data/markets.ts, written to land without any background in machine learning.
+// WHAT IT COSTS TODAY. Published figures from the compute material's five sources; $15M is
+// our estimate built from the Llama 3 interruption count and says so in its own row.
 const failureRows = [
-	{ figure: '$15M', unit: '', body: 'Estimated compute lost to restarts on one frontier run.' },
-	{ figure: '419', unit: '', body: 'Stops on that run in 54 days. One every three hours.' },
-	{ figure: '3', unit: '%', body: 'Of worldwide turnover (or €15M): the EU AI Act ceiling for high-risk non-compliance, from 2 December 2027.' },
-	{ figure: '92', unit: '%', body: 'Of new medical AI approvals (2024–25) can\'t be updated without a fresh submission.' },
+	{ figure: '$15M', unit: '', body: 'Compute lost to restarts on one frontier run. Our estimate.' },
+	{ figure: '419', unit: '', body: 'Stops in 54 days on Llama 3 405B. One every three hours.' },
+	{ figure: '20+', unit: '', body: 'Loss spikes in one 540B run, each a checkpoint rewind.' },
+	{ figure: '129.3', unit: 'MWh', body: 'Extra energy on a 65B run, spent recovering from spikes.' },
 ];
 
-const ghostNodes = [
-	[-96, -99], [5, -125], [101, -91],
-	[-125, 0], [-18, -18], [86, 8],
-	[-91, 96], [13, 120], [107, 91],
-];
-const ghostEdges: [number, number][] = [
-	[0, 1], [1, 2], [0, 3], [0, 4], [1, 4], [2, 4], [2, 5],
-	[3, 4], [4, 5], [3, 6], [4, 6], [4, 7], [4, 8], [5, 8], [6, 7], [7, 8],
+// PAIRED ROW FOR ROW with failureRows, and length-matched to it so the paired notes stay on a
+// shared baseline. Stated as the aim wherever the saving is concerned.
+const resultRows = [
+	{ figure: 'Keep the run', unit: '', body: 'Names the failed part. The aim: fix it, not rerun from the checkpoint.' },
+	{ figure: 'Silent decay', unit: '', body: 'A crash restarts in seconds. Silent decay is what this signal is for.' },
+	{ figure: 'Smaller rewinds', unit: '', body: 'The aim: roll back hundreds of steps, not thousands. Not yet measured.' },
+	{ figure: 'Read-only first', unit: '', body: 'Corrections off, full signal on. Nothing touches the weights.' },
 ];
 ---
 
@@ -330,18 +56,18 @@ const ghostEdges: [number, number][] = [
     deliberate and stay — there, the tooltip is the feature. */}
 <div class="hero-fig">
 	<div class="hero-fig-ask">
-		<p class="hero-fig-ask-label">Five sectors. One question about data, asked five ways.</p>
+		<p class="hero-fig-ask-label">What a training team can see when a run goes wrong</p>
 		<ul class="hero-fig-questions">
-			{sectors.map((sec) => (
+			{instruments.map((it) => (
 				<li>
-					<span class="hero-fig-q-market">{sec.name}</span>
-					<span class="hero-fig-q-text">{sec.question}</span>
+					<span class="hero-fig-q-market">{it.name}</span>
+					<span class="hero-fig-q-text">{it.reports}</span>
 				</li>
 			))}
 		</ul>
 		<p class="hero-fig-ask-answer">
-			Nothing in a standard network can answer any of them. Not because a standard network is opaque, but because
-			no part of it can be named.
+			None of them can name the part that broke. Not because a network is opaque, but because in a
+			standard network every error signal reaches every parameter, so no part of it can be named.
 		</p>
 	</div>
 
@@ -385,7 +111,7 @@ const ghostEdges: [number, number][] = [
 					</li>
 				))}
 			</ul>
-			<p class="board-note">Published figures · one per sector</p>
+			<p class="board-note">Published figures · $15M is our estimate from them</p>
 		</section>
 
 		<div class="board-model"><HeroModel /></div>
@@ -405,7 +131,7 @@ const ghostEdges: [number, number][] = [
 					</li>
 				))}
 			</ul>
-			<p class="board-note">Built in, not bolted on</p>
+			<p class="board-note">The aim, and where an evaluation starts</p>
 		</section>
 
 		{/* Appears only once a note has been moved, and only where dragging is on. */}
@@ -562,7 +288,7 @@ const ghostEdges: [number, number][] = [
 		gap: var(--space-2xl);
 	}
 
-	/* ── the ask: five buyers, five questions, one missing answer ── */
+	/* ── the ask: four instruments, one missing answer ── */
 	.hero-fig-ask-label,
 	.board-label,
 	.board-note {

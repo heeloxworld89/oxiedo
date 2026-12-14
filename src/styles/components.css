@@ -1296,8 +1296,8 @@ main > section:last-child.band--dark {
 }
 
 /* THE TRUST STRIP. Replaces the three-figure stat row, which put a paper's results table in the
-   first viewport of a commercial site. This is the band a company with customers fills with
-   logos; the five markets do the same work until there are logos to put here.
+   first viewport of a commercial site. Since 2026-12-14 it carries three short statements of
+   where the research stands (measured · next · then) instead of five sector links.
 
    It is also the boundary the top of the page badly needed: the hero band and the problem band
    are both --bg-dark and adjacent, so without a rule between them the first two screens read as
@@ -1695,6 +1695,53 @@ main > section:last-child.band--dark {
 	font-size: var(--text-h3);
 	line-height: 1.4;
 	margin-top: var(--space-2xl);
+}
+
+/* HOME · the compute cost table, 2026-12-14. The first column names a run, not a page, so it is
+   plain text rather than .ledger-market's link treatment: an underline on something that goes
+   nowhere is a broken promise. */
+.ledger-run {
+	font-weight: 600;
+	color: var(--text-primary);
+}
+
+/* The five sources for the figures in the table, in one line of small type under it. */
+.home-sources {
+	margin-top: var(--space-md);
+	max-width: 90ch;
+	font-size: var(--text-eyebrow);
+	line-height: 1.6;
+	color: var(--text-muted);
+}
+
+.home-sources a {
+	color: var(--text-secondary);
+	text-decoration: underline;
+	text-decoration-color: var(--border-hairline);
+	text-underline-offset: 3px;
+}
+
+.home-sources a:hover {
+	color: var(--accent-dark);
+	text-decoration-color: var(--accent-dark);
+}
+
+/* The 60-percent vignette sits under the cost table now, in the same band. */
+.home-scenario {
+	margin-top: var(--space-3xl);
+}
+
+/* HOME · the honest boundary beside the evidence: measured today, not yet measured. */
+.home-boundary {
+	margin-top: var(--space-3xl);
+}
+
+.home-boundary .catsplit {
+	margin-top: var(--space-md);
+}
+
+.home-boundary + .evidence-qualifier {
+	margin-top: var(--space-xl);
 }
 
 /* ------------------------------------------------------------
