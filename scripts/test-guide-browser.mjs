@@ -767,24 +767,31 @@ for (const w of [1160, 1200, 1280, 1339, 1440, 1728]) {
 
 // ── THE HERO TRUST BAR ───────────────────────────────────────────────────────────────────
 //
-// Five sector names on one line. The column gap was --space-xl, which pushed the fifth name
-// onto its own row at every width from 1100px to 1512px — most desktops — so one market read
-// as demoted below the other four. Reported on 2026-09-18, and it had been there a while:
-// reverting every button and nav change made that day did not affect it.
+// It was five sector names, and the guard was that all five stayed on one line: the fifth once
+// wrapped onto its own row from 1100px to 1512px and read as one market demoted below the rest.
 //
-// The names need ~543px; four 40px gaps took the total past the 674px the list gets at
-// 1440px. Now 24px, and below 1280px the label stacks above so the list runs full width.
+// Since 2026-12-14 it is three statements of where the research stands (measured · next ·
+// then). The same fault in this form is one statement on a line below the other two, which
+// reads as an afterthought, or a statement broken across two lines inside its own item. So:
+// one row from 1024px up, and at every width checked no item wraps inside itself.
 {
 	const page = await newPg({ viewport: { width: 1440, height: 900 } });
 	await page.goto(`${ORIGIN}/`, { waitUntil: 'networkidle' });
 	for (const w of [768, 1024, 1200, 1280, 1366, 1440, 1512, 1600, 1728, 1920]) {
 		await page.setViewportSize({ width: w, height: 900 });
 		await page.waitForTimeout(120);
-		const rows = await page.evaluate(() => new Set(
-			[...document.querySelectorAll('.hero-trust-list li')]
-				.map((e) => Math.round(e.getBoundingClientRect().top)),
-		).size);
-		ok(rows === 1, `hero trust bar ${w}px: the five sectors stay on one line (${rows} rows)`);
+		const bar = await page.evaluate(() => {
+			const items = [...document.querySelectorAll('.hero-trust-list li')];
+			const hs = items.map((e) => e.getBoundingClientRect().height);
+			return {
+				n: items.length,
+				rows: new Set(items.map((e) => Math.round(e.getBoundingClientRect().top))).size,
+				wrapped: hs.filter((h) => h > Math.min(...hs) * 1.5).length,
+			};
+		});
+		ok(bar.n === 3, `hero trust bar ${w}px: three statements (${bar.n})`);
+		ok(bar.wrapped === 0, `hero trust bar ${w}px: no statement wraps inside itself (${bar.wrapped})`);
+		if (w >= 1024) ok(bar.rows === 1, `hero trust bar ${w}px: the statements stay on one line (${bar.rows} rows)`);
 	}
 	await page.close();
 }

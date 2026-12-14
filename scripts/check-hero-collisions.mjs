@@ -11,10 +11,12 @@
 // the result in a real browser, because the solver estimates text width from the
 // character count and only the browser knows what the font actually did.
 //
-// It also guards the thing that will break this next. The diagram is generated from
-// data/features.ts and data/sectors.ts: an eighth feature, a sixth sector or a longer
-// capability name all move the geometry, and the failure mode is a label quietly
-// sitting on top of another one on the homepage.
+// It also guards the thing that will break this next: a longer capability name, or a
+// label added back to the figure, moves the geometry, and the failure mode is a label
+// quietly sitting on top of another one on the homepage.
+//
+// 2026-12-14: the seven feature chips came off the figure, leaving the six capability
+// labels around the nucleus. The expected count follows.
 import { createServer } from 'node:http';
 import { readFileSync, existsSync, statSync } from 'node:fs';
 import { extname, join } from 'node:path';
@@ -75,9 +77,8 @@ const probe = () => page.evaluate(() => {
 			return { t: (e.textContent || '').trim(), b: (ink || e).getBoundingClientRect() };
 		});
 	const caps = grab('[data-orb="caps"]', '.hm-cap-text');
-	const feats = grab('[data-orb="feat"]', '.hm-chip');
 	const core = grab('.hm-core-disc');
-	const all = [...caps, ...feats];
+	const all = [...caps];
 
 	const frac = (a, z) => {
 		const w = Math.min(a.right, z.right) - Math.max(a.left, z.left);
@@ -104,7 +105,7 @@ const probe = () => page.evaluate(() => {
 	// once already when the figure was rewritten, and the old selectors matched
 	// nothing and reported clean.
 	const missing = [];
-	if (caps.length + feats.length < 13) missing.push(`only ${all.length} labels found, expected 13`);
+	if (caps.length < 6) missing.push(`only ${all.length} labels found, expected 6`);
 	if (!core.length) missing.push('no nucleus found');
 	/* NOTHING MAY BE HIDDEN. The figure used to solve crowding by deleting labels —
 	   five of the eighteen at a typical angle, and because hovering stops the model,
