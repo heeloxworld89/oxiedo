@@ -8881,7 +8881,7 @@ main > section:last-child.band--dark {
 .ab-what-body {
 	color: var(--text-secondary);
 	line-height: 1.65;
-	font-size: var(--text-small);
+	font-size: var(--text-body); /* body size since the copy was cut to two sentences, 2026-12-14 */
 	margin-top: var(--space-sm);
 	max-width: 46ch;
 }
@@ -9141,9 +9141,11 @@ main > section:last-child.band--dark {
 	max-width: 68ch;
 }
 
+/* 8rem fitted "2023" and "Now" but not "30 September 2026", which ran straight into its own
+   title (fixed 2026-12-14). 12rem holds the longest date in the mono face with room to spare. */
 @media (min-width: 760px) {
 	.ab-timeline li {
-		grid-template-columns: 8rem minmax(0, 1fr);
+		grid-template-columns: 12rem minmax(0, 1fr);
 		gap: var(--space-xl);
 		align-items: baseline;
 	}
@@ -10925,6 +10927,39 @@ main > section:last-child.band--dark {
 		grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
 		gap: var(--space-3xl);
 	}
+}
+
+/* The talk sits under the bio in the same column (2026-12-14), so the left side runs as long as
+   the fact card instead of stopping halfway down it. The card stays in view on desktop while the
+   longer column scrolls past it. */
+.ab-founder-main { min-width: 0; }
+.ab-founder-main .talk-video--inline { max-width: none; margin-top: var(--space-xl); }
+
+@media (min-width: 1024px) {
+	.ab-founder-card {
+		position: sticky;
+		top: 7rem;
+	}
+}
+
+/* ---- /about · the close: two cards on one dark band ---- */
+.ab-close { padding-block: var(--space-3xl); }
+.ab-close-grid {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: var(--space-lg);
+	align-items: stretch;
+}
+.ab-close .closing-card {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+}
+.ab-close .closing-card .btn { margin-top: auto; }
+.ab-close .closing-card > p { margin-bottom: var(--space-lg); }
+
+@media (min-width: 900px) {
+	.ab-close-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
 }
 
 /* ---- /technology · the paper ----

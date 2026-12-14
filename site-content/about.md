@@ -2,7 +2,7 @@
 
 - **URL:** `/about`
 - **Page title:** About Oxiedo: founded by Rokib Al Dhin Raadh
-- **Meta description:** Oxiedo was founded by Rokib Al Dhin Raadh, its CEO and the inventor of ORMAS. The founder, the origin of the research, the accountability behind the licence, and the work on opening the black box of neural networks.
+- **Meta description:** Oxiedo was founded by Rokib Al Dhin Raadh, its CEO and the inventor of ORMAS. The founder, the origin of the research, how the company operates, and the work on opening the black box of neural networks.
 
 ---
 ABOUT
@@ -13,19 +13,19 @@ ABOUT
 
 ### What Oxiedo is
 
-A company opening the black box of neural networks. What it licenses is train-time accountability: ORMAS, the architecture that makes a network keep a bounded, logged account of every change it makes to itself, as it makes it, and name the component that broke when a run goes wrong. That account exists in no standard architecture and no tool recovers it afterwards. It has to be built into how the model learns. We built it, and we license it to the ML teams who pay for training.
+A company opening the black box of neural networks. It builds ORMAS, training infrastructure that makes every component of a network report its own health as it trains, so the part that broke is named at the step it broke.
 
 02
 
 ### Why it matters
 
-Every team training a model pays for compute, and a run that breaks is paid for twice. A standard network cannot say which of its parts failed, so the safe response to a loss spike or a slow degradation is to rewind to a checkpoint and spend the compute again, often without learning why it happened. The constraint is visibility rather than capability. Nobody running those jobs is being careless; the architecture simply keeps no account of what it did to itself, and that account cannot be recovered afterwards. It has to be built into how the model learns.
+Every team that trains a model pays for compute, and a run that breaks is paid for twice. A standard network cannot say which of its parts failed, so the remedy is a rerun from the last checkpoint, often without learning why.
 
 03
 
-### What we are doing about it
+### Where the work stands
 
-Opening the box for the people who already pay for what it hides. On CIFAR-10 and CIFAR-100 the architecture names a destroyed component two steps after the damage, where a standard network offers nothing to inspect. The aim is that a failed run becomes a diagnosis rather than a rerun. How far ahead of the loss curve the signal fires, which decides how much compute that saves, is the next measurement. The same record points further: a network that can show what it took from each source is one a custodian of regulated data could defensibly train, and that is the horizon. The mechanism is published so it can be checked, and the release is committed in the licence rather than promised in a blog post.
+Measured on CIFAR-10 and CIFAR-100: a destroyed component named two steps after the damage. Next, how far ahead of the loss curve the signal fires, which decides how much compute is saved; then transformer scale.
 
 **THE FOUNDER**
 
@@ -35,7 +35,9 @@ Rokib Al Dhin Raadh founded Oxiedo and leads it as CEO. He is the inventor of OR
 
 He started on the question in 2023: can a neural network give a truthful account of what it does to itself, while it does it? He spent 2024 and 2025 on research, the first attempt failing against its own destruction suite, and reached the first working version on 11 July 2026. He designed the architecture, wrote the code, ran every experiment and wrote the paper, which has been public since 1 August 2026. On 30 September 2026 his paper on the stability theory behind it was accepted for a poster at DeepMath 2026, the Conference on the Mathematical Theory of Deep Neural Networks.
 
-Before ORMAS he ran a twelve-month AI-run e-commerce experiment. He is the person who signs the licence and answers for every claim on this site.
+He is the person who signs the licence and answers for every claim on this site. Every published result, including every run where it loses, regenerates from seed, so it can be checked rather than taken on trust, and a correction is issued under the same name as the claim it corrects.
+
+> Cohere Labs Open Science Community · ML Math — When the Update Is Not a Gradient: Input-to-State Stability of Self-Repairing Neural Network Training — Rokib Al Dhin Raadh · [Watch on YouTube](https://www.youtube.com/watch?v=R75wEi3Ti-M)
 
 Rokib Al Dhin Raadh
 
@@ -48,8 +50,6 @@ Founder & CEO · Oxiedo
 - **Reviewer** — NeurIPS 2026, Trustworthy AI for Good workshop
 - **Before** — A twelve-month AI-run e-commerce experiment
 - **On X** — [@Raad_X_](https://x.com/Raad_X_)
-
-> Cohere Labs Open Science Community · ML Math — When the Update Is Not a Gradient: Input-to-State Stability of Self-Repairing Neural Network Training — Rokib Al Dhin Raadh · [Watch on YouTube](https://www.youtube.com/watch?v=R75wEi3Ti-M)
 
 **ORIGIN**
 
@@ -71,9 +71,9 @@ Nothing here was planned from the beginning. The work began as a research questi
 
 3. 2025
 
-  #### A legal footing, and the pursuit of regulated data begins
+  #### Put in front of the people who would have to trust it
 
-  The research reaches the point of needing a legal person behind it, something that can hold an agreement, take a payment and issue a licence, so it gets one, named in full in any agreement. The work was then put in front of machine-learning practitioners and people working inside the regulated sectors, for feedback on what a custodian would need before releasing any data: a calibrated bound, a record that survives an audit, a named counterparty who will stand behind both. That feedback shaped the architecture more than any benchmark did.
+  The work was put in front of machine-learning practitioners, and people working inside regulated sectors, for feedback on what they would need before relying on it: a calibrated bound, a record that survives scrutiny, and a named person who stands behind both. That feedback shaped the architecture more than any benchmark did.
 
 4. 11 July 2026
 
@@ -85,7 +85,7 @@ Nothing here was planned from the beginning. The work began as a research questi
 
   #### The architecture reaches maturity
 
-  The complete system: 383 controlled experiments across four architecture families, 67 archived runs reproducible from seed, and 16,316 lines of instrumentation. Every result on this site was measured on or after this date. It is worth being exact about the timing, because it explains the rest of the position. Before that date there was nothing here an institution could have been sold, and selling it anyway would have broken the operating principle below that says nothing ships while a known defect is open.
+  The complete system: 383 controlled experiments across four architecture families, 67 archived runs reproducible from seed, and 16,316 lines of instrumentation. Every result on this site was measured on or after this date. It is worth being exact about the timing, because it explains the rest of the position. Before that date there was nothing here a team could have been offered, and offering it anyway would have broken the operating principle below that says nothing ships while a known defect is open.
 
 6. 30 September 2026
 
@@ -95,28 +95,9 @@ Nothing here was planned from the beginning. The work began as a research questi
 
 7. Now
 
-  #### Licensing is open, and the next measurement is named
+  #### Open for pre-booking, with the next measurement named
 
-  The architecture, the results and the reasoning are released in full on publication, and what is sold is not the research but a licence to the accountability it produces. ORMAS is offered to ML teams as training infrastructure, starting read-only on their own training stack, and pre-bookings for training runs are being taken. The measurement that decides how much training compute this saves comes next: how far ahead of the global loss curve the per-component signal fires. Transformer scale follows it. Neither has been measured yet, and both are stated here before anyone has to ask.
-
-**ACCOUNTABILITY**
-
-### A licence has to have a name on it.
-
-Rokib Al Dhin Raadh
-
-Founder & CEO
-
-- **Accountable for** — The calibrated bound, the record behind it, and every claim published against either.
-- **Background** — Technical founder. Before ORMAS, ran a twelve-month AI-run e-commerce experiment.
-
-A custodian deciding whether to release regulated data asks for three things before anything else: a calibrated bound, a record that survives an audit, and a named counterparty who will stand behind both.
-
-The first two are architecture. The third is not something an architecture can supply. A published mechanism has no counterparty of its own, and a bound with nobody behind it cannot be entered into a filing or defended in a review. What a licence adds to a published mechanism is a person who signs the declaration and answers for it when a regulator, an auditor or an opposing expert puts it under pressure.
-
-Rokib Al Dhin Raadh is that person here. The architecture, the results published against it and every run where it loses are attributable to one named person, the founder and CEO, and every archived run behind them regenerates from seed, so the claim can be checked rather than taken on trust. Corrections are issued under the same name as the original claim.
-
-That is a deliberate structure rather than a stage the company is passing through. Accountability distributed across a vendor is accountability nobody can locate, which is the reason a compliance function asks who signs before it asks how the method works. A licence that function can rely on names someone, and this one does.
+  The architecture, the results and the reasoning are released in full on publication. What is licensed is ORMAS as training infrastructure for ML teams, starting read-only on their own training stack, and pre-bookings for training runs are being taken. The next measurement decides how much training compute this saves: how far ahead of the global loss curve the per-component signal fires. Transformer scale follows it. Neither has been measured yet, and both are stated here before anyone has to ask.
 
 **HOW WE OPERATE**
 
@@ -140,7 +121,7 @@ Each of these costs something. They are listed because a company is what it does
 
   #### Nothing ships while a known defect is open
 
-  The modification record currently exists in three incompatible shapes in three code paths, and one of them silently drops compliance fields. A compliance artefact assembled from three incompatible records is not a compliance artefact, and that closes before anything is sold on it.
+  The modification record currently exists in three incompatible shapes in three code paths, and one of them silently drops fields the record needs. A record assembled from three incompatible shapes is not one anybody should rely on, and that closes before anything is sold on it.
 
 4. 04
 
@@ -188,28 +169,23 @@ The evidence base is adversarial, not confirmatory. That is the answer to anyone
 
 Where this stands today
 
-- **Built** — 16,316 lines across 85 files. 383 controlled experiments, four architecture families, 67 archived runs reproducible from seed.
-- **Evidence** — 383 controlled experiments across four architecture families, every run regenerating from seed.
+- **Built** — 16,316 lines across 85 files. 383 controlled experiments across four architecture families, 67 archived runs reproducible from seed.
 - **Stage** — The architecture is complete, and ORMAS is open for pre-booking as training infrastructure for ML teams.
-- **The binding constraint** — No clinical, biological, financial or defence data has ever touched this system. Every result is CIFAR-10 or CIFAR-100.
+- **The binding constraint** — Every result is CIFAR-10 or CIFAR-100. Transformers are a stated target, not a demonstrated result, and no production data has touched this system.
 - **What comes next** — The lead time of the per-component signal over the global loss curve, then transformer scale.
 
-**WHAT WE ARE LOOKING FOR**
+**WORK WITH US**
 
-### We are hiring across research, commercial and regulatory.
+### Training something expensive?
 
-A research engineer, a commercial lead, a dataset partner, and two single consultations that between them unblock the largest part of the product. The commitment shape is stated on each one, because some of them are not jobs.
+ORMAS is training infrastructure for ML teams: one line around the training loop, a health signal from every component at every step, and the part that broke named at the step it broke, so a failed run is diagnosed rather than rerun.
+
+[Pre-book ORMAS for training](/contact?intent=pre-book#pre-book)
+
+**BUILD IT WITH US**
+
+### Hiring across research, commercial and regulatory.
+
+A research engineer first, who owns the lead-time measurement. Then a commercial lead, a dataset partner and two single consultations. The commitment shape is stated on each, because some of them are not jobs.
 
 [See the open roles](/careers)
-
-[Read the research](/technology)
-
-Entity
-
-Oxiedo · The contracting entity is named in full in any agreement
-
-Contact
-
-Every message is read by a person and answered within a few days.
-
-[Get in touch →](/contact)

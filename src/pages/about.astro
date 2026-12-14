@@ -1,6 +1,19 @@
 ---
 // ABOUT — rewritten 2026-09-07 as a company page, reframed 2026-09-21 around accountability.
 //
+// REBUILT 2026-12-14 for the compute refocus, UI and content together. Read this before the older
+// notes below, some of which describe sections that no longer exist.
+//   · The opening three are two sentences each, not three equal walls of grey text.
+//   · The founder section carries the talk in its left column, under the bio, so the story and the
+//     fact card finish level instead of the bio stopping halfway down a long card.
+//   · The ACCOUNTABILITY section is gone. It argued to "a custodian deciding whether to release
+//     regulated data" and "a compliance function", which is not the reader of this site any more,
+//     and it repeated the founder card a second time. Its one point for an ML team (a named person
+//     answers for every claim, every run regenerates from seed, corrections carry the same name)
+//     is now the last paragraph of the founder bio.
+//   · The close is one dark band with two cards: pre-book ORMAS for training, or the open roles.
+//     The entity strip that repeated the footer's legal line is gone; the footer still carries it.
+//
 // WHAT CHANGED. The five open roles were the bottom half of this page and are now /careers, which
 // is where somebody looking for work will actually go. Removing them lets this page do the job it
 // is named for: what Oxiedo is, where it came from, how it operates, and where it honestly stands.
@@ -47,20 +60,8 @@ import Eyebrow from '../components/Eyebrow.astro';
 import TelemetryBlock from '../components/TelemetryBlock.astro';
 import Button from '../components/Button.astro';
 import TalkVideo from '../components/TalkVideo.astro';
+import { PREBOOK } from '../data/prebook';
 
-// THE ACCOUNTABILITY SECTION. Four paragraphs, institutional voice, and the argument runs in one
-// direction: a custodian's third requirement is the one architecture cannot satisfy, so a person
-// satisfies it. The first paragraph is the site's own three-part formulation of what a custodian
-// needs, which /licensing and the 2025 timeline entry below both already use. The last paragraph
-// exists to stop a reader finishing the section thinking "so it is one guy" — the answer is that
-// a locatable signature is the feature, not the constraint. No headcount claim is made anywhere
-// on this page, in either direction.
-const accountability = [
-	'A custodian deciding whether to release regulated data asks for three things before anything else: a calibrated bound, a record that survives an audit, and a named counterparty who will stand behind both.',
-	'The first two are architecture. The third is not something an architecture can supply. A published mechanism has no counterparty of its own, and a bound with nobody behind it cannot be entered into a filing or defended in a review. What a licence adds to a published mechanism is a person who signs the declaration and answers for it when a regulator, an auditor or an opposing expert puts it under pressure.',
-	'Rokib Al Dhin Raadh is that person here. The architecture, the results published against it and every run where it loses are attributable to one named person, the founder and CEO, and every archived run behind them regenerates from seed, so the claim can be checked rather than taken on trust. Corrections are issued under the same name as the original claim.',
-	'That is a deliberate structure rather than a stage the company is passing through. Accountability distributed across a vendor is accountability nobody can locate, which is the reason a compliance function asks who signs before it asks how the method works. A licence that function can rely on names someone, and this one does.',
-];
 // RESEARCH FIRST. Per the founder's correction, the origin section does not open on a software
 // company that drifted. The question came first and everything else was built to answer it. The
 // timeline describes the research and the evidence, not the company's legal or commercial status.
@@ -77,8 +78,8 @@ const timeline = [
 	},
 	{
 		year: '2025',
-		title: 'A legal footing, and the pursuit of regulated data begins',
-		body: 'The research reaches the point of needing a legal person behind it, something that can hold an agreement, take a payment and issue a licence, so it gets one, named in full in any agreement. The work was then put in front of machine-learning practitioners and people working inside the regulated sectors, for feedback on what a custodian would need before releasing any data: a calibrated bound, a record that survives an audit, a named counterparty who will stand behind both. That feedback shaped the architecture more than any benchmark did.',
+		title: 'Put in front of the people who would have to trust it',
+		body: 'The work was put in front of machine-learning practitioners, and people working inside regulated sectors, for feedback on what they would need before relying on it: a calibrated bound, a record that survives scrutiny, and a named person who stands behind both. That feedback shaped the architecture more than any benchmark did.',
 	},
 	{
 		year: '11 July 2026',
@@ -88,7 +89,7 @@ const timeline = [
 	{
 		year: '1 August 2026',
 		title: 'The architecture reaches maturity',
-		body: 'The complete system: 383 controlled experiments across four architecture families, 67 archived runs reproducible from seed, and 16,316 lines of instrumentation. Every result on this site was measured on or after this date. It is worth being exact about the timing, because it explains the rest of the position. Before that date there was nothing here an institution could have been sold, and selling it anyway would have broken the operating principle below that says nothing ships while a known defect is open.',
+		body: 'The complete system: 383 controlled experiments across four architecture families, 67 archived runs reproducible from seed, and 16,316 lines of instrumentation. Every result on this site was measured on or after this date. It is worth being exact about the timing, because it explains the rest of the position. Before that date there was nothing here a team could have been offered, and offering it anyway would have broken the operating principle below that says nothing ships while a known defect is open.',
 	},
 	{
 		year: '30 September 2026',
@@ -97,17 +98,9 @@ const timeline = [
 	},
 	{
 		year: 'Now',
-		title: 'Licensing is open, and the next measurement is named',
-		body: 'The architecture, the results and the reasoning are released in full on publication, and what is sold is not the research but a licence to the accountability it produces. ORMAS is offered to ML teams as training infrastructure, starting read-only on their own training stack, and pre-bookings for training runs are being taken. The measurement that decides how much training compute this saves comes next: how far ahead of the global loss curve the per-component signal fires. Transformer scale follows it. Neither has been measured yet, and both are stated here before anyone has to ask.',
+		title: 'Open for pre-booking, with the next measurement named',
+		body: 'The architecture, the results and the reasoning are released in full on publication. What is licensed is ORMAS as training infrastructure for ML teams, starting read-only on their own training stack, and pre-bookings for training runs are being taken. The next measurement decides how much training compute this saves: how far ahead of the global loss curve the per-component signal fires. Transformer scale follows it. Neither has been measured yet, and both are stated here before anyone has to ask.',
 	},
-];
-
-// Three facts, not a biography. The first line is the one that matters and is the reason the card
-// exists at all: what this person is answerable for, stated before anything about his history.
-// Age is deliberately absent — see the note at the top of the file.
-const principalFacts = [
-	{ k: 'Accountable for', v: 'The calibrated bound, the record behind it, and every claim published against either.' },
-	{ k: 'Background', v: 'Technical founder. Before ORMAS, ran a twelve-month AI-run e-commerce experiment.' },
 ];
 
 // THE FOUNDER SECTION. Facts only, each one checkable: the role, what he built, the paper he
@@ -124,24 +117,27 @@ const founderFacts = [
 const founderBio = [
 	'Rokib Al Dhin Raadh founded Oxiedo and leads it as CEO. He is the inventor of ORMAS, the training architecture the company licenses: a neural network that records every change it makes to itself while it trains, names the part that broke, and repairs it.',
 	'He started on the question in 2023: can a neural network give a truthful account of what it does to itself, while it does it? He spent 2024 and 2025 on research, the first attempt failing against its own destruction suite, and reached the first working version on 11 July 2026. He designed the architecture, wrote the code, ran every experiment and wrote the paper, which has been public since 1 August 2026. On 30 September 2026 his paper on the stability theory behind it was accepted for a poster at DeepMath 2026, the Conference on the Mathematical Theory of Deep Neural Networks.',
-	'Before ORMAS he ran a twelve-month AI-run e-commerce experiment. He is the person who signs the licence and answers for every claim on this site.',
+	'He is the person who signs the licence and answers for every claim on this site. Every published result, including every run where it loses, regenerates from seed, so it can be checked rather than taken on trust, and a correction is issued under the same name as the claim it corrects.',
 ];
 
+// THE OPENING THREE, cut 2026-12-14 to two sentences each. They were full paragraphs set as
+// three equal grey columns, the third fourteen lines long, and the page's first screen read as a
+// wall. Each now answers one question, and the detail lives further down the page or on /compute.
 const what = [
 	{
 		n: '01',
 		title: 'What Oxiedo is',
-		body: 'A company opening the black box of neural networks. What it licenses is train-time accountability: ORMAS, the architecture that makes a network keep a bounded, logged account of every change it makes to itself, as it makes it, and name the component that broke when a run goes wrong. That account exists in no standard architecture and no tool recovers it afterwards. It has to be built into how the model learns. We built it, and we license it to the ML teams who pay for training.',
+		body: 'A company opening the black box of neural networks. It builds ORMAS, training infrastructure that makes every component of a network report its own health as it trains, so the part that broke is named at the step it broke.',
 	},
 	{
 		n: '02',
 		title: 'Why it matters',
-		body: 'Every team training a model pays for compute, and a run that breaks is paid for twice. A standard network cannot say which of its parts failed, so the safe response to a loss spike or a slow degradation is to rewind to a checkpoint and spend the compute again, often without learning why it happened. The constraint is visibility rather than capability. Nobody running those jobs is being careless; the architecture simply keeps no account of what it did to itself, and that account cannot be recovered afterwards. It has to be built into how the model learns.',
+		body: 'Every team that trains a model pays for compute, and a run that breaks is paid for twice. A standard network cannot say which of its parts failed, so the remedy is a rerun from the last checkpoint, often without learning why.',
 	},
 	{
 		n: '03',
-		title: 'What we are doing about it',
-		body: 'Opening the box for the people who already pay for what it hides. On CIFAR-10 and CIFAR-100 the architecture names a destroyed component two steps after the damage, where a standard network offers nothing to inspect. The aim is that a failed run becomes a diagnosis rather than a rerun. How far ahead of the loss curve the signal fires, which decides how much compute that saves, is the next measurement. The same record points further: a network that can show what it took from each source is one a custodian of regulated data could defensibly train, and that is the horizon. The mechanism is published so it can be checked, and the release is committed in the licence rather than promised in a blog post.',
+		title: 'Where the work stands',
+		body: 'Measured on CIFAR-10 and CIFAR-100: a destroyed component named two steps after the damage. Next, how far ahead of the loss curve the signal fires, which decides how much compute is saved; then transformer scale.',
 	},
 ];
 
@@ -156,7 +152,7 @@ const principles = [
 	},
 	{
 		title: 'Nothing ships while a known defect is open',
-		body: 'The modification record currently exists in three incompatible shapes in three code paths, and one of them silently drops compliance fields. A compliance artefact assembled from three incompatible records is not a compliance artefact, and that closes before anything is sold on it.',
+		body: 'The modification record currently exists in three incompatible shapes in three code paths, and one of them silently drops fields the record needs. A record assembled from three incompatible shapes is not one anybody should rely on, and that closes before anything is sold on it.',
 	},
 	{
 		title: 'Validate at the earliest point validation is possible',
@@ -183,10 +179,9 @@ const failBlockHtml = failLines
 	.join('\n');
 
 const standing = [
-	{ k: 'Built', v: '16,316 lines across 85 files. 383 controlled experiments, four architecture families, 67 archived runs reproducible from seed.' },
-	{ k: 'Evidence', v: '383 controlled experiments across four architecture families, every run regenerating from seed.' },
+	{ k: 'Built', v: '16,316 lines across 85 files. 383 controlled experiments across four architecture families, 67 archived runs reproducible from seed.' },
 	{ k: 'Stage', v: 'The architecture is complete, and ORMAS is open for pre-booking as training infrastructure for ML teams.' },
-	{ k: 'The binding constraint', v: 'No clinical, biological, financial or defence data has ever touched this system. Every result is CIFAR-10 or CIFAR-100.' },
+	{ k: 'The binding constraint', v: 'Every result is CIFAR-10 or CIFAR-100. Transformers are a stated target, not a demonstrated result, and no production data has touched this system.' },
 	{ k: 'What comes next', v: 'The lead time of the per-component signal over the global loss curve, then transformer scale.' },
 ];
 
@@ -197,7 +192,7 @@ const trail = [{ label: 'Home', href: '/' }, { label: 'About' }];
 
 ---
 
-<Page title="About Oxiedo: founded by Rokib Al Dhin Raadh" description={"Oxiedo was founded by Rokib Al Dhin Raadh, its CEO and the inventor of ORMAS. The founder, the origin of the research, the accountability behind the licence, and the work on opening the black box of neural networks."} ogImagePath="/og/about-v3.png" trail={trail}>
+<Page title="About Oxiedo: founded by Rokib Al Dhin Raadh" description={"Oxiedo was founded by Rokib Al Dhin Raadh, its CEO and the inventor of ORMAS. The founder, the origin of the research, how the company operates, and the work on opening the black box of neural networks."} ogImagePath="/og/about-v3.png" trail={trail}>
 	<PageBanner
 		eyebrow="ABOUT"
 		title="We are opening the black box of neural networks."
@@ -224,8 +219,11 @@ const trail = [{ label: 'Home', href: '/' }, { label: 'About' }];
 			<Eyebrow>THE FOUNDER</Eyebrow>
 			<h2 class="section-title">Founded by Rokib Al Dhin Raadh, the inventor of ORMAS.</h2>
 			<div class="ab-founder">
-				<div class="ab-note-body">
-					{founderBio.map((para) => <p>{para}</p>)}
+				<div class="ab-founder-main">
+					<div class="ab-note-body">
+						{founderBio.map((para) => <p>{para}</p>)}
+					</div>
+					<TalkVideo />
 				</div>
 				<aside class="ab-founder-card" aria-label="Founder facts">
 					<p class="ab-note-name">Rokib Al Dhin Raadh</p>
@@ -237,7 +235,6 @@ const trail = [{ label: 'Home', href: '/' }, { label: 'About' }];
 					</dl>
 				</aside>
 			</div>
-			<TalkVideo />
 		</div>
 	</section>
 
@@ -260,29 +257,6 @@ const trail = [{ label: 'Home', href: '/' }, { label: 'About' }];
 				</li>
 			))}
 		</ol>
-	</section>
-
-	<section class="band band--surface section reveal">
-		<div class="container">
-			<div class="ab-note">
-				<div class="ab-note-side">
-					<Eyebrow>ACCOUNTABILITY</Eyebrow>
-					<h2 class="section-title">A licence has to have a name on it.</h2>
-					<div class="ab-note-card">
-						<p class="ab-note-name">Rokib Al Dhin Raadh</p>
-						<p class="ab-note-role">Founder &amp; CEO</p>
-						<dl class="ab-note-facts">
-							{principalFacts.map((f) => (
-								<div><dt>{f.k}</dt><dd>{f.v}</dd></div>
-							))}
-						</dl>
-					</div>
-				</div>
-				<div class="ab-note-body">
-					{accountability.map((para) => <p>{para}</p>)}
-				</div>
-			</div>
-		</div>
 	</section>
 
 	<section class="section container reveal">
@@ -340,33 +314,28 @@ const trail = [{ label: 'Home', href: '/' }, { label: 'About' }];
 		</div>
 	</section>
 
-	<section class="band band--dark section reveal">
-		<div class="container">
-			<Eyebrow>WHAT WE ARE LOOKING FOR</Eyebrow>
-			<h2 class="ab-dark-title">We are hiring across research, commercial and regulatory.</h2>
-			<p class="ab-dark-lede">
-				A research engineer, a commercial lead, a dataset partner, and two single consultations
-				that between them unblock the largest part of the product. The commitment shape is stated
-				on each one, because some of them are not jobs.
-			</p>
-			<div class="founder-cta">
-				<Button variant="primary" href="/careers">See the open roles</Button>
-				<Button variant="secondary" href="/technology">Read the research</Button>
-			</div>
-		</div>
-	</section>
-
-	<section class="section container reveal">
-		<div class="ab-entity">
-			<div>
-				<p class="ab-entity-label">Entity</p>
-				<p>Oxiedo · The contracting entity is named in full in any agreement</p>
-			</div>
-			<div>
-				<p class="ab-entity-label">Contact</p>
-				<p>Every message is read by a person and answered within a few days.</p>
-				<Button variant="tertiary" href="/contact">Get in touch</Button>
-			</div>
+	{/* THE CLOSE, rebuilt 2026-12-14. Was a hiring band whose eyebrow was near-invisible on the
+	    ink, then a strip repeating the footer's legal line word for word and trailing into empty
+	    space. Now the two things a reader of this page can actually do, side by side: put ORMAS
+	    on a training run, or help build it. */}
+	<section class="band band--dark section reveal ab-close">
+		<div class="container ab-close-grid">
+			<article class="closing-card closing-card--lead">
+				<Eyebrow>WORK WITH US</Eyebrow>
+				<h2>Training something expensive?</h2>
+				<p>{PREBOOK.what}</p>
+				<Button variant="primary" href={PREBOOK.href}>{PREBOOK.cta}</Button>
+			</article>
+			<article class="closing-card">
+				<Eyebrow>BUILD IT WITH US</Eyebrow>
+				<h2>Hiring across research, commercial and regulatory.</h2>
+				<p>
+					A research engineer first, who owns the lead-time measurement. Then a commercial lead,
+					a dataset partner and two single consultations. The commitment shape is stated on each,
+					because some of them are not jobs.
+				</p>
+				<Button variant="secondary" href="/careers">See the open roles</Button>
+			</article>
 		</div>
 	</section>
 </Page>
