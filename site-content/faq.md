@@ -241,14 +241,6 @@ Not retroactively, and this is the honest constraint at the centre of the produc
 
 What applies to an existing model is a scoped assessment of a checkpoint, agreed per evaluation; attaching the health signal to any model, including one not built under ORMAS, is what the work is aimed at, and whether that holds is the wrapper-viability measurement, not yet run. Forward from that, models trained under ORMAS carry the record natively.
 
-#### What does the instrumentation cost in compute?
-
-Two different numbers, and conflating them would flatter the answer. In parameters the cost is a bounded constant: the bottleneck is 4,416 shared parameters and the local chain is fixed at four operations, so it does not scale with the model. In wall-clock throughput it is not a constant. The full system has been measured at 1.35× on a graph backbone and 2.16× on a CNN, and the gap between those two is unfused Python loops rather than algorithmic complexity.
-
-Most of that 1.35× is gradient surgery, which monitoring does not need. The read-only path runs none of it, and its wall-clock cost has been characterised as negligible but not separately benchmarked, so it is a measurement we will run against a team’s own configuration rather than quote. Anyone sizing a frontier run should assume the full figure until that measurement exists.
-
-Set against it is the cost of the failure it prevents. A frontier run that dies at 60 percent and is restarted blind burns thousands of GPU-hours to reach the same checkpoint twice. The telemetry is not meant as a tax on training; it is meant to stop an organisation paying for the same training more than once. How much it recovers depends on lead time over the loss curve, which is the next measurement.
-
 #### Does it modify weights? Can we stop it doing that?
 
 Read-only is the default posture, not a reduced tier. In that mode the network produces the full five layers of telemetry and changes nothing about itself.

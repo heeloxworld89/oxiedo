@@ -163,9 +163,7 @@ For a network defined under the ORMAS architecture, the training loop is wrapped
 
 #### The same model
 
-Same architecture, same inference cost, no change to the serving path. Training overhead for the full system is measured at 1.35× on a graph backbone and 2.16× on a CNN; the read-only path has not been separately benchmarked.
-
-[What the instrumentation costs in compute](/faq#overhead)
+Same architecture, same inference cost, no change to the serving path.
 
 06
 
@@ -417,7 +415,7 @@ What does it cost to run?
 
 Another dashboard, or a second model trained and maintained alongside the first.
 
-Nothing at inference: one model, at the same size and serving cost. In training, the full system measured 1.35× on a graph backbone and 2.16× on a CNN.
+Nothing at inference: one model, at the same size and serving cost.
 
 What is being compared
 
