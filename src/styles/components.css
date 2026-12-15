@@ -6058,8 +6058,12 @@ main > section:last-child.band--dark {
 	color: var(--text-primary);
 }
 
-/* ON ITS OWN PAGE THE BOX IS OPEN, AND THE ITEM SAYS SO.
+/* ON ITS OWN PAGE THE PLATE COMES UP INTO THE BAR.
    ============================================================
+   SUPERSEDED WORDING (2026-12-15): the pill now reads "Black Box / Replay", not "Black box
+   opened". The black box is not open; the house rule is "working to open", and the page is
+   the replay of an archived run. The history below is kept for the geometry reasoning. */
+/*
    Everywhere else this is a shop sign: a plate hanging from the bar on two cords under the
    words "Open the". Arriving on the page it names, the plate comes UP into the bar and the
    two halves become one pill reading "Black box opened".
@@ -11240,4 +11244,331 @@ a.talk-video-frame:focus-visible .talk-video-play {
 	.home-talk {
 		grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
 	}
+}
+
+
+/* ============================================================
+   THE RULED BAR — desktop nav, 2026-12-15
+   ============================================================
+   A hybrid of two references the founder picked from a study of twelve AI and deep-tech
+   navs: the ruled cells of an engineered bar (every item in its own hairline cell, the
+   call to action a solid block flush to the edge) and a research lab's centred wordmark
+   with three items either side. Lines, not effects, carry the structure; the one piece of
+   play is the Black Box sign, which now hangs from the bar's bottom rule.
+
+   Desktop only. Below 1160px the bar is the wordmark and the hamburger, as before, and
+   none of this applies.
+
+   THE GUTTER. The bar is full-bleed so its rules run edge to edge, but the first and last
+   cells pad themselves out to the content column, so "Technology" and "Contact us" sit on
+   the same vertical as the page's own text. --nav-col mirrors .container's max-width at
+   each tier. */
+@media (min-width: 1160px) {
+	.nav {
+		--nav-col: 1280px;
+		--nav-gutter: max(var(--space-xl), calc((100vw - var(--nav-col)) / 2 + var(--space-xl)));
+		--nav-rule: var(--border-hairline);
+		--nav-cell-pad: clamp(14px, 1.5vw, 26px);
+		border-bottom-color: var(--nav-rule);
+		/* Solid, not glass. A ruled bar is an object, and over the dark replay console the
+		   90% glass went grey and swallowed its own hairlines. */
+		background: var(--bg-base);
+	}
+
+	/* static, so the Company sheet positions against the fixed header and can span it */
+	.nav-bar {
+		position: static;
+		max-width: none;
+		padding: 0;
+		gap: 0;
+		align-items: stretch;
+	}
+
+	/* The wordmark in its own ruled cell, centred on the page rather than between its
+	   neighbours, so it stays put whatever the two sides measure. */
+	.nav .nav-logo {
+		position: absolute;
+		top: 0;
+		left: 50%;
+		translate: -50% 0;
+		height: calc(var(--nav-h) - 1px);
+		padding-inline: clamp(28px, 3vw, 48px);
+		border-inline: 1px solid var(--nav-rule);
+		font-size: calc(var(--logo-size) * 1.12);
+		z-index: 1;
+	}
+
+	.nav-links-wrap {
+		flex: 1;
+		display: flex;
+		justify-content: space-between;
+	}
+
+	.nav-links {
+		gap: 0;
+		padding: 0;
+		margin: 0;
+		align-items: stretch;
+	}
+
+	/* The accent hairline across the top of the page runs over the cell rules, not under. */
+	.nav::before { z-index: 2; }
+
+	.nav .nav-caret {
+		font-size: 8px;
+		margin-left: 2px;
+		transform: translateY(-1px);
+	}
+
+	.nav .nav-item {
+		position: static;
+		display: flex;
+	}
+
+	/* THE CELL. Full bar height, square, ruled on the side that faces the wordmark. */
+	.nav .nav-link {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		padding: 0 var(--nav-cell-pad);
+		border-radius: 0;
+		color: var(--text-primary);
+		font-weight: 500;
+		transition: background var(--duration-fast) var(--ease-out);
+	}
+
+	.nav-links--start .nav-link { border-right: 1px solid var(--nav-rule); }
+	.nav-links--end .nav-link { border-left: 1px solid var(--nav-rule); }
+	.nav-links--start .nav-item:first-child .nav-link { padding-left: var(--nav-gutter); }
+
+	.nav .nav-link:hover,
+	.nav .nav-item--has-menu:hover > .nav-link,
+	.nav .nav-item--has-menu:focus-within > .nav-link {
+		background: color-mix(in srgb, var(--text-primary) 4%, transparent);
+		color: var(--text-primary);
+	}
+
+	/* The current page: a tinted cell with the accent rule along its foot, the way a tab
+	   is marked in an instrument panel. Replaces the dark pill. */
+	.nav .nav-link[aria-current='page'] {
+		background: color-mix(in srgb, var(--text-primary) 6%, transparent);
+		color: var(--text-primary);
+	}
+
+	/* The hover underline becomes the cell's foot rule: full width, on the bar's edge. */
+	.nav .nav-link::after {
+		left: 0;
+		right: 0;
+		bottom: -1px;
+		height: 2px;
+		border-radius: 0;
+		transform: scaleX(0);
+		transition:
+			transform var(--duration-fast) var(--ease-out),
+			opacity var(--duration-fast) var(--ease-out);
+	}
+	.nav .nav-link:hover::after,
+	.nav .nav-link[aria-current='page']::after {
+		display: block;
+		left: 0;
+		right: 0;
+		opacity: 1;
+		transform: scaleX(1);
+	}
+
+	/* The square that marks the sign's cell, in the plate's own amber. */
+	.nav .nav-link--mark .nav-sign-field::before {
+		content: '';
+		display: inline-block;
+		width: 7px;
+		height: 7px;
+		margin-right: 9px;
+		background: var(--sign-amber);
+		vertical-align: 1px;
+	}
+
+	/* The plate hangs from the bar's bottom rule: the anchor is now full height, so the
+	   existing `top: calc(100% + var(--cord))` starts the cords on the rule itself. */
+	.nav .nav-link--mark { --cord: 18px; }
+	.nav .nav-link--mark[aria-current='page'] {
+		padding: 0 var(--nav-cell-pad);
+	}
+	.nav .nav-link--mark[aria-current='page']::after { display: block; }
+
+	/* THE CALL TO ACTION: a solid ink cell flush to the right edge, padded out to the
+	   content column like the first cell. */
+	.nav-cta {
+		display: flex;
+	}
+
+	.nav-contact {
+		display: flex;
+		align-items: center;
+		padding: 0 var(--nav-gutter) 0 clamp(24px, 2.4vw, 40px);
+		background: var(--bg-dark);
+		color: var(--text-on-dark);
+		font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+		font-size: var(--text-nav);
+		font-weight: 600;
+		text-decoration: none;
+		transition: background var(--duration-fast) var(--ease-out);
+	}
+	.nav-contact:hover,
+	.nav-contact:focus-visible {
+		background: var(--accent-dark);
+		color: var(--text-on-dark);
+	}
+
+	/* ---- THE COMPANY SHEET ----
+	   Full-bleed, ruled into cells on the bar's own grid, opened after a short dwell so a
+	   pointer crossing the bar does not flash it (Baymard and NN/g put the threshold at
+	   300-500 ms; 160 ms is enough to ignore a pass-through without feeling slow). */
+	.nav-menu--sheet {
+		top: 100%;
+		left: 0;
+		right: 0;
+		width: auto;
+		min-width: 0;
+		max-width: none;
+		transform: translateY(-4px);
+		margin-top: 1px;
+		padding: 0;
+		display: grid;
+		grid-template-columns:
+			calc(var(--nav-gutter) + 15rem)
+			repeat(3, minmax(0, 1fr))
+			minmax(0, 1.35fr);
+		background: var(--bg-base);
+		border: 0;
+		border-bottom: 1px solid var(--nav-rule);
+		border-radius: 0;
+		box-shadow: 0 40px 60px -40px color-mix(in srgb, var(--text-primary) 45%, transparent);
+		transition:
+			opacity var(--duration-fast) var(--ease-out),
+			transform var(--duration-fast) var(--ease-out),
+			visibility 0s linear var(--duration-fast);
+	}
+	.nav-item--has-menu:hover .nav-menu--sheet,
+	.nav-item--has-menu:focus-within .nav-menu--sheet {
+		transform: translateY(0);
+		transition-delay: 160ms, 160ms, 0s;
+	}
+	.nav-item--has-menu:focus-within .nav-menu--sheet { transition-delay: 0s; }
+	.nav-menu--sheet::before { top: -12px; height: 12px; }
+
+	.nav-menu--sheet > ul {
+		display: contents;
+	}
+
+	.nav-sheet-intro,
+	.nav-menu--sheet a.nav-sheet-link,
+	.nav-menu--sheet a.nav-sheet-feature {
+		padding: clamp(22px, 2vw, 30px) clamp(20px, 2vw, 30px) clamp(26px, 2.4vw, 36px);
+		border-right: 1px solid var(--nav-rule);
+	}
+
+	.nav-sheet-intro {
+		padding-left: var(--nav-gutter);
+		display: flex;
+		flex-direction: column;
+		gap: 14px;
+	}
+
+	.nav-menu--sheet p { margin: 0; }
+
+	.nav-sheet-label {
+		font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+		font-size: var(--text-eyebrow);
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: var(--text-muted);
+	}
+
+	.nav-sheet-lede {
+		font-size: var(--text-small);
+		line-height: 1.5;
+		color: var(--text-secondary);
+	}
+
+	.nav-sheet-proof {
+		margin-top: auto;
+		font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+		font-size: var(--text-eyebrow);
+		line-height: 1.6;
+		color: var(--text-muted);
+	}
+
+	.nav-menu--sheet a.nav-sheet-link {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		justify-content: flex-start;
+		gap: 0;
+		height: 100%;
+		border-radius: 0;
+		color: var(--text-primary);
+		transition: background var(--duration-fast) var(--ease-out);
+	}
+	.nav-menu--sheet a.nav-sheet-link:hover {
+		background: color-mix(in srgb, var(--text-primary) 4%, transparent);
+		color: var(--text-primary);
+	}
+
+	.nav-sheet-num {
+		font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+		font-size: var(--text-eyebrow);
+		color: var(--text-muted);
+		margin-bottom: clamp(28px, 3vw, 44px);
+	}
+
+	.nav-sheet-link .nav-menu-label {
+		font-size: var(--text-nav);
+	}
+
+	.nav-sheet-link:hover .nav-menu-label { color: var(--accent-mid); }
+
+	.nav-sheet-desc {
+		margin-top: 6px;
+		font-size: 13px;
+		line-height: 1.5;
+		color: var(--text-secondary);
+	}
+
+	.nav-menu--sheet a.nav-sheet-feature {
+		display: flex;
+		flex-direction: column;
+		gap: 0;
+		border-right: 0;
+		border-radius: 0;
+		padding-right: var(--nav-gutter);
+		background: var(--bg-dark);
+		color: var(--text-on-dark);
+		text-decoration: none;
+	}
+	.nav-sheet-feature .nav-sheet-label { color: var(--status-upcoming-on-dark); }
+
+	.nav-sheet-quote {
+		margin-top: 18px;
+		font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+		font-size: clamp(1.125rem, 1.5vw, 1.375rem);
+		line-height: 1.3;
+		color: var(--text-on-dark);
+	}
+	.nav-sheet-quote em { color: var(--chart-ormas-on-dark); }
+
+	.nav-sheet-go {
+		margin-top: 18px;
+		font-size: var(--text-small);
+		font-weight: 600;
+		color: var(--accent-on-dark);
+	}
+	.nav-sheet-feature:hover .nav-sheet-go { text-decoration: underline; text-underline-offset: 4px; }
+}
+
+@media (min-width: 1600px) { .nav { --nav-col: 1440px; } }
+@media (min-width: 1920px) { .nav { --nav-col: 1560px; } }
+@media (min-width: 2400px) { .nav { --nav-col: 1680px; } }
+
+@media (prefers-reduced-motion: reduce) {
+	.nav-menu--sheet { transition: none; }
 }

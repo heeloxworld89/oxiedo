@@ -21,25 +21,28 @@ const links: Array<{
 	/** Lifts the label to the accent colour and a heavier weight. One item only —
 	 *  see the note on .nav-link--mark. A second marked item would be no mark. */
 	mark?: boolean;
-	children?: Array<{ href: string; label: string; meta?: string }>;
+	children?: Array<{ href: string; label: string; meta?: string; desc?: string }>;
+	/** Which side of the centred wordmark the item sits on, on desktop. */
+	side: 'start' | 'end';
 }> = [
-	{ href: '/technology', label: 'Technology' },
-	{ href: '/black-box', label: 'Open the Black Box', mark: true },
+	{ href: '/technology', label: 'Technology', side: 'start' },
+	{ href: '/black-box', label: 'Open the Black Box', mark: true, side: 'start' },
 	// Compute is the commercial consequence of the research, so it sits next to it.
-	{ href: '/compute', label: 'Compute' },
+	{ href: '/compute', label: 'Compute', side: 'start' },
 	// /manifesto left the top level 2026-12-15 (founder's call): the bar is what Oxiedo does; the
 	// manifesto is where it is going. It sits one level down, under Company, beside About.
 	// FAQ is top level. It answers the questions that stop an evaluation, and burying it one level
 	// down meant the readers who most needed it never found it.
 	// /data left the bar 2026-12-14; it stays in the footer legal bar as the privacy notice.
-	{ href: '/faq', label: 'FAQ' },
+	{ href: '/faq', label: 'FAQ', side: 'end' },
 	{
 		href: '/about',
 		label: 'Company',
+		side: 'end',
 		children: [
-			{ href: '/about', label: 'About' },
-			{ href: '/manifesto', label: 'Manifesto' },
-			{ href: '/careers', label: 'Careers' },
+			{ href: '/about', label: 'About', desc: 'The company building ORMAS, the founder and the research behind it.' },
+			{ href: '/manifesto', label: 'Manifesto', desc: 'Where the work is going, and what we hold ourselves to.' },
+			{ href: '/careers', label: 'Careers', desc: 'Research and engineering roles on the training stack.' },
 		],
 	},
 ];
@@ -53,34 +56,30 @@ const isCurrent = (href: string) => path === href || path.startsWith(href + '/')
 		<Logo class="nav-logo" />
 
 		<nav class="nav-links-wrap" aria-label="Primary">
-			<ul class="nav-links">
-				{links.map((link) => (
+			{(['start', 'end'] as const).map((side) => (
+			<ul class={`nav-links nav-links--${side}`}>
+				{links.filter((link) => link.side === side).map((link) => (
 					<li class={link.children ? 'nav-item nav-item--has-menu' : 'nav-item'}>
 						<a
 							href={link.href}
 							class={link.mark ? 'nav-link nav-link--mark' : 'nav-link'}
 							aria-current={isCurrent(link.href) ? 'page' : undefined}
-							{...(link.mark
-								? { 'aria-label': isCurrent(link.href) ? 'BlackBox opened' : link.label }
-								: {})}
+							{...(link.mark ? { 'aria-label': link.label } : {})}
 						>
-							{/* TWO STATES, AND THEY SAY DIFFERENT THINGS.
-							    Off this page it is a shop sign: the bracket carries the first words and
-							    the plate swinging under it carries the name, inside one anchor so the
-							    accessible name is the whole of "Open the Black Box" and it is a single
-							    tab stop.
-							    On the page itself the plate has been RAISED INTO THE BAR and the item
-							    reads "Black box opened" — one pill, past tense, no cords. Moving the
-							    sign up and leaving the label saying "open the" was the half-measure:
-							    the sentence has to change with the state, or the animation is
-							    decoration. Here the visible text IS the accessible name, so no
-							    aria-label overrides it. */}
+							{/* TWO STATES. Off this page it is a shop sign: the cell carries "Open the" and
+							    the plate hangs from the bar's bottom rule on two cords, inside one anchor
+							    so the accessible name is the whole of "Open the Black Box" and it is a
+							    single tab stop.
+							    On the page itself the plate is RAISED INTO THE CELL and reads "Black Box"
+							    with a "Replay" tag, because that is what the page is: the replay of an
+							    archived run. It used to read "BlackBox opened", which claims the black box
+							    is open. It is not; the house rule is "working to open". */}
 							{link.mark ? (
 								isCurrent(link.href)
 									? (
 										<span class="nav-sign-opened">
-											<span class="nav-sign-name">BlackBox</span>
-											<span class="nav-sign-state">Opened</span>
+											<span class="nav-sign-name">Black Box</span>
+											<span class="nav-sign-state">Replay</span>
 										</span>
 									)
 									: (
@@ -94,26 +93,42 @@ const isCurrent = (href: string) => path === href || path.startsWith(href + '/')
 						</a>
 
 						{link.children && (
-							<div class="nav-menu">
+							<div class="nav-menu nav-menu--sheet">
+								{/* A RULED SHEET, the bar's own grid carried down: an intro cell on the
+								    content edge, one numbered cell per page, and the manifesto's line in
+								    the last cell. Descriptions say what is behind each link before it is
+								    followed, which a bare label cannot. */}
+								<div class="nav-sheet-intro">
+									<p class="nav-sheet-label">{link.label}</p>
+									<p class="nav-sheet-lede">The company building ORMAS, working to open the black box of neural networks.</p>
+									<p class="nav-sheet-proof">383 controlled experiments · 67 archived runs · 2 preprints</p>
+								</div>
 								<ul>
-									{link.children.map((child) => (
+									{link.children.map((child, i) => (
 										<li>
-											<a href={child.href}>
+											<a href={child.href} class="nav-sheet-link">
+												<span class="nav-sheet-num">{String(i + 1).padStart(2, '0')}</span>
 												<span class="nav-menu-label">{child.label}</span>
-												{child.meta && <span class="nav-menu-meta">{child.meta}</span>}
+												{child.desc && <span class="nav-sheet-desc">{child.desc}</span>}
 											</a>
 										</li>
 									))}
 								</ul>
+								<a href="/manifesto" class="nav-sheet-feature">
+									<span class="nav-sheet-label">From the manifesto</span>
+									<span class="nav-sheet-quote">If the black box opens, learning <em>leaves the data centre.</em></span>
+									<span class="nav-sheet-go">Read the manifesto →</span>
+								</a>
 							</div>
 						)}
 					</li>
 				))}
 			</ul>
+			))}
 		</nav>
 
 		<div class="nav-cta">
-			<Button variant="primary" size="small" href="/contact">Contact Us</Button>
+			<a href="/contact" class="nav-contact">Contact us</a>
 		</div>
 
 		<button

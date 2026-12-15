@@ -286,16 +286,24 @@ for (const w of [1160, 1200, 1280, 1339, 1440, 1728]) {
 		const links = [...document.querySelectorAll('.nav-links > li > .nav-link')];
 		const r = links.map((l) => l.getBoundingClientRect());
 		const cta = document.querySelector('.nav-cta').getBoundingClientRect();
+		const logo = document.querySelector('.nav .nav-logo').getBoundingClientRect();
 		return {
 			count: links.length,
 			rows: new Set(r.map((x) => Math.round(x.top))).size,
 			heights: [...new Set(r.map((x) => Math.round(x.height)))],
 			gap: Math.round(cta.left - r[r.length - 1].right),
+			// The wordmark is centred absolutely in its own cell, so nothing in the flow
+			// keeps the two link groups off it: measured, the nearest edge on each side.
+			logoClear: Math.round(Math.min(...r.map((x) =>
+				x.right <= logo.left ? logo.left - x.right : x.left >= logo.right ? x.left - logo.right : -1))),
 		};
 	});
 	ok(m.rows === 1, `nav ${w}px: the links stay on one row (${m.rows})`);
 	ok(m.heights.length === 1, `nav ${w}px: every link is the same height (${m.heights.join('/')}px)`);
-	ok(m.gap >= 8, `nav ${w}px: the links clear the Contact Us button (${m.gap}px)`);
+	// RULED CELLS (2026-12-15): the last cell meets the Contact block edge to edge by design,
+	// so the test is that they do not OVERLAP, not that they keep a margin.
+	ok(m.gap >= 0, `nav ${w}px: the links do not overlap the Contact block (${m.gap}px)`);
+	ok(m.logoClear >= 0, `nav ${w}px: no link runs under the centred wordmark (${m.logoClear}px)`);
 	await page.close();
 }
 
@@ -303,7 +311,7 @@ for (const w of [1160, 1200, 1280, 1339, 1440, 1728]) {
 //
 // Off the page it names it is a shop sign: "Open the" in the bar with a plate hanging under
 // it on two cords. ON that page the plate has come up INTO the bar and the two halves are
-// one pill reading "Black box opened" — past tense, no cords, nothing left hanging.
+// one pill reading "Black Box / Replay", no cords, nothing left hanging.
 //
 // Moving the plate up and leaving the label saying "open the" was the half-measure, and it
 // shipped: an instruction still standing beside a thing that had already happened. The
@@ -386,15 +394,17 @@ for (const w of [1160, 1200, 1280, 1339, 1440, 1728]) {
 		};
 	});
 	ok(!here.missing, 'sign on its own page: the opened pill exists');
-	ok(here.parts[0] === 'BlackBox' && here.parts[1] === 'Opened',
-		`sign on its own page: it reads BlackBox / Opened (got "${here.parts.join(' / ')}")`);
+	// "Black Box / Replay", not "BlackBox / Opened" (2026-12-15): the black box is not open,
+	// and the house rule is "working to open". The page is the replay of an archived run.
+	ok(here.parts[0] === 'Black Box' && here.parts[1] === 'Replay',
+		`sign on its own page: it reads Black Box / Replay (got "${here.parts.join(' / ')}")`);
 	ok(here.faces[0] === here.neighbour.font && here.faces[1] === here.neighbour.font,
 		`sign on its own page: both halves use the nav's own face (${here.faces[0].split(',')[0]})`);
 	ok(here.sizes[0] === here.neighbour.size,
 		`sign on its own page: the name is the row's size (${here.sizes[0]} vs ${here.neighbour.size})`);
 	// The two spans concatenate to "BlackBoxOpened" with no space, so the name is stated.
-	ok(here.ariaName === 'BlackBox opened',
-		`sign on its own page: the accessible name has its space ("${here.ariaName}")`);
+	ok(here.ariaName === 'Open the Black Box',
+		`sign on its own page: the accessible name is the item's own ("${here.ariaName}")`);
 	ok(!here.stillHanging, 'sign on its own page: nothing is left hanging');
 	ok(here.current, 'sign on its own page: it is marked as the current page');
 	ok(here.heights.length === 1,
