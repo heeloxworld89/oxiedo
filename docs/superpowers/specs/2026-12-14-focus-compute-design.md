@@ -202,8 +202,10 @@ boundary). "What that record is for" stays, with the ML engineer reader first.
   depend on `/licensing`). Target 30–40 visible.
 - Status edits per the audit (`not-established`, `peer-review`, `gdpr-position`, `soc2`,
   `who-are-you`, `how-much-exists`, `contact`).
-- Align overhead with `/black-box`: 1.35× graph, 2.16× CNN; read-only path not separately
-  benchmarked.
+- ~~Align overhead with `/black-box`: 1.35× graph, 2.16× CNN; read-only path not separately
+  benchmarked.~~ SUPERSEDED 2026-12-15 (founder's call, #17): the overhead is engineering
+  work in progress, not a standing property, so the figures are removed from the site
+  entirely. Do not reintroduce them.
 - Repoint every `link` that targets a deactivated route.
 - Count in the banner ("60 questions") updated from data, not hand-typed.
 

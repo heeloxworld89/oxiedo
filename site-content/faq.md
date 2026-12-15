@@ -7,7 +7,7 @@
 ---
 FAQ
 
-## 48 questions an ML team asks about ORMAS.
+## 47 questions an ML team asks about ORMAS.
 
 These are the questions an ML team asks when it evaluates ORMAS, followed by the ones a security review and a procurement process add, including those with uncomfortable answers. Where something is not established, it says so and says why.
 

@@ -492,10 +492,6 @@ No transformer, tabular or customer data yet. M3 is the move to credit-risk and 
 
 Today it handles dead layers and units on small vision models. Loss spikes, divergence and label noise are planned; tabular, credit and medical images are M3; transformers come after the seed. Inference-time drift, deliberate attacks on a model and frontier-scale LLM pre-training are not supported. Where nothing is broken, ORMAS ties or trails, which is why the product is the monitor and the record, not a training replacement.
 
-#### It costs more to train.
-
-About 2.6× wall-clock on the lesion run (799 s against 312 s) and +15,867 parameters (+2.56%), measured on one seed.
-
 #### Detection has not been measured, and one pilot was negative.
 
 Precision, recall and delay against known faults are M2. A pilot using disagreement between parts to flag mislabelled samples was negative (AUROC ≈ 0.51 against ≈ 0.97 for plain per-sample loss), and V2 changed course because of it.

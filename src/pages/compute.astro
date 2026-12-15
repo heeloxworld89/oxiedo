@@ -26,6 +26,12 @@ import { markets } from '../data/markets';
 import '../styles/compute.css';
 
 const m = markets['ai-training'];
+// THE COUNT IS READ FROM THE LIST (2026-12-15). The heading said a fixed number, and when an
+// objection was removed (the training-overhead one, #17) the page went on promising one more
+// than it showed. Counted here, it cannot drift.
+const COUNT_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+const objectionWord = COUNT_WORDS[m.objections.length] ?? String(m.objections.length);
+const objectionHeading = `${objectionWord[0].toUpperCase()}${objectionWord.slice(1)} objections, answered before they are raised.`;
 const headline = m.evidence[0];
 const question = 'Is this run failing, and where?';
 
@@ -244,10 +250,10 @@ const toc = [
 
 			<section class="mk-section" id="objections">
 				<Eyebrow>THE OBJECTIONS</Eyebrow>
-				<h2 class="section-title">Four objections, answered before they are raised.</h2>
+				<h2 class="section-title">{objectionHeading}</h2>
 				<p class="mk-section-lede">
-					A repeated objection is a gap in what we have explained, not a nuisance. These are the
-					four we expect from an ML team, in the words an ML lead actually uses.
+					A repeated objection is a gap in what we have explained, not a nuisance. These are the{' '}
+					{objectionWord} we expect from an ML team, in the words an ML lead actually uses.
 				</p>
 				<div class="mk-objections">
 					{m.objections.map((o, i) => (

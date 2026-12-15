@@ -157,6 +157,13 @@ const objections = [
 	},
 ];
 
+// THE COUNT IS READ FROM THE LIST (2026-12-15). The heading said a fixed number, and when an
+// objection was removed (the training-overhead one, #17) the page went on promising one more
+// than it showed. Counted here, it cannot drift.
+const OBJECTION_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+const objectionWord = OBJECTION_WORDS[objections.length] ?? String(objections.length);
+const objectionHeading = `${objectionWord[0].toUpperCase()}${objectionWord.slice(1)} objections, answered before they are raised.`;
+
 // Two questions that were given one name. Splitting them is the page's
 // argument, and the left column has to be written with real respect: it is a
 // serious research programme that is honest about its own difficulty, and
@@ -361,7 +368,7 @@ const trail = [{ label: 'Home', href: '/' }, { label: 'The black box' }];
 
 	<section class="section container">
 		<Eyebrow>BEFORE THE QUESTIONS</Eyebrow>
-		<h2>Ten objections, answered before they are raised.</h2>
+		<h2>{objectionHeading}</h2>
 		<p class="demo-intro">
 			These are the questions a technical evaluation asks in its first five minutes, in the words
 			a reader actually uses. The limits come first, because a page that lists only what worked

@@ -92,6 +92,11 @@ if [ -d dist ]; then
   # open", never "opening" or "opens", in any page, meta tag, JSON-LD or llms file.
   HITS=$(grep -rniE 'opening the black box|opens the black box' dist --include=*.html --include=*.txt --include=*.xml 2>/dev/null || true)
   if [ -n "$HITS" ]; then echo "  'opening/opens the black box' is in the output (say 'working to open'):"; echo "$HITS" | cut -c1-200; C4=1; fi
+  # (f) 2026-12-15, founder's call (#17): the training-overhead figures are engineering work in
+  # progress, not a standing cost, and are off the site. Rendered pages and llms files only: the
+  # replay JSON carries weight norms such as 2.16 that are data, not the claim.
+  HITS=$(grep -rnoiE '.{0,40}(1\.35|2\.16|2\.6) ?(×|x)([^0-9a-z]|$).{0,40}|.{0,40}wall-clock (overhead|cost).{0,40}' dist --include=*.html --include=*.txt 2>/dev/null || true)
+  if [ -n "$HITS" ]; then echo "  A training-overhead figure is back in the output (removed in #17):"; echo "$HITS" | cut -c1-200; C4=1; fi
   if [ "$C4" -eq 0 ]; then echo "  clean"; else FAIL=1; fi
 else echo "  no dist/ yet"; fi
 

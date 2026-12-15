@@ -1116,6 +1116,16 @@ main > section:last-child.band--dark {
 	text-decoration: underline;
 }
 
+/* THE FOOTER KEEPS ITS OWN HOVER (2026-12-15). The hovers above change opacity and add an
+   underline; they never set a colour, so base.css's (0,3,1) a:hover repainted every footer
+   link --accent-mid on --bg-dark: 1.90:1, the words all but gone under the pointer. Found by
+   hovering every link on every page. The footer holds no prose links, so pinning the on-dark
+   colour here at (0,4,1) overrides nothing it should not. */
+.footer a:not(.btn):not(.nav-link):hover,
+.footer a:not(.btn):not(.nav-link):focus-visible {
+	color: var(--text-on-dark);
+}
+
 .footer-nav-note {
 	font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
 	font-size: var(--text-eyebrow);
@@ -5286,6 +5296,13 @@ main > section:last-child.band--dark {
 .page-banner-trail a:hover {
 	color: var(--accent-on-dark);
 	opacity: 1;
+}
+/* At (0,2,1) the colour above never applied: base.css's (0,3,1) a:hover won and painted the
+   crumb --accent-mid on the ink, 1.90:1 (2026-12-15, found by hovering every link). The
+   opacity applied, the colour did not. Restated at (0,4,1) so the intended on-dark accent wins. */
+.page-banner-trail a:not(.btn):not(.nav-link):hover,
+.page-banner-trail a:not(.btn):not(.nav-link):focus-visible {
+	color: var(--accent-on-dark);
 }
 
 .page-banner-trail [aria-current='page'] {
@@ -11051,6 +11068,12 @@ main > section:last-child.band--dark {
 }
 
 .hero-news:hover { background: color-mix(in oklab, var(--accent-on-dark) 14%, transparent); }
+/* THE TEXT KEEPS ITS COLOUR ON HOVER (2026-12-15). base.css repaints every hovered link
+   --accent-mid at (0,3,1), which beat .hero-news's own --text-on-dark: on the dark hero the
+   words went indigo on navy and all but vanished, exactly as the pill was pointed at. Same
+   selector shape plus the class, so it wins by specificity and not by source order. */
+a.hero-news:not(.btn):not(.nav-link):hover,
+a.hero-news:not(.btn):not(.nav-link):focus-visible { color: var(--text-on-dark); }
 
 .hero-news-tag {
 	flex: none;

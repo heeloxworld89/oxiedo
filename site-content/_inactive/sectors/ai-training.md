@@ -157,23 +157,19 @@ What it asks for One line around the training loop
 
 **THE OBJECTIONS**
 
-### Four objections, answered before they are raised.
+### Three objections, answered before they are raised.
 
-A repeated objection is a gap in what we have explained, not a nuisance. These are the four we expect in this market, in the words a buyer actually uses.
+A repeated objection is a gap in what we have explained, not a nuisance. These are the three we expect in this market, in the words a buyer actually uses.
 
 01 — We already have monitoring. Why would we add another dashboard?
 
 Nobody should, and we do not ship one. The alarm exports to wherever the team already looks: JSONL, a webhook, or the existing experiment tracker. Nobody adopts a second place to look, and a product that requires them to is a product that gets switched off in month two. What changes is not where the team looks, but what is in the alert: a component name and a step number instead of a curve.
 
-02 — What does the instrumentation cost us in throughput?
-
-The honest answer is that the full system carries a measured overhead of 1.35× on a graph backbone, and that most of it is gradient surgery that monitoring does not need. The read-only path runs none of that. Its wall-clock cost has been characterised as negligible in the technical account and has not been separately benchmarked, so it is a measurement we will run against the customer configuration rather than quote.
-
-03 — This has never been run on a transformer.
+02 — This has never been run on a transformer.
 
 Correct, and ten minutes of reading would establish it, so we state it first. The architecture is demonstrated on fully-connected, CNN and ResNet families. The monitoring half of a transformer port is the cheap half, a local readout on intermediate activations already demonstrated on a non-graph backbone. The correction half is the expensive one, and it is not the half anyone wants on a run that size.
 
-04 — Our failures are hardware, not model pathology. Half of Llama 3's were GPUs.
+03 — Our failures are hardware, not model pathology. Half of Llama 3's were GPUs.
 
 Also correct, and a monitor does not fix a dead GPU. The distinction that matters is between a job that crashes and a job that keeps running while getting worse. A crash is detected by the orchestrator in seconds. Silent degradation is the one that consumes the full budget and produces a model that gets thrown away, and it is the one nothing currently catches.
 

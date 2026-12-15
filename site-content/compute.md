@@ -177,9 +177,9 @@ The aim is that a run which breaks is diagnosed by component instead of rewound 
 
 **THE OBJECTIONS**
 
-### Four objections, answered before they are raised.
+### Three objections, answered before they are raised.
 
-A repeated objection is a gap in what we have explained, not a nuisance. These are the four we expect from an ML team, in the words an ML lead actually uses.
+A repeated objection is a gap in what we have explained, not a nuisance. These are the three we expect from an ML team, in the words an ML lead actually uses.
 
 01 — We already have monitoring. Why would we add another dashboard?
 

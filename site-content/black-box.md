@@ -133,7 +133,7 @@ The same record is what a validator, a change-control reviewer or a data owner's
 
 **BEFORE THE QUESTIONS**
 
-### Ten objections, answered before they are raised.
+### Nine objections, answered before they are raised.
 
 These are the questions a technical evaluation asks in its first five minutes, in the words a reader actually uses. The limits come first, because a page that lists only what worked is a marketing page wearing a lab coat.
 
