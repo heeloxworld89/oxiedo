@@ -1166,12 +1166,37 @@ export class Anatomy {
 				ctx.fillText(it.text, cx, y);
 			}
 		};
-		/** Width one stage's reading may take before it has to stack. */
-		const stageBudget = cssW / Math.max(1, this.stages.length) - 10;
-		const sayFit = (parts: string[], x: number, y: number) => {
-			const joined = parts.join(' · ');
-			if (parts.length < 2 || ctx.measureText(joined).width <= stageBudget) {
-				say(joined, x, y);
+		/* THE RAIL DECIDES ONCE, FROM WHERE THE LABELS ACTUALLY LAND (2026-12-15).
+		   The budget used to be cssW / stages - 10, an equal share of the width. The
+		   stages are not evenly spaced — the projection pulls them together and say()
+		   clamps the first one inward off the edge — so on a 412px phone the share was
+		   ~122px while the centres sat ~110px apart, the joined reading (~113px) passed
+		   the test, and the rail printed "health 0.32 · wn 3health 0.47". Now the
+		   joined readings are measured at their clamped positions, and if any two
+		   neighbours would come within GAP of each other, every stage stacks: one
+		   layout for the whole rail, never a mix of joined and stacked readings.
+
+		   It measures a fixed widest reading, not the live one: the numbers change as
+		   the run plays ("wn 3.38" becomes "wn 12.41"), and a test on the live text
+		   would flip the rail between the two layouts mid-replay at a borderline width.
+		   Measured this way the layout depends on the geometry alone. Two digits before
+		   the point: the largest weight norm in any archived run is 89.98 (adversarial);
+		   a three-digit template stacked a 768px tablet that had room to spare. */
+		const GAP = 8;
+		const WIDEST = 'health 0.00 · wn 00.00';
+		const railStacks = (xs: number[]) => {
+			const half = ctx.measureText(WIDEST).width / 2;
+			const boxes = xs
+				.map((x) => {
+					const cx = clamp(x, half + 4, cssW - half - 4);
+					return { l: cx - half, r: cx + half };
+				})
+				.sort((a, b) => a.l - b.l);
+			return boxes.some((b, i) => i > 0 && b.l < boxes[i - 1].r + GAP);
+		};
+		const sayFit = (parts: string[], x: number, y: number, stack: boolean) => {
+			if (parts.length < 2 || !stack) {
+				say(parts.join(' · '), x, y);
 				return;
 			}
 			parts.forEach((p, k) => say(p, x, y + k * 11));
@@ -1216,24 +1241,27 @@ export class Anatomy {
 		   dropped — a stage with no reading reads as a stage with no reading. */
 		if (ink) {
 			ctx.font = REG9;
-			for (const s of this.stages) {
-				const cxs = P(s.x, 0, 0).x;
+			const readings = this.stages.map((s) => {
 				const n = node(s.id);
 				const destroyed = (n?.weight_norm ?? null) === 0;
-
-				ctx.fillStyle = destroyed ? WARN : AMBER;
-				say(destroyed ? 'destroyed' : (n?.state ?? '—'), cxs, railBot);
-				ctx.fillStyle = DIM;
-				sayFit(
-					destroyed
+				return {
+					x: P(s.x, 0, 0).x,
+					state: destroyed ? 'destroyed' : (n?.state ?? '—'),
+					destroyed,
+					parts: destroyed
 						? ['weight norm 0.00']
 						: [
 								`health ${clamp(n?.goodness ?? 0, 0, 1).toFixed(2)}`,
 								`wn ${(n?.weight_norm ?? 0).toFixed(2)}`,
 							],
-					cxs,
-					railBot + 11,
-				);
+				};
+			});
+			const stack = railStacks(readings.map((r) => r.x));
+			for (const r of readings) {
+				ctx.fillStyle = r.destroyed ? WARN : AMBER;
+				say(r.state, r.x, railBot);
+				ctx.fillStyle = DIM;
+				sayFit(r.parts, r.x, railBot + 11, stack);
 			}
 		}
 
