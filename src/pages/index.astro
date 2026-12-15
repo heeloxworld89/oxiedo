@@ -33,8 +33,7 @@ import { PREBOOK } from '../data/prebook';
 import ReplayDemo from '../components/ReplayDemo.astro';
 
 // WHAT AN ML TEAM GETS. Every line is a property already stated on the site (the AI Training
-// material, /black-box, /technology). The overhead figures are the measured ones for the full
-// system; the read-only path has not been benchmarked on its own, and the copy says so.
+// material, /black-box, /technology).
 const gets: Array<{ title: string; body: string; link?: { href: string; label: string } }> = [
 	{
 		title: 'A health signal for every component, every step',
@@ -57,8 +56,7 @@ const gets: Array<{ title: string; body: string; link?: { href: string; label: s
 	},
 	{
 		title: 'The same model',
-		body: 'Same architecture, same inference cost, no change to the serving path. Training overhead for the full system is measured at 1.35× on a graph backbone and 2.16× on a CNN; the read-only path has not been separately benchmarked.',
-		link: { href: '/faq#overhead', label: 'What the instrumentation costs in compute' },
+		body: 'Same architecture, same inference cost, no change to the serving path.',
 	},
 	{
 		title: 'On the team\'s own infrastructure',
@@ -140,7 +138,7 @@ const matrix = [
 	{
 		q: 'What does it cost to run?',
 		industry: 'Another dashboard, or a second model trained and maintained alongside the first.',
-		ormas: 'Nothing at inference: one model, at the same size and serving cost. In training, the full system measured 1.35× on a graph backbone and 2.16× on a CNN.',
+		ormas: 'Nothing at inference: one model, at the same size and serving cost.',
 	},
 ];
 

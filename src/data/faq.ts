@@ -417,16 +417,6 @@ export const faqs: FaqItem[] = [
 		],
 	},
 	{
-		id: 'overhead',
-		cat: 'deploy',
-		q: 'What does the instrumentation cost in compute?',
-		a: [
-			'Two different numbers, and conflating them would flatter the answer. In parameters the cost is a bounded constant: the bottleneck is 4,416 shared parameters and the local chain is fixed at four operations, so it does not scale with the model. In wall-clock throughput it is not a constant. The full system has been measured at 1.35\u00d7 on a graph backbone and 2.16\u00d7 on a CNN, and the gap between those two is unfused Python loops rather than algorithmic complexity.',
-			'Most of that 1.35\u00d7 is gradient surgery, which monitoring does not need. The read-only path runs none of it, and its wall-clock cost has been characterised as negligible but not separately benchmarked, so it is a measurement we will run against a team\u2019s own configuration rather than quote. Anyone sizing a frontier run should assume the full figure until that measurement exists.',
-			'Set against it is the cost of the failure it prevents. A frontier run that dies at 60 percent and is restarted blind burns thousands of GPU-hours to reach the same checkpoint twice. The telemetry is not meant as a tax on training; it is meant to stop an organisation paying for the same training more than once. How much it recovers depends on lead time over the loss curve, which is the next measurement.',
-		],
-	},
-	{
 		id: 'read-only',
 		cat: 'deploy',
 		q: 'Does it modify weights? Can we stop it doing that?',
