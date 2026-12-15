@@ -11401,7 +11401,10 @@ a.talk-video-frame:focus-visible .talk-video-play {
 		align-items: center;
 		gap: 10px;
 		padding: 0 var(--nav-edge) 0 clamp(24px, 2.2vw, 36px);
-		background: var(--bg-dark);
+		/* INDIGO, the site's call-to-action colour (the mobile menu's Contact button is the
+		   same). It was ink until 2026-12-15, and ink sat flush on the dark hero below the
+		   bar, so the block read as part of the hero rather than as the one action in it. */
+		background: var(--accent-dark);
 		color: var(--text-on-dark);
 		font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 		font-size: var(--text-nav);
@@ -11411,7 +11414,7 @@ a.talk-video-frame:focus-visible .talk-video-play {
 	}
 	.nav .nav-cta a.nav-contact:hover,
 	.nav .nav-cta a.nav-contact:focus-visible {
-		background: var(--accent-dark);
+		background: color-mix(in srgb, var(--accent-dark) 78%, var(--text-primary));
 	}
 
 	.nav-contact-arrow,
