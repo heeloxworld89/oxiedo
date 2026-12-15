@@ -188,10 +188,6 @@ export const markets: Record<string, MarketDeep> = {
 				a: 'Nobody should, and we do not ship one. The alarm exports to wherever the team already looks: JSONL, a webhook, or the existing experiment tracker. Nobody adopts a second place to look, and a product that requires them to is a product that gets switched off in month two. What changes is not where the team looks, but what is in the alert: a component name and a step number instead of a curve.',
 			},
 			{
-				q: 'What does the instrumentation cost us in throughput?',
-				a: 'The honest answer has two numbers. The full system carries a measured wall-clock overhead of 1.35× on a graph backbone and 2.16× on a CNN, and the gap between the two is unfused Python loops rather than algorithmic complexity. Most of it is gradient surgery that monitoring does not need, and the read-only path runs none of that. Its wall-clock cost has been characterised as negligible in the technical account and has not been separately benchmarked, so it is a measurement we will run against the team\'s own configuration rather than quote. Anyone sizing a large run should assume the full figure until that measurement exists.',
-			},
-			{
 				q: 'This has never been run on a transformer.',
 				a: 'Correct, and ten minutes of reading would establish it, so we state it first. The architecture is demonstrated on fully-connected, CNN and ResNet families. The monitoring half of a transformer port is the cheap half, a local readout on intermediate activations already demonstrated on a non-graph backbone. The correction half is the expensive one, and it is not the half anyone wants on a run that size.',
 			},
