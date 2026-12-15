@@ -307,109 +307,46 @@ for (const w of [1160, 1200, 1280, 1339, 1440, 1728]) {
 	await page.close();
 }
 
-// THE SIGN, IN ITS TWO STATES.
+// THE MARKED ITEM: "PRODUCT DEMO".
 //
-// Off the page it names it is a shop sign: "Open the" in the bar with a plate hanging under
-// it on two cords. ON that page the plate has come up INTO the bar and the two halves are
-// one pill reading "Black Box / Replay", no cords, nothing left hanging.
-//
-// Moving the plate up and leaving the label saying "open the" was the half-measure, and it
-// shipped: an instruction still standing beside a thing that had already happened. The
-// sentence has to change with the state or the motion is decoration, so the test checks the
-// WORDS as well as the geometry.
+// Until 2026-12-15 this was the "Open the Black Box" shop sign: a plate hung below the bar on
+// cords, raised into it on its own page. The founder renamed it "Product Demo" and it is now a
+// plain cell like its neighbours, marked by a small amber square. What can still go wrong is
+// the ordinary set: the name, the face and size matching the row, the current-page state, and
+// nothing left over from the sign.
 {
 	const page = await newPg({ viewport: { width: 1512, height: 800 } });
-
-	// Elsewhere: hanging.
-	await page.goto(`${ORIGIN}/technology`, { waitUntil: 'networkidle' });
-	await page.waitForTimeout(1200);
-	const away = await page.evaluate(() => {
+	const read = () => page.evaluate(() => {
 		const a = document.querySelector('.nav-link--mark');
-		const plate = document.querySelector('.nav-sign-plate');
-		if (!plate) return { missing: true };
-		const nav = document.querySelector('.nav').getBoundingClientRect();
-		const pr = plate.getBoundingClientRect();
+		const n = [...document.querySelectorAll('.nav-links > li > .nav-link')]
+			.find((e) => !e.classList.contains('nav-link--mark'));
+		const ca = getComputedStyle(a), cn = getComputedStyle(n);
+		const links = [...document.querySelectorAll('.nav-links > li > .nav-link')];
 		return {
-			missing: false,
-			name: a.getAttribute('aria-label'),
-			hangsBy: Math.round(pr.bottom - nav.bottom),
-			clears: Math.round(pr.top - nav.bottom),
-			cords: [getComputedStyle(plate, '::before').width, getComputedStyle(plate, '::after').width],
-			resolves: document.elementFromPoint(pr.left + pr.width / 2, pr.top + pr.height / 2)
-				?.closest('a')?.getAttribute('href'),
-			opened: !!document.querySelector('.nav-sign-opened'),
-		};
-	});
-	ok(!away.missing, 'sign elsewhere: the hanging plate exists');
-	ok(!away.opened, 'sign elsewhere: it is NOT showing the opened state');
-	ok(away.name === 'Open the Black Box',
-		`sign elsewhere: the accessible name is the whole phrase ("${away.name}")`);
-	ok(away.hangsBy > 12, `sign elsewhere: it hangs clear below the bar (${away.hangsBy}px)`);
-	ok(away.clears >= 0,
-		`sign elsewhere: it hangs CLEAR of the bar rather than straddling it (${away.clears}px)`);
-	ok(away.cords[0] === '1px' && away.cords[1] === '1px',
-		`sign elsewhere: both cords are drawn (${away.cords.join(', ')})`);
-	ok(away.resolves === '/black-box', `sign elsewhere: the plate resolves to the link (${away.resolves})`);
-
-	// On its own page: opened.
-	await page.goto(BLACKBOX, { waitUntil: 'networkidle' });
-	await page.waitForTimeout(1400);
-	const here = await page.evaluate(() => {
-		const a = document.querySelector('.nav-link--mark');
-		const pill = document.querySelector('.nav-sign-opened');
-		const heights = [...document.querySelectorAll('.nav-links > li > .nav-link')]
-			.map((e) => Math.round(e.getBoundingClientRect().height));
-		return {
-			missing: !pill,
-			// THE TWO PARTS, NOT THEIR CONCATENATION. The spans sit side by side with no
-			// whitespace node between them — the gap is flex and the divider is a border — so
-			// textContent reads "BlackBoxOpened" while the page shows "BlackBox | OPENED".
-			// The accessible name is stated separately for the same reason.
-			parts: pill ? [pill.querySelector('.nav-sign-name').textContent.trim(),
-				pill.querySelector('.nav-sign-state').textContent.trim()] : [],
-			// IT MUST MATCH THE ROW IT SITS IN. This carried the display serif at 17px beside
-			// a mono tag while every other item is Plus Jakarta Sans at 15px — three faces in
-			// one bar, and the pill read as pasted in from another design. Compared against a
-			// real neighbour rather than against a hard-coded name, so the check survives the
-			// nav's own type changing.
-			faces: pill ? [
-				getComputedStyle(pill.querySelector('.nav-sign-name')).fontFamily,
-				getComputedStyle(pill.querySelector('.nav-sign-state')).fontFamily,
-			] : [],
-			sizes: pill ? [
-				getComputedStyle(pill.querySelector('.nav-sign-name')).fontSize,
-			] : [],
-			neighbour: (() => {
-				const n = [...document.querySelectorAll('.nav-links > li > .nav-link')]
-					.find((e) => !e.classList.contains('nav-link--mark'));
-				const c = getComputedStyle(n);
-				return { font: c.fontFamily, size: c.fontSize };
-			})(),
-			ariaName: a.getAttribute('aria-label'),
-			stillHanging: !!document.querySelector('.nav-sign-plate'),
+			text: a.textContent.trim(),
+			href: a.getAttribute('href'),
+			dot: !!a.querySelector('.nav-mark-dot'),
+			face: ca.fontFamily === cn.fontFamily,
+			size: ca.fontSize === cn.fontSize,
 			current: a.getAttribute('aria-current') === 'page',
-			heights: [...new Set(heights)],
-			rows: new Set([...document.querySelectorAll('.nav-links > li > .nav-link')]
-				.map((e) => Math.round(e.getBoundingClientRect().top))).size,
+			leftovers: document.querySelectorAll('.nav-sign-plate, .nav-sign-opened, .nav-sign-field').length,
+			heights: [...new Set(links.map((e) => Math.round(e.getBoundingClientRect().height)))],
 		};
 	});
-	ok(!here.missing, 'sign on its own page: the opened pill exists');
-	// "Black Box / Replay", not "BlackBox / Opened" (2026-12-15): the black box is not open,
-	// and the house rule is "working to open". The page is the replay of an archived run.
-	ok(here.parts[0] === 'Black Box' && here.parts[1] === 'Replay',
-		`sign on its own page: it reads Black Box / Replay (got "${here.parts.join(' / ')}")`);
-	ok(here.faces[0] === here.neighbour.font && here.faces[1] === here.neighbour.font,
-		`sign on its own page: both halves use the nav's own face (${here.faces[0].split(',')[0]})`);
-	ok(here.sizes[0] === here.neighbour.size,
-		`sign on its own page: the name is the row's size (${here.sizes[0]} vs ${here.neighbour.size})`);
-	// The two spans concatenate to "BlackBoxOpened" with no space, so the name is stated.
-	ok(here.ariaName === 'Open the Black Box',
-		`sign on its own page: the accessible name is the item's own ("${here.ariaName}")`);
-	ok(!here.stillHanging, 'sign on its own page: nothing is left hanging');
-	ok(here.current, 'sign on its own page: it is marked as the current page');
-	ok(here.heights.length === 1,
-		`sign on its own page: the pill matches the row height (${here.heights.join('/')}px)`);
-	ok(here.rows === 1, `sign on its own page: the bar stays on one row (${here.rows})`);
+
+	await page.goto(`${ORIGIN}/technology`, { waitUntil: 'networkidle' });
+	const away = await read();
+	ok(away.text === 'Product Demo', `product demo: the item reads "Product Demo" (got "${away.text}")`);
+	ok(away.href === '/black-box', `product demo: it links to the demo (${away.href})`);
+	ok(away.dot, 'product demo: the amber mark is drawn');
+	ok(away.face && away.size, 'product demo: same face and size as its neighbours');
+	ok(!away.current, 'product demo: not marked current on another page');
+	ok(away.leftovers === 0, `product demo: nothing left of the old sign (${away.leftovers})`);
+
+	await page.goto(BLACKBOX, { waitUntil: 'networkidle' });
+	const here = await read();
+	ok(here.current, 'product demo: marked as the current page on /black-box');
+	ok(here.heights.length === 1, `product demo: every cell is one height on its page (${here.heights.join('/')}px)`);
 	await page.close();
 }
 
