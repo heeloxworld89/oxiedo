@@ -1,13 +1,13 @@
-# Manifesto: opening the black box of neural networks
+# Manifesto: working to open the black box of neural networks
 
 - **URL:** `/manifesto`
-- **Page title:** Manifesto: opening the black box of neural networks — Oxiedo
-- **Meta description:** Oxiedo's manifesto: why we are opening the black box of neural networks, why training compute comes first, how far the work has come, and what lies beyond it.
+- **Page title:** Manifesto: working to open the black box of neural networks — Oxiedo
+- **Meta description:** Oxiedo's manifesto: why we are working to open the black box of neural networks, why training compute comes first, how far the work has come, and what lies beyond it.
 
 ---
 MANIFESTO
 
-## We are opening the black box of neural networks.
+## We are working to open the black box of neural networks.
 
 A network that cannot say which part of it failed has to be trained again. We are building one that can, so ML teams stop paying twice for the same training.
 
@@ -55,7 +55,7 @@ Open
 
 What a given component encodes. Which concepts live where. Why this input produced that output. Mechanistic interpretability works on this seriously, and it is genuinely hard. Nothing we have built closes it, and we do not claim it.
 
-So we have not opened the black box. We are opening it, starting with the question an account can answer.
+So we have not opened the black box. We are working to open it, starting with the question an account can answer.
 
 III
 
