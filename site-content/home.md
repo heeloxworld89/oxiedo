@@ -1,13 +1,13 @@
-# Oxiedo: open the black box, stop paying twice for training
+# Oxiedo: working to open the black box of neural networks
 
 - **URL:** `/`
-- **Page title:** Oxiedo: open the black box, stop paying twice for training
-- **Meta description:** Oxiedo is the company building ORMAS, opening the black box of neural networks so that ML teams stop paying twice for the same training. Pre-booking is open.
+- **Page title:** Oxiedo: working to open the black box of neural networks
+- **Meta description:** Oxiedo is the company building ORMAS, working to open the black box of neural networks so that ML teams stop paying twice for the same training. Pre-book now.
 
 ---
 [Presented — DeepMath 2026 · poster · the stability theory behind ORMAS →](/technology#deepmath)
 
-## We are opening the black box of neural networks, so ML teams stop paying twice for the same training. AI that can see inside itself, and fix what it finds.
+## We are working to open the black box of neural networks, so ML teams stop paying twice for the same training. AI that can see inside itself, and fix what it finds.
 
 - +70.3 — percentage points recovered on CIFAR after a layer was destroyed mid-training (baseline stays at 10.0%)
 
@@ -21,7 +21,7 @@ Two steps later, by name. Then it repairs itself.
 
 A training run breaks where nobody can see it. The loss curve moves only after the damage is done and cannot name the part that failed, so the remedy is a rerun from the last checkpoint, and the same compute is paid for twice.
 
-**ORMAS** opens the black box. Every component of the network reports its own health as it trains, so a failure is named by component, at the step it happened. We are building it so ML teams stop paying twice for the same training.
+**ORMAS** is how we are working to open the black box. Every component of the network reports its own health as it trains, so a failure is named by component, at the step it happened. We are building it so ML teams stop paying twice for the same training.
 
 [Pre-book ORMAS for training](/contact?intent=pre-book#pre-book)
 

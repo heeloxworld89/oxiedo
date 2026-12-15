@@ -11,7 +11,7 @@ import { chromium } from 'playwright';
 import { readFileSync, mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-export const OG_VERSION = '4';
+export const OG_VERSION = '5';
 const root = resolve(new URL('..', import.meta.url).pathname);
 const font = (f) => `data:font/woff2;base64,${readFileSync(resolve(root, 'public/fonts', f)).toString('base64')}`;
 
@@ -19,7 +19,7 @@ const cards = [
 	{
 		name: 'home',
 		tag: 'Presented · DeepMath 2026',
-		title: 'Opening the black box of neural networks.',
+		title: 'Working to open the black box of neural networks.',
 		sub: 'ORMAS names the part of a network that broke, at the step it broke, so ML teams stop paying twice for the same training.',
 		stats: [['+70.3', 'points recovered after a layer was destroyed'], ['94.6%', 'kept after a new task, no replay'], ['383', 'controlled experiments']],
 	},

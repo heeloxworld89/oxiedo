@@ -8,7 +8,9 @@ is summarised or paraphrased.
 
 ## The thesis, in one line (since 2026-12-14)
 
-> **We are opening the black box of neural networks, so ML teams stop paying twice for the same training.**
+> **We are working to open the black box of neural networks, so ML teams stop paying twice for the same training.**
+>
+> Always "working to open", never "opening" or "opens": the black box is not open yet (founder's rule, 2026-12-15).
 
 The site was refocused on 2026-12-14 (design: `docs/superpowers/specs/2026-12-14-focus-compute-design.md`).
 Before that it presented one product with seven named features across five regulated sectors,
@@ -20,7 +22,7 @@ The site now does one job. The argument runs:
 2. **A run that breaks is paid for twice.** A standard network cannot say which of its parts
    failed, because every error signal reaches every parameter. The loss curve moves only after
    the damage is done, so the safe remedy is a rerun from the last checkpoint.
-3. **ORMAS opens the black box.** Bounding each component's learning path lets every component
+3. **ORMAS is how we are working to open the black box.** Bounding each component's learning path lets every component
    report its own health as it trains, so a failure is named by component, at the step it
    happened. That is measured (CIFAR): two destroyed components named two steps later.
 4. **The compute saving is the aim, not yet a result.** How far ahead of the loss curve the

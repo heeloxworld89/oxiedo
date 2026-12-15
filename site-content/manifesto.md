@@ -1,13 +1,13 @@
-# The Oxiedo Manifesto: opening the black box of neural networks
+# The Oxiedo Manifesto: working to open the black box
 
 - **URL:** `/manifesto`
-- **Page title:** The Oxiedo Manifesto: opening the black box of neural networks
+- **Page title:** The Oxiedo Manifesto: working to open the black box
 - **Meta description:** The Oxiedo manifesto by founder Rokib Al Dhin Raadh, a statement of direction: why training compute comes first, how far the work has come, and the moonshot beyond.
 
 ---
 MANIFESTO
 
-## We are opening the black box of neural networks.
+## We are working to open the black box of neural networks.
 
 A network that cannot say which part of it failed has to be trained again. We are building one that can, so ML teams stop paying twice for the same training.
 

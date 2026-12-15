@@ -2,7 +2,7 @@
 
 - **URL:** `/about`
 - **Page title:** About Oxiedo: founded by Rokib Al Dhin Raadh
-- **Meta description:** Oxiedo was founded by Rokib Al Dhin Raadh, inventor of ORMAS: the origin of the research, how the company works, and opening the black box of neural networks.
+- **Meta description:** Oxiedo was founded by Rokib Al Dhin Raadh, inventor of ORMAS: the origin of the research, how the company works, and its work to open the black box.
 
 ---
 ABOUT
@@ -13,7 +13,7 @@ ABOUT
 
 ### What Oxiedo is
 
-Oxiedo is the company building ORMAS, opening the black box of neural networks so that ML teams stop paying twice for the same training. ORMAS is Oxiedo’s training infrastructure for ML teams: a neural network training architecture in which every component reports its own health as it trains, so the part that broke is named at the step it broke and a failed run is diagnosed rather than rerun.
+Oxiedo is the company building ORMAS, working to open the black box of neural networks so that ML teams stop paying twice for the same training. ORMAS is Oxiedo’s training infrastructure for ML teams: a neural network training architecture in which every component reports its own health as it trains, so the part that broke is named at the step it broke and a failed run is diagnosed rather than rerun.
 
 02
 

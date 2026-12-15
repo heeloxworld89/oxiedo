@@ -55,7 +55,7 @@ const pageTitle = title.toLowerCase().includes('oxiedo') ? title : `${title} —
 // defines either name. Engines reconcile entity descriptions; one string repeated beats several
 // paraphrases. Change them in PLAN.md first, then everywhere at once.
 const OXIEDO_DEFINITION =
-	'Oxiedo is the company building ORMAS, opening the black box of neural networks so that ML teams stop paying twice for the same training.';
+	'Oxiedo is the company building ORMAS, working to open the black box of neural networks so that ML teams stop paying twice for the same training.';
 const ORMAS_DEFINITION =
 	"ORMAS is Oxiedo's training infrastructure for ML teams: a neural network training architecture in which every component reports its own health as it trains, so the part that broke is named at the step it broke and a failed run is diagnosed rather than rerun.";
 const desc = description ?? ORMAS_DEFINITION;
@@ -67,7 +67,7 @@ const isNotFound = Astro.url.pathname.replace(/\/$/, '') === '/404';
 // Per-page cards are rendered by scripts/build-og-cards.mjs into public/og/. The version
 // suffix is in the filename because X and LinkedIn cache a card by URL for weeks: a
 // redesigned card at the same URL keeps previewing as the old one.
-const ogImage = new URL(ogImagePath ?? '/og/home-v4.png', SITE).href;
+const ogImage = new URL(ogImagePath ?? '/og/home-v5.png', SITE).href;
 const ogAlt = pageTitle;
 
 // ─── JSON-LD ────────────────────────────────────────────────────────────────
@@ -114,7 +114,7 @@ const orgLd = {
 	logo: { '@id': LOGO_ID },
 	image: { '@id': LOGO_ID },
 	founder: { '@id': FOUNDER_ID },
-	slogan: 'Opening the black box of neural networks, so ML teams stop paying twice for the same training.',
+	slogan: 'Working to open the black box of neural networks, so ML teams stop paying twice for the same training.',
 	contactPoint: { '@type': 'ContactPoint', contactType: 'sales', url: `${SITE}/contact`, availableLanguage: 'en' },
 	// knowsAbout is the topic declaration. It is the one place the site states,
 	// in machine-readable form, which field this name belongs to — which is the
@@ -236,7 +236,7 @@ const paperLd = {
 	publisher: { '@type': 'Organization', name: 'Zenodo', url: 'https://zenodo.org' },
 	isAccessibleForFree: true,
 	inLanguage: 'en',
-	image: `${SITE}/og/technology-v4.png`,
+	image: `${SITE}/og/technology-v5.png`,
 	about: { '@id': ORMAS_ID },
 };
 
@@ -276,7 +276,7 @@ const deepmathLd = {
 	about: { '@id': ORMAS_ID },
 	description:
 		'Presented as a poster at DeepMath 2026, the Conference on the Mathematical Theory of Deep Neural Networks (Columbus, Ohio, 29–30 October 2026), on 30 October 2026. Accepted on 30 September 2026.',
-	image: `${SITE}/og/deepmath-2026-v4.png`,
+	image: `${SITE}/og/deepmath-2026-v5.png`,
 	// NO Event NODE. Until 2026-10-01 the conference was an Event under isPartOf, and because
 	// this graph is on every page (26 at the time), Google read it as 26 event listings, /licensing included,
 	// and raised Events warnings for each. Event markup belongs on the event's own page, which

@@ -16,8 +16,8 @@ Put this in the `<head>` of the manifesto page on the personal site.
 <link rel="canonical" href="https://oxiedo.com/manifesto">
 <meta property="og:url" content="https://oxiedo.com/manifesto">
 <meta property="og:type" content="article">
-<meta property="og:title" content="The Oxiedo Manifesto: opening the black box of neural networks">
-<meta property="og:image" content="https://oxiedo.com/og/home-v4.png">
+<meta property="og:title" content="The Oxiedo Manifesto: working to open the black box of neural networks">
+<meta property="og:image" content="https://oxiedo.com/og/home-v5.png">
 <meta name="twitter:card" content="summary_large_image">
 ```
 
@@ -37,7 +37,7 @@ Add this JSON-LD. It reuses the **same `@id`** as oxiedo.com, so both copies res
   "@type": "Article",
   "@id": "https://oxiedo.com/manifesto#manifesto",
   "genre": "Manifesto",
-  "headline": "The Oxiedo Manifesto: opening the black box of neural networks",
+  "headline": "The Oxiedo Manifesto: working to open the black box of neural networks",
   "url": "https://oxiedo.com/manifesto",
   "mainEntityOfPage": "https://oxiedo.com/manifesto",
   "datePublished": "2026-12-14",

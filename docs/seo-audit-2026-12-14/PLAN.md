@@ -11,7 +11,7 @@ Source audits are in this folder:
 ## Principles
 1. **Honesty first.** Copy never implies a capability that has not been measured. That rule outranks any ranking benefit.
 2. **One canonical definition, used verbatim** in visible copy, JSON-LD, llms files and meta descriptions:
-   - **Oxiedo**: "Oxiedo is the company building ORMAS, opening the black box of neural networks so that ML teams stop paying twice for the same training."
+   - **Oxiedo**: "Oxiedo is the company building ORMAS, working to open the black box of neural networks so that ML teams stop paying twice for the same training."
    - **ORMAS**: "ORMAS is Oxiedo's training infrastructure for ML teams: a neural network training architecture in which every component reports its own health as it trains, so the part that broke is named at the step it broke and a failed run is diagnosed rather than rerun."
 3. **One primary search intent per URL.** This removes the cannibalisation flagged in C-04:
 
@@ -21,7 +21,7 @@ Source audits are in this folder:
    | /technology | How ORMAS works; evidence and limits |
    | /black-box | Neural network training replay: watching a network name its own failure |
    | /compute | The cost of failed or degraded training runs; how a diagnosis replaces a rerun |
-   | /manifesto | Why opening the black box matters; the order of the work |
+   | /manifesto | Why the work to open the black box matters; the order of the work |
    | /faq | Direct answers |
    | /about | The company and its founder |
 4. **Deactivate, don't delete.** Anything belonging to the deactivated areas (invest, licensing, sectors, product) leaves every served surface but stays in the repo.

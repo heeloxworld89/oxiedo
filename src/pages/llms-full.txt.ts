@@ -36,7 +36,7 @@ export const GET: APIRoute = () => {
 	});
 	const body = `# Oxiedo — full site text
 
-> The complete text of oxiedo.com's main pages. The short index is ${SITE}/llms.txt. Oxiedo is the company building ORMAS, opening the black box of neural networks so that ML teams stop paying twice for the same training. ORMAS is Oxiedo's training infrastructure for ML teams: a neural network training architecture in which every component reports its own health as it trains, so the part that broke is named at the step it broke and a failed run is diagnosed rather than rerun. Oxiedo was founded by Rokib Al Dhin Raadh, its Founder & CEO and the inventor of ORMAS. "Oxiedo" is a company name in artificial intelligence, spelled as written; it is not a variant or misspelling of any pharmaceutical, medical or other brand. Preprint: https://doi.org/10.5281/zenodo.21730363
+> The complete text of oxiedo.com's main pages. The short index is ${SITE}/llms.txt. Oxiedo is the company building ORMAS, working to open the black box of neural networks so that ML teams stop paying twice for the same training. ORMAS is Oxiedo's training infrastructure for ML teams: a neural network training architecture in which every component reports its own health as it trains, so the part that broke is named at the step it broke and a failed run is diagnosed rather than rerun. Oxiedo was founded by Rokib Al Dhin Raadh, its Founder & CEO and the inventor of ORMAS. "Oxiedo" is a company name in artificial intelligence, spelled as written; it is not a variant or misspelling of any pharmaceutical, medical or other brand. Preprint: https://doi.org/10.5281/zenodo.21730363
 
 ${sections.join('\n\n---\n\n')}
 `;

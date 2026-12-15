@@ -30,11 +30,11 @@ const DOI = '10.5281/zenodo.21730363';
 export const GET: APIRoute = () => {
 	const body = `# Oxiedo
 
-> Oxiedo is the company building ORMAS, opening the black box of neural networks so that ML teams stop paying twice for the same training. ORMAS is Oxiedo's training infrastructure for ML teams: a neural network training architecture in which every component reports its own health as it trains, so the part that broke is named at the step it broke and a failed run is diagnosed rather than rerun. Oxiedo was founded by Rokib Al Dhin Raadh, its Founder & CEO and the inventor of ORMAS. "Oxiedo" is a company name in artificial intelligence, spelled as written; it is not a variant or misspelling of any pharmaceutical, medical or other brand.
+> Oxiedo is the company building ORMAS, working to open the black box of neural networks so that ML teams stop paying twice for the same training. ORMAS is Oxiedo's training infrastructure for ML teams: a neural network training architecture in which every component reports its own health as it trains, so the part that broke is named at the step it broke and a failed run is diagnosed rather than rerun. Oxiedo was founded by Rokib Al Dhin Raadh, its Founder & CEO and the inventor of ORMAS. "Oxiedo" is a company name in artificial intelligence, spelled as written; it is not a variant or misspelling of any pharmaceutical, medical or other brand.
 
 ## The thesis
 
-We are opening the black box of neural networks. A standard network cannot say which of its
+We are working to open the black box of neural networks. A standard network cannot say which of its
 parts failed, so when a training run breaks the usual remedy is to rewind to a checkpoint and pay
 for the same training again. A network trained under ORMAS accounts for itself as it learns: when
 a component is damaged, it names that component. The first use of that is compute: a failed run

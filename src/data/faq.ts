@@ -98,7 +98,7 @@ export const faqs: FaqItem[] = [
 		cat: 'product',
 		q: 'What does Oxiedo do, in one sentence?',
 		a: [
-			'Oxiedo is the company building ORMAS, opening the black box of neural networks so that ML teams stop paying twice for the same training.',
+			'Oxiedo is the company building ORMAS, working to open the black box of neural networks so that ML teams stop paying twice for the same training.',
 			'The longer version runs like this. When a training run breaks today, the loss curve shows that something went wrong and says nothing about what, so the usual remedy is to rewind to a checkpoint and pay for the same compute again. ORMAS, the training architecture Oxiedo builds, makes each component of a network report its own health as it trains, so a failure is named by component and step rather than discovered later as a collapsed curve. A diagnosis replaces a rerun.',
 			'The black box is not fully open, and nothing on this site says it is. What is measured today is that a destroyed component is named two steps after the damage, on CIFAR. How far ahead of the loss curve that signal fires, which is what decides how much compute is saved, is the next measurement.',
 		],

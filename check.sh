@@ -88,6 +88,10 @@ if [ -d dist ]; then
   # reads "did not load" concludes the replay is broken; "today released" quotes an unissued draft.
   HITS=$(grep -nE 'Loading the archived run|did not load|today released' dist/llms.txt dist/llms-full.txt 2>/dev/null || true)
   if [ -n "$HITS" ]; then echo "  Interface state or held release text is in llms*.txt:"; echo "$HITS"; C4=1; fi
+  # (e) 2026-12-15, founder's rule: the black box is not open yet. The site says "working to
+  # open", never "opening" or "opens", in any page, meta tag, JSON-LD or llms file.
+  HITS=$(grep -rniE 'opening the black box|opens the black box' dist --include=*.html --include=*.txt --include=*.xml 2>/dev/null || true)
+  if [ -n "$HITS" ]; then echo "  'opening/opens the black box' is in the output (say 'working to open'):"; echo "$HITS" | cut -c1-200; C4=1; fi
   if [ "$C4" -eq 0 ]; then echo "  clean"; else FAIL=1; fi
 else echo "  no dist/ yet"; fi
 
