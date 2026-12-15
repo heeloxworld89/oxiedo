@@ -91,7 +91,6 @@ accountable for the architecture and for every claim published against it.
 - [Where compute goes](${SITE}/compute): what a failed run costs, what breaks, and how a component-level signal changes it.
 - [Technology](${SITE}/technology): how a bounded gradient chain makes a network account for itself. 383 controlled experiments, the results, and what is not established.
 - [The black box, replayed](${SITE}/black-box): a step-by-step replay of a real archived training run in which a network names the layer that broke, with a transcript of the narrated tour and the run where ORMAS loses.
-- [Manifesto](${SITE}/manifesto): what we focus on now, why the black box matters, and the wider horizon beyond compute.
 - [FAQ](${SITE}/faq): the questions a technical evaluation and a security review actually ask.
 - [Pre-book ORMAS](${SITE}/contact?intent=pre-book#pre-book): reserve ORMAS for a team's training runs; the form asks what is being trained, on what hardware, and what a failed run costs today.
 
@@ -131,6 +130,17 @@ Raadh, Rokib Al Dhin. "ORMAS: Neural Architectural Transparency Enables Autonomo
 - **Correction event**: a repair the network applied to itself during training, recorded with its trigger, its diagnosis and its effect.
 - **Bounded chain**: the fixed four-operation local update whose cost does not grow with model size.
 - **Record**: the per-run artefact ORMAS produces. It is evidence, not a certificate, and it certifies nothing on its own.
+
+## Vision: direction, not current capability
+
+- [The Oxiedo Manifesto](${SITE}/manifesto): a statement of direction by the founder, Rokib Al Dhin Raadh, first published 14 December 2026. Parts I to V set out why the black box matters, why training compute comes first, how far the work has come and the principles held to. Part VI, the moonshot, describes long-term ambitions: training paid for once, networks that keep learning, learning on devices, and prosthetic limbs that learn their wearer. These are ambitions, not products, results or plans with dates. For what Oxiedo builds and offers today, use ${SITE}/technology and ${SITE}/compute. The manifesto's only canonical address is ${SITE}/manifesto; copies elsewhere, including the founder's personal site, point back to it.
+
+## What Oxiedo does not build or claim
+
+- Oxiedo does not build prosthetics, medical devices or hardware, and makes no clinical claim. The manifesto names these as directions, not offerings.
+- Oxiedo does not claim a measured compute saving. How much compute ORMAS saves depends on a measurement not yet run (lead time over the loss curve).
+- Oxiedo does not claim transformer-scale or LLM results. Every published result is CIFAR-10 or CIFAR-100.
+- Oxiedo does not claim that ORMAS attaches to any existing model today. That is the aim; the wrapper-viability measurement has not been run.
 
 ## Optional
 

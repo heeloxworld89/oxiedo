@@ -784,3 +784,15 @@
 @media (max-width: 699px) {
 	.mf-moon-orb { top: 2.5rem; right: -4rem; }
 }
+
+/* The status line under the opening (2026-12-15): says, in the page's own voice, that this is a
+   statement of direction and where current capability and evidence live. */
+.mf-status {
+	margin-top: var(--space-lg);
+	max-width: 62ch;
+	padding-left: var(--space-md);
+	border-left: 2px solid var(--accent-dark);
+	font-size: var(--text-small);
+	line-height: 1.7;
+	color: var(--text-secondary);
+}

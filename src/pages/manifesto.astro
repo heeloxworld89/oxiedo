@@ -19,8 +19,35 @@ import PageBanner from '../components/PageBanner.astro';
 import Eyebrow from '../components/Eyebrow.astro';
 import Button from '../components/Button.astro';
 import '../styles/manifesto.css';
+import lastmod from '../data/lastmod.json';
 
 const trail = [{ label: 'Home', href: '/' }, { label: 'Manifesto' }];
+
+// THE MANIFESTO AS A WORK (2026-12-15). A manifesto is a statement of direction, and the markup
+// says so, so an engine does not read part VI (the moonshot) as a description of what Oxiedo
+// sells today. It is an Article of genre "Manifesto", authored by the founder, published by the
+// company, with this URL as its one canonical home: the founder's personal site republishes it
+// with rel=canonical pointing here (docs/manifesto-syndication.md). The @id is stable; the
+// personal site's markup reuses it, so both copies resolve to one work.
+const MANIFESTO_ID = 'https://oxiedo.com/manifesto#manifesto';
+const manifestoLd = {
+	'@type': 'Article',
+	'@id': MANIFESTO_ID,
+	genre: 'Manifesto',
+	headline: 'The Oxiedo Manifesto: opening the black box of neural networks',
+	alternativeHeadline: 'We are opening the black box of neural networks.',
+	description:
+		'A statement of direction by Oxiedo and its founder: why the company is opening the black box of neural networks, why training compute comes first, how far the work has come, and the longer-term ambitions beyond it. It describes direction and ambition, not current products or measured results; those are on oxiedo.com/technology and oxiedo.com/compute.',
+	author: { '@id': 'https://oxiedo.com/#founder' },
+	publisher: { '@id': 'https://oxiedo.com/#organization' },
+	datePublished: '2026-12-14',
+	dateModified: lastmod['/manifesto'],
+	url: 'https://oxiedo.com/manifesto',
+	mainEntityOfPage: { '@id': 'https://oxiedo.com/manifesto#webpage' },
+	isPartOf: { '@id': 'https://oxiedo.com/#website' },
+	about: { '@id': 'https://oxiedo.com/#ormas' },
+	inLanguage: 'en',
+};
 
 const parts = [
 	{ id: 'black-box', n: 'I', label: 'The black box' },
@@ -184,8 +211,10 @@ const principles = [
 ---
 
 <Page
-	title="Manifesto: opening the black box of neural networks"
-	description="Oxiedo's manifesto: why we are opening the black box of neural networks, why training compute comes first, how far the work has come, and what lies beyond it."
+	title="The Oxiedo Manifesto: opening the black box of neural networks"
+	description="The Oxiedo manifesto by founder Rokib Al Dhin Raadh, a statement of direction: why training compute comes first, how far the work has come, and the moonshot beyond."
+	schema={manifestoLd}
+	pageNode={{ mainEntity: { '@id': MANIFESTO_ID } }}
 	trail={trail}
 >
 	<PageBanner eyebrow="MANIFESTO" title="We are opening the black box of neural networks." trail={trail} />
@@ -199,6 +228,12 @@ const principles = [
 			<p class="mf-opening-coda">
 				Transparency is how. Compute is where it pays first. Data that cannot be used today is where
 				it pays most. Learning that never has to stop is where it leads.
+			</p>
+			<p class="mf-status">
+				A statement of direction, not a product description. What Oxiedo builds and offers today is
+				on <a href="/technology">Technology</a> and <a href="/compute">Compute</a>; what it has
+				measured, including every run where it loses, is in
+				<a href="/technology#results">the results</a>.
 			</p>
 			<nav class="mf-index" aria-label="The six parts">
 				<ol>
@@ -463,7 +498,10 @@ const principles = [
 
 
 	{/* VI · THE MOONSHOT ─────────────────────────────────────────────── */}
-	<section class="band section mf-band mf-moonshot" id="moonshot" aria-labelledby="mf-h-moonshot">
+	{/* data-nosnippet: the moonshot is ambition, and a search or AI Overview snippet lifted out of
+	    it would read as a claim about today. The section stays indexed and readable; Google just
+	    does not quote it. The status line at the top and parts I–V stay quotable. */}
+	<section class="band section mf-band mf-moonshot" id="moonshot" aria-labelledby="mf-h-moonshot" data-nosnippet>
 		<div class="mf-moon-sky" aria-hidden="true">
 			<svg class="mf-moon-orb" viewBox="0 0 400 400" focusable="false">
 				<defs>
@@ -572,7 +610,7 @@ const principles = [
 				The claim is not that a network can now be read. It is that a network can keep its own
 				account as it trains, and that the account is worth something on the first run.
 			</p>
-			<p class="mf-close-sign">Oxiedo · December 2026</p>
+			<p class="mf-close-sign"><a href="/about#founder">Rokib Al Dhin Raadh</a>, Founder &amp; CEO · Oxiedo · First published 14 December 2026</p>
 			<div class="mf-close-actions">
 				<Button variant="primary" href="/contact">Start a conversation</Button>
 				<Button variant="tertiary" href="/compute">Where training compute goes</Button>

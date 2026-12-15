@@ -1,8 +1,8 @@
-# Manifesto: opening the black box of neural networks
+# The Oxiedo Manifesto: opening the black box of neural networks
 
 - **URL:** `/manifesto`
-- **Page title:** Manifesto: opening the black box of neural networks — Oxiedo
-- **Meta description:** Oxiedo's manifesto: why we are opening the black box of neural networks, why training compute comes first, how far the work has come, and what lies beyond it.
+- **Page title:** The Oxiedo Manifesto: opening the black box of neural networks
+- **Meta description:** The Oxiedo manifesto by founder Rokib Al Dhin Raadh, a statement of direction: why training compute comes first, how far the work has come, and the moonshot beyond.
 
 ---
 MANIFESTO
@@ -12,6 +12,8 @@ MANIFESTO
 A network that cannot say which part of it failed has to be trained again. We are building one that can, so ML teams stop paying twice for the same training.
 
 Transparency is how. Compute is where it pays first. Data that cannot be used today is where it pays most. Learning that never has to stop is where it leads.
+
+A statement of direction, not a product description. What Oxiedo builds and offers today is on [Technology](/technology) and [Compute](/compute); what it has measured, including every run where it loses, is in[the results](/technology#results).
 
 I
 
@@ -267,7 +269,7 @@ Each part of the moonshot waits on one property: a network that can say which pa
 
 The claim is not that a network can now be read. It is that a network can keep its own account as it trains, and that the account is worth something on the first run.
 
-Oxiedo · December 2026
+[Rokib Al Dhin Raadh](/about#founder), Founder & CEO · Oxiedo · First published 14 December 2026
 
 [Start a conversation](/contact)
 
