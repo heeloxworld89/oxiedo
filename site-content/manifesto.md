@@ -57,7 +57,7 @@ Open
 
 What a given component encodes. Which concepts live where. Why this input produced that output. Mechanistic interpretability works on this seriously, and it is genuinely hard. Nothing we have built closes it, and we do not claim it.
 
-So we have not opened the black box. We are opening it, starting with the question an account can answer.
+So we have not opened the black box. We are working to open it, starting with the question an account can answer.
 
 III
 
