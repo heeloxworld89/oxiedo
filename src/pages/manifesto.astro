@@ -184,6 +184,19 @@ const principles = [
 ---
 
 <Page
+	schema={{
+		'@type': 'CreativeWork',
+		// The same @id raadh.me/manifesto uses for this document, so both sites describe one work,
+		// and this page (its canonical home) is the original.
+		'@id': 'https://oxiedo.com/manifesto#manifesto',
+		name: 'The OXIEDO manifesto',
+		headline: 'We are working to open the black box of neural networks.',
+		genre: 'Manifesto',
+		url: 'https://oxiedo.com/manifesto',
+		inLanguage: 'en',
+		author: { '@id': 'https://oxiedo.com/#founder' },
+		publisher: { '@id': 'https://oxiedo.com/#organization' },
+	}}
 	title="Manifesto: working to open the black box of neural networks"
 	description="Oxiedo's manifesto: why we are working to open the black box of neural networks, why training compute comes first, how far the work has come, and what lies beyond it."
 	trail={trail}
