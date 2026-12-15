@@ -79,7 +79,7 @@ Transparency Enables Autonomous Self-Correction" (Zenodo, 1 August 2026,
 https://doi.org/${DOI}). Before ORMAS he ran a twelve-month AI-run e-commerce experiment. His paper "Self-Repair as a Bounded Disturbance: Input-to-State Stability of Neural Network Training Dynamics" was accepted for a poster
 at DeepMath 2026, the Conference on the Mathematical Theory of Deep Neural Networks (Columbus, Ohio,
 29–30 October 2026), decided 30 September 2026 and presented on 30 October 2026. He presented the stability theory to the Cohere Labs Open Science Community (ML Math series) in the talk "When the Update Is Not a Gradient: Input-to-State Stability of Self-Repairing Neural Network Training" (video: https://www.youtube.com/watch?v=R75wEi3Ti-M). He is a reviewer for NeurIPS 2026 (Trustworthy AI for Good workshop, Paris, 12 December 2026).
-Founder profile: ${SITE}/about#founder · X: https://x.com/Raad_X_ · Oxiedo on X: https://x.com/oxiedo_ai
+Founder profile: ${SITE}/about#founder · Personal site: https://raadh.me · ORCID: https://orcid.org/0009-0003-1178-5296 · X: https://x.com/Raad_X_ · Oxiedo on X: https://x.com/oxiedo_ai
 
 Founded in 2023 by Rokib Al Dhin Raadh as a research effort. The architecture reached maturity on
 1 August 2026; every published result was measured on or after that date. The founder and CEO is
@@ -133,7 +133,7 @@ Raadh, Rokib Al Dhin. "ORMAS: Neural Architectural Transparency Enables Autonomo
 
 ## Vision: direction, not current capability
 
-- [The Oxiedo Manifesto](${SITE}/manifesto): a statement of direction by the founder, Rokib Al Dhin Raadh, first published 14 December 2026. Parts I to V set out why the black box matters, why training compute comes first, how far the work has come and the principles held to. Part VI, the moonshot, describes long-term ambitions: training paid for once, networks that keep learning, learning on devices, and prosthetic limbs that learn their wearer. These are ambitions, not products, results or plans with dates. For what Oxiedo builds and offers today, use ${SITE}/technology and ${SITE}/compute. The manifesto's only canonical address is ${SITE}/manifesto; copies elsewhere, including the founder's personal site, point back to it.
+- [The Oxiedo Manifesto](${SITE}/manifesto): a statement of direction by the founder, Rokib Al Dhin Raadh, first published 14 December 2026. Parts I to V set out why the black box matters, why training compute comes first, how far the work has come and the principles held to. Part VI, the moonshot, describes long-term ambitions: training paid for once, networks that keep learning, learning on devices, and prosthetic limbs that learn their wearer. These are ambitions, not products, results or plans with dates. For what Oxiedo builds and offers today, use ${SITE}/technology and ${SITE}/compute. The manifesto's only canonical address is ${SITE}/manifesto; copies elsewhere, including the founder's personal site (https://raadh.me), point back to it.
 
 ## What Oxiedo does not build or claim
 

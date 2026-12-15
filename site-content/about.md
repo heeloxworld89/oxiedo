@@ -51,6 +51,7 @@ Founder & CEO · Oxiedo
 - **Talk** — [When the Update Is Not a Gradient](https://www.youtube.com/watch?v=R75wEi3Ti-M), Cohere Labs Open Science Community
 - **Reviewer** — NeurIPS 2026, Trustworthy AI for Good workshop
 - **Before** — A twelve-month AI-run e-commerce experiment
+- **Personal site** — [raadh.me](https://raadh.me)
 - **ORCID** — [0009-0003-1178-5296](https://orcid.org/0009-0003-1178-5296)
 - **On X** — [@Raad_X_](https://x.com/Raad_X_)
 

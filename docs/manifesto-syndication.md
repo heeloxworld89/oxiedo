@@ -1,4 +1,4 @@
-# Republishing the manifesto on the founder's personal site
+# Republishing the manifesto on the founder's personal site (raadh.me)
 
 The manifesto has **one canonical home: https://oxiedo.com/manifesto.** The founder's personal site may carry the same text. This file explains how to do that without creating duplicate content, splitting ranking signals, or giving answer engines two sources to reconcile.
 
@@ -45,7 +45,7 @@ Add this JSON-LD. It reuses the **same `@id`** as oxiedo.com, so both copies res
     "@type": "Person",
     "@id": "https://oxiedo.com/#founder",
     "name": "Rokib Al Dhin Raadh",
-    "sameAs": ["https://orcid.org/0009-0003-1178-5296", "https://x.com/Raad_X_"]
+    "sameAs": ["https://raadh.me", "https://orcid.org/0009-0003-1178-5296", "https://x.com/Raad_X_"]
   },
   "publisher": { "@type": "Organization", "@id": "https://oxiedo.com/#organization", "name": "Oxiedo", "url": "https://oxiedo.com" }
 }
@@ -80,6 +80,10 @@ The personal site can carry the opening and the moonshot headline, with a "Read 
 - `data-nosnippet` on part VI, the moonshot. Google keeps it indexed but does not quote it in a snippet or AI Overview, so ambition is never shown as a claim about today.
 - In `/llms.txt`, the manifesto is listed under "Vision: direction, not current capability", next to a "What Oxiedo does not build or claim" list. In `/llms-full.txt` it comes last, behind a framing block.
 
-## Once the personal site is live
+## Linking the two sites (done on oxiedo.com, 2026-12-15)
 
-Send its URL to whoever maintains oxiedo.com. It will be added to the founder's `sameAs` in the site-wide JSON-LD. That ties the personal site, the ORCID record, X and oxiedo.com to one person, which is the strongest entity signal available.
+`https://raadh.me` is in the founder's `sameAs` in the site-wide JSON-LD, and /about links to it with `rel="me"`. For the link to count in both directions, raadh.me should:
+- link back to `https://oxiedo.com` and `https://oxiedo.com/about#founder`, ideally with `rel="me"`;
+- carry a `Person` node with `"@id": "https://oxiedo.com/#founder"` (or its own @id, with `"sameAs": "https://oxiedo.com/about#founder"`), `"worksFor": {"@id": "https://oxiedo.com/#organization"}`, and the same ORCID and X links.
+
+Two sites that name each other, with the ORCID record naming the same person, give search engines the strongest signal available that they belong to one person.
