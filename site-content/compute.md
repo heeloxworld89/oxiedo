@@ -1,7 +1,7 @@
-# The cost of a failed training run, and how to diagnose it
+# Cost of a failed training run, and how to diagnose it
 
 - **URL:** `/compute`
-- **Page title:** The cost of a failed training run, and how to diagnose it — Oxiedo
+- **Page title:** Cost of a failed training run, and how to diagnose it — Oxiedo
 - **Meta description:** A broken training run is fixed today by a rerun. ORMAS names the failing component two steps after the damage, on CIFAR. What is measured, and what is next.
 
 ---

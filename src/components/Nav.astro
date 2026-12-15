@@ -80,7 +80,11 @@ const isCurrent = (href: string) => path === href || path.startsWith(href + '/')
 						</a>
 
 						{link.children && (
-							<div class="nav-menu nav-menu--sheet">
+							<div class="nav-menu nav-menu--sheet" data-nosnippet>
+								{/* data-nosnippet: this sheet is in the HTML of every page, and it carries the
+								    manifesto's vision line. Lifted into a search or AI Overview snippet for, say,
+								    /compute, it would read as a claim about today. Same rule as the moonshot
+								    section on /manifesto. Links are still crawled; only snippet use is blocked. */}
 								{/* A RULED SHEET, the bar's grid carried down: one numbered cell per page,
 								    each with a line that says what is behind it, and the manifesto as the
 								    dark closing cell. Nothing is said twice: no intro restating the

@@ -70,6 +70,13 @@ const {
 	trail = [],
 } = Astro.props;
 
+// THE RECORD'S HEADING LEVEL FOLLOWS THE PAGE. In app mode (/black-box) the console's own
+// orient line is the page's H1 and the record is the next heading under it, so it is an h2;
+// an h3 there skipped a level and Lighthouse failed heading-order. Embedded on / and
+// /technology the console sits under those pages' section h2s, so the record stays an h3.
+// The group names inside it (written by the script) go one level down from this.
+const RecordHeading = app ? 'h2' : 'h3';
+
 const SCENARIOS = [
 	{ key: 'dead-layer-lesion', label: 'Dead-layer lesion' },
 	{ key: 'full-hierarchy', label: 'Full-hierarchy lesion' },
@@ -371,10 +378,10 @@ const SCENARIOS = [
 	<div class="rp-panel rp-recordband" id="rp-panel-record" role="tabpanel" aria-labelledby="rp-tab-record" data-panel="record" hidden>
 	<div class="rp-record" data-record>
 	<header class="rp-record-head">
-		<h4 class="rp-record-title">The record</h4>
+		<RecordHeading class="rp-record-title">The record</RecordHeading>
 		<p class="rp-record-sub" data-record-sub></p>
 	</header>
-	<dl class="rp-record-grid" data-record-grid></dl>
+	<div class="rp-record-grid" data-record-grid></div>
 	<div class="rp-table-wrap">
 		<table class="rp-table">
 			<caption class="rp-sr">Every correction, with its component, diagnosis, step, magnitude and declared ceiling</caption>
@@ -665,16 +672,18 @@ const SCENARIOS = [
 					['Of what was lost', `${rcv.reclaimed_pct}%`],
 				]]);
 			}
+			// One level under "The record", whichever level that is (see RecordHeading).
+			const groupTag = root.classList.contains('rp--app') ? 'h3' : 'h4';
 			q('[data-record-grid]')!.innerHTML = groups.map(([name, cells]) => `
-				<section class="rp-rec-group">
-					<h5 class="rp-rec-group-name">${name}</h5>
+				<div class="rp-rec-group">
+					<${groupTag} class="rp-rec-group-name">${name}</${groupTag}>
 					<dl class="rp-rec-cells">${cells.map(([k, v, note]) => `
 						<div class="rp-record-cell">
 							<dt>${k}</dt>
 							<dd>${v}${note ? `<span class="rp-rec-note">${note}</span>` : ''}</dd>
 						</div>`).join('')}
 					</dl>
-				</section>`).join('');
+				</div>`).join('');
 
 			const rows = upto == null
 				? (bundle.corrections as Correction[])
@@ -2325,13 +2334,26 @@ const SCENARIOS = [
 
 	/* Leaf panels only: .rp-ledger is a child of .rp-readout and opacity composites down the
 	   tree, so dimming the parent would cap the lit child at whatever the parent is. */
+	/* RECEDE, DON'T DISAPPEAR (2026-12-15). At 0.55 the muted labels in the unlit panels
+	   (--fg-dim, 5.25:1 at full strength) composited to #51566d on the plate: 2.47:1, failed
+	   by Lighthouse on every first visit, because the guide starts itself when the console
+	   scrolls into view. The surroundings now sit at 0.8, and inside an unlit panel the muted
+	   tier borrows the --fg-mid value, so after the fade it lands at 5.65:1, close to what
+	   --fg-dim reads at rest. The panel still steps back; nothing in it drops below 4.5. */
 	.rp.is-guided .rp-panes,
 	.rp.is-guided .rp-chart,
 	.rp.is-guided .rp-ledger,
 	.rp.is-guided .rp-verdict,
 	.rp.is-guided .rp-bar {
-		opacity: 0.55;
+		opacity: 0.8;
 		transition: opacity 220ms ease;
+	}
+	.rp.is-guided .rp-panes:not(.is-lit),
+	.rp.is-guided .rp-chart:not(.is-lit),
+	.rp.is-guided .rp-ledger:not(.is-lit),
+	.rp.is-guided .rp-verdict:not(.is-lit),
+	.rp.is-guided .rp-bar:not(.is-lit) {
+		--fg-dim: #A9AEC4;
 	}
 	/* THE RING IS DRAWN INSIDE THE ELEMENT, AND IT HAS TO BE.
 	   This was an outline at outline-offset: 10px, which paints ten pixels OUTSIDE

@@ -1,7 +1,7 @@
-# How ORMAS works: per-component attribution and the evidence
+# How ORMAS works: per-component failure attribution
 
 - **URL:** `/technology`
-- **Page title:** How ORMAS works: per-component attribution and the evidence — Oxiedo
+- **Page title:** How ORMAS works: per-component failure attribution — Oxiedo
 - **Meta description:** How ORMAS bounds each node's gradient chain so a network names the part that broke in training: the architecture, 383 experiments, and what is not established.
 
 ---

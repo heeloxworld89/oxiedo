@@ -1,7 +1,7 @@
-# Replay: a neural network names the layer that broke mid-training
+# Product demo: a neural network names its broken layer
 
 - **URL:** `/black-box`
-- **Page title:** Replay: a neural network names the layer that broke mid-training — Oxiedo
+- **Page title:** Product demo: a neural network names its broken layer — Oxiedo
 - **Meta description:** A real training run breaks mid-way and, two steps later, ORMAS names the part that broke. An archived CIFAR-10 run, replayed step by step, beside one where it loses.
 
 ---
