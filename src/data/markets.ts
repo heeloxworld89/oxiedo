@@ -776,7 +776,7 @@ export const markets: Record<string, MarketDeep> = {
 			{
 				figure: '70.8%',
 				unit: 'recovery from simultaneous full-hierarchy damage',
-				note: 'Every convolutional stage zeroed at once, not one layer. The baseline collapses permanently. Measured on CIFAR-10.',
+				note: 'Every convolutional stage zeroed at once, not two of the three. The baseline collapses permanently. Measured on CIFAR-10.',
 			},
 			{
 				figure: '−1.0 pp',
@@ -823,7 +823,7 @@ export const markets: Record<string, MarketDeep> = {
 		mechanism: [
 			{
 				title: 'Graceful degradation as a measured property',
-				body: 'A layer was destroyed mid-training on a network that had reached 85.1%. The parameter-matched baseline sat at chance level permanently, on every seed. This architecture diagnosed the failure within one epoch and recovered to 80.3% through 85 individually attributed corrections. Under simultaneous damage to every convolutional stage it recovered to 70.8%.',
+				body: 'Two of three layers were destroyed mid-training on a network that had reached 85.1%. The parameter-matched baseline sat at chance level permanently, on every seed. This architecture diagnosed the failure within one epoch and recovered to 80.3% through 85 individually attributed corrections. Under simultaneous damage to every convolutional stage it recovered to 70.8%.',
 			},
 			{
 				title: 'A bounded, timestamped record of every self-modification',
@@ -911,7 +911,7 @@ export const markets: Record<string, MarketDeep> = {
 		],
 		replayScenario: 'adversarial',
 		proof: [
-			'The lesion experiments in full: single-layer and simultaneous full-hierarchy, with error bars and seeds',
+			'The lesion experiments in full: two-layer and simultaneous full-hierarchy, with error bars and seeds',
 			'Where it loses, unprompted: the 1.0 pp adversarial deficit and its mechanism, and the other two runs that finish behind',
 			'The bound table and a worked self-modification record',
 			'The read-only configuration, in which nothing is modified at all',

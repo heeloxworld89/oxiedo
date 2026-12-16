@@ -229,7 +229,7 @@ Written for a reader who works in this field. Every figure in it appears with it
 
   +70.3 pp
 
-  - **Condition** — A layer surgically zeroed at epoch 100, on a network that had reached 85.1%.
+  - **Condition** — Two of the three convolutional layers surgically zeroed at epoch 100, on a network that had reached 85.1%.
   - **Result** — Diagnosed within one epoch. Recovered to 80.3% ± 1.6% by epoch 195 through 85 individually attributed corrections, recovering 94% of lost performance.
   - **Baseline** — Parameter-matched standard CNN: 10.0% ± 0.0%, permanently, on every seed.
   - **Source** — [Paper §4.1–4.2, Table 1](https://doi.org/10.5281/zenodo.21730363)
@@ -240,7 +240,7 @@ Written for a reader who works in this field. Every figure in it appears with it
 
   +60.8 pp
 
-  - **Condition** — Every convolutional stage zeroed at once, rather than a single layer.
+  - **Condition** — Every convolutional stage zeroed at once, rather than two of the three.
   - **Result** — Recovered to 70.8% ± 2.2% across three seeds; 72.9% on the seed shown in the replay.
   - **Baseline** — Parameter-matched standard network: 10.0% ± 0.0%, permanent.
   - **Source** — [Paper Table 2](https://doi.org/10.5281/zenodo.21730363)

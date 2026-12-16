@@ -65,7 +65,7 @@ const ladder = [
 // separated by a 2px surface gap, so identity never rests on colour alone.
 const CH = { w: 780, rowH: 56, top: 30, labelW: 240, plotR: 754, barH: 13 };
 const chart = [
-	{ label: 'Recovery from a killed layer', ormas: 80.3, base: 10.0, unit: '%' },
+	{ label: 'Recovery from two killed layers', ormas: 80.3, base: 10.0, unit: '%' },
 	{ label: 'Every stage killed at once', ormas: 70.8, base: 10.0, unit: '%' },
 	{ label: 'Retained after a task shift', ormas: 94.6, base: 47.3, unit: '%' },
 	{ label: 'Zero-shot compositional', ormas: 58.8, base: 25.0, unit: '%' },
@@ -117,7 +117,7 @@ const results = [
 		n: '01',
 		source: 'Paper §4.1–4.2, Table 1',
 		name: 'Recovery from catastrophic structural collapse',
-		condition: 'A layer surgically zeroed at epoch 100, on a network that had reached 85.1%.',
+		condition: 'Two of the three convolutional layers surgically zeroed at epoch 100, on a network that had reached 85.1%.',
 		outcome: 'Diagnosed within one epoch. Recovered to 80.3% ± 1.6% by epoch 195 through 85 individually attributed corrections, recovering 94% of lost performance.',
 		baseline: 'Parameter-matched standard CNN: 10.0% ± 0.0%, permanently, on every seed.',
 		gap: '+70.3 pp',
@@ -126,7 +126,7 @@ const results = [
 		n: '02',
 		source: 'Paper Table 2',
 		name: 'Recovery from simultaneous full-hierarchy collapse',
-		condition: 'Every convolutional stage zeroed at once, rather than a single layer.',
+		condition: 'Every convolutional stage zeroed at once, rather than two of the three.',
 		outcome: 'Recovered to 70.8% ± 2.2% across three seeds; 72.9% on the seed shown in the replay.',
 		baseline: 'Parameter-matched standard network: 10.0% ± 0.0%, permanent.',
 		gap: '+60.8 pp',
@@ -226,7 +226,7 @@ const techLd = {
 	mainEntityOfPage: { '@id': 'https://oxiedo.com/technology#webpage' },
 	citation: [{ '@id': 'https://oxiedo.com/#ormas-preprint' }, { '@id': 'https://oxiedo.com/#deepmath-2026' }, { '@id': 'https://oxiedo.com/#dead-units-preprint' }],
 	proficiencyLevel: 'Expert',
-	image: 'https://oxiedo.com/og/technology-v5.png',
+	image: 'https://oxiedo.com/og/technology-v6.png',
 	inLanguage: 'en',
 };
 
@@ -235,7 +235,7 @@ const techLd = {
 <Page
 	title="How ORMAS works: per-component failure attribution"
 	description="How ORMAS bounds each node's gradient chain so a network names the part that broke in training: the architecture, 383 experiments, and what is not established."
-	ogImagePath="/og/technology-v5.png"
+	ogImagePath="/og/technology-v6.png"
 	schema={techLd}
 	trail={trail}
 >
@@ -463,7 +463,7 @@ const techLd = {
 				</span>
 			</figcaption>
 			<div class="tech-chart-wrap" tabindex="0" role="region" aria-labelledby="tech-chart-title">
-			<svg viewBox={`0 0 ${CH.w} ${CH_H}`} role="img" aria-label="Grouped bar chart on a 0 to 100 percent scale. Recovery from a killed layer: ORMAS 80.3, baseline 10.0. Every stage killed at once: ORMAS 70.8, baseline 10.0. Retained after a task shift: ORMAS 94.6, baseline 47.3. Zero-shot compositional: ORMAS 58.8, chance 25.0.">
+			<svg viewBox={`0 0 ${CH.w} ${CH_H}`} role="img" aria-label="Grouped bar chart on a 0 to 100 percent scale. Recovery from two killed layers: ORMAS 80.3, baseline 10.0. Every stage killed at once: ORMAS 70.8, baseline 10.0. Retained after a task shift: ORMAS 94.6, baseline 47.3. Zero-shot compositional: ORMAS 58.8, chance 25.0.">
 				{[0, 25, 50, 75, 100].map((t) => (
 					<>
 						<line class="tech-grid" x1={px(t)} y1={CH.top - 8} x2={px(t)} y2={CH.top + chart.length * CH.rowH - 14} />

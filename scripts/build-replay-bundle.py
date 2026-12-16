@@ -48,7 +48,7 @@ SCENARIOS = [
                         "ablation_ormas_cnn_dead_s2"],
         "seeds_baseline": ["ablation_standard_cnn_dead_s0", "ablation_standard_cnn_dead_s1",
                            "ablation_standard_cnn_dead_s2"],
-        "event_label": "Layer destroyed",
+        "event_label": "Two stages destroyed",
         "event_description": "Convolutional stages 1 and 2 zeroed.",
         "archive_index": "47 of 67",
     },

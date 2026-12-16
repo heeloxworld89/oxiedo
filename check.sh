@@ -97,6 +97,10 @@ if [ -d dist ]; then
   # replay JSON carries weight norms such as 2.16 that are data, not the claim.
   HITS=$(grep -rnoiE '.{0,40}(1\.35|2\.16|2\.6) ?(×|x)([^0-9a-z]|$).{0,40}|.{0,40}wall-clock (overhead|cost).{0,40}' dist --include=*.html --include=*.txt 2>/dev/null || true)
   if [ -n "$HITS" ]; then echo "  A training-overhead figure is back in the output (removed in #17):"; echo "$HITS" | cut -c1-200; C4=1; fi
+  # (g) 2026-12-16, founder's correction: the headline lesion (80.3%, +70.3 pp, the replay) zeroed
+  # TWO of three convolutional stages (event nodes [1, 2] in the archived run), not one layer.
+  HITS=$(grep -rnoiE '.{0,40}(a layer (was |is )?(destroyed|zeroed|killed|surgically)|(killed|destroyed|broken) layer\b|names (its|the) (broken )?layer\b|the layer that broke|"layer destroyed"|>layer destroyed<).{0,40}' dist --include=*.html --include=*.txt 2>/dev/null || true)
+  if [ -n "$HITS" ]; then echo "  The two-layer lesion is described as one layer:"; echo "$HITS" | cut -c1-200; C4=1; fi
   if [ "$C4" -eq 0 ]; then echo "  clean"; else FAIL=1; fi
 else echo "  no dist/ yet"; fi
 

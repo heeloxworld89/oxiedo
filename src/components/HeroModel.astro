@@ -181,7 +181,7 @@ const CAP_TEXT: Record<(typeof CAP_ORDER)[number], { body: string; meta: string 
 	},
 	REPAIR: {
 		body: 'Applies a bounded, logged correction to the named component, inside a limit declared per diagnosis, rather than rolling the whole run back to a checkpoint.',
-		meta: 'Measured on CIFAR: +70.3 points recovered after a layer was destroyed mid-training.',
+		meta: 'Measured on CIFAR: +70.3 points recovered after two layers were destroyed mid-training.',
 	},
 	DETECT: {
 		body: 'Every component emits its own health signal as it trains, so a failure is named by component and step instead of inferred later from the loss curve.',

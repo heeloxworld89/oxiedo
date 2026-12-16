@@ -65,7 +65,7 @@ III
 
 ### Measured, with the boundary stated in the same place.
 
-Across 383 controlled experiments on four architecture families, every run reproducible from seed, the network names its own failures. When two components were destroyed mid-run, both were named two steps later. When a layer was surgically zeroed on a network that had reached 85.1%, it was diagnosed within one epoch and recovered to 80.3%, where a parameter-matched standard network stayed at 10.0% on every seed. Through a sequential task shift with no replay buffer, it retained 94.6% of the first task against 47.3% for a standard ResNet-18. The stability analysis behind it was presented as a poster at DeepMath 2026.
+Across 383 controlled experiments on four architecture families, every run reproducible from seed, the network names its own failures. When two of its three convolutional layers were surgically zeroed mid-run, on a network that had reached 85.1%, both were named two steps later, and it recovered to 80.3%, where a parameter-matched standard network stayed at 10.0% on every seed. Through a sequential task shift with no replay buffer, it retained 94.6% of the first task against 47.3% for a standard ResNet-18. The stability analysis behind it was presented as a poster at DeepMath 2026.
 
 Every one of those results is on CIFAR-10 or CIFAR-100. Transformers are a stated target, not a demonstrated result. Three published runs finish behind the baseline, and on one rerun a plain reset recovered better than ORMAS; all of it is named next to the wins. The conditions for every figure, and every run where it loses, are on [the technology page](/technology).
 

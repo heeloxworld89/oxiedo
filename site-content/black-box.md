@@ -1,7 +1,7 @@
-# Product demo: a neural network names its broken layer
+# Product demo: a neural network names what broke
 
 - **URL:** `/black-box`
-- **Page title:** Product demo: a neural network names its broken layer — Oxiedo
+- **Page title:** Product demo: a neural network names what broke — Oxiedo
 - **Meta description:** A real training run breaks mid-way and, two steps later, ORMAS names the part that broke. An archived CIFAR-10 run, replayed step by step, beside one where it loses.
 
 ---

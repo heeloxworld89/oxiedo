@@ -9,7 +9,7 @@
 
 ## We are working to open the black box of neural networks, so ML teams stop paying twice for the same training. AI that can see inside itself, and fix what it finds.
 
-- +70.3 — percentage points recovered on CIFAR after a layer was destroyed mid-training (baseline stays at 10.0%)
+- +70.3 — percentage points recovered on CIFAR after two layers were destroyed mid-training (baseline stays at 10.0%)
 
 - 94.6% of the first task kept after learning a second, with no replay (baseline 47.3%)
 
@@ -77,7 +77,7 @@ REPAIR
 
 Applies a bounded, logged correction to the named component, inside a limit declared per diagnosis, rather than rolling the whole run back to a checkpoint.
 
-Measured on CIFAR: +70.3 points recovered after a layer was destroyed mid-training.
+Measured on CIFAR: +70.3 points recovered after two layers were destroyed mid-training.
 
 DETECT
 
@@ -295,11 +295,11 @@ Google Research
 
 It sees itself
 
-Not a microscope pointed at a finished model. The network reports on itself from inside, while it trains: a destroyed layer diagnosed within one epoch, both damaged components named two steps later.
+Not a microscope pointed at a finished model. The network reports on itself from inside, while it trains: two layers destroyed mid-run, both named two steps later and the failure diagnosed within one epoch.
 
 It heals itself
 
-+70.3 points recovered after a layer was destroyed mid-training. The standard network of the same size stayed at chance on every seed, permanently.
++70.3 points recovered after two layers were destroyed mid-training. The standard network of the same size stayed at chance on every seed, permanently.
 
 It keeps what it learned
 
@@ -321,7 +321,7 @@ Each figure comes from a controlled experiment against a standard network matche
 
 #### Recovery from total structural collapse
 
-A layer was destroyed mid-training, on a network that had reached 85.1%. The standard network stayed at 10%, chance level, on every seed, permanently. ORMAS diagnosed the failure within one epoch and climbed back to 80.3%.
+Two of three layers were destroyed mid-training, on a network that had reached 85.1%. The standard network stayed at 10%, chance level, on every seed, permanently. ORMAS diagnosed the failure within one epoch and climbed back to 80.3%.
 
 94.6%
 

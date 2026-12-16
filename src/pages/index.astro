@@ -240,7 +240,7 @@ const frontierLearning = [
 				{/* THE PROOF ROW. Three measured figures, each the evidence for one verb in the
 				    headline. Hidden below 1024px, where the columns stack. */}
 				<ul class="hero-proof">
-					<li><span class="hero-proof-figure tabular">+70.3</span><span class="hero-proof-label">percentage points recovered on CIFAR after a layer was destroyed mid-training (baseline stays at 10.0%)</span></li>
+					<li><span class="hero-proof-figure tabular">+70.3</span><span class="hero-proof-label">percentage points recovered on CIFAR after two layers were destroyed mid-training (baseline stays at 10.0%)</span></li>
 					<li><span class="hero-proof-figure tabular">94.6%</span><span class="hero-proof-label">of the first task kept after learning a second, with no replay (baseline 47.3%)</span></li>
 					<li><span class="hero-proof-figure tabular">383</span><span class="hero-proof-label">controlled experiments, each reproducible from seed</span></li>
 				</ul>
@@ -474,14 +474,14 @@ const frontierLearning = [
 				<p class="catsplit-k">It sees itself</p>
 				<p class="catsplit-v">
 					Not a microscope pointed at a finished model. The network reports on itself from inside,
-					while it trains: a destroyed layer diagnosed within one epoch, both damaged components
-					named two steps later.
+					while it trains: two layers destroyed mid-run, both named two steps later and the failure
+					diagnosed within one epoch.
 				</p>
 			</div>
 			<div class="catsplit-row">
 				<p class="catsplit-k">It heals itself</p>
 				<p class="catsplit-v">
-					+70.3 points recovered after a layer was destroyed mid-training. The standard network
+					+70.3 points recovered after two layers were destroyed mid-training. The standard network
 					of the same size stayed at chance on every seed, permanently.
 				</p>
 			</div>
@@ -521,7 +521,7 @@ const frontierLearning = [
 					<div class="evidence-row-body">
 						<h3>Recovery from total structural collapse</h3>
 						<p>
-							A layer was destroyed mid-training, on a network that had reached 85.1%. The
+							Two of three layers were destroyed mid-training, on a network that had reached 85.1%. The
 							standard network stayed at 10%, chance level, on every seed, permanently.
 							ORMAS diagnosed the failure within one epoch and climbed back to 80.3%.
 						</p>

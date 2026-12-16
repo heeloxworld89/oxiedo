@@ -370,10 +370,10 @@ const principles = [
 			<div class="mf-prose">
 				<p>
 					Across 383 controlled experiments on four architecture families, every run reproducible from
-					seed, the network names its own failures. When two components were destroyed mid-run, both
-					were named two steps later. When a layer was surgically zeroed on a network that had reached
-					85.1%, it was diagnosed within one epoch and recovered to 80.3%, where a parameter-matched
-					standard network stayed at 10.0% on every seed. Through a sequential task shift with no
+					seed, the network names its own failures. When two of its three convolutional layers were
+					surgically zeroed mid-run, on a network that had reached 85.1%, both were named two steps
+					later, and it recovered to 80.3%, where a parameter-matched standard network stayed at 10.0%
+					on every seed. Through a sequential task shift with no
 					replay buffer, it retained 94.6% of the first task against 47.3% for a standard ResNet-18.
 					The stability analysis behind it was presented as a poster at DeepMath 2026.
 				</p>

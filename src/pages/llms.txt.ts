@@ -90,7 +90,7 @@ accountable for the architecture and for every claim published against it.
 - [Home](${SITE}/): what ORMAS does for a training run, the evidence, and the honest boundary.
 - [Where compute goes](${SITE}/compute): what a failed run costs, what breaks, and how a component-level signal changes it.
 - [Technology](${SITE}/technology): how a bounded gradient chain makes a network account for itself. 383 controlled experiments, the results, and what is not established.
-- [Product demo: the black box, replayed](${SITE}/black-box): a step-by-step replay of a real archived training run in which a network names the layer that broke, with a transcript of the narrated tour and the run where ORMAS loses.
+- [Product demo: the black box, replayed](${SITE}/black-box): a step-by-step replay of a real archived training run in which a network names the two layers that broke, with a transcript of the narrated tour and the run where ORMAS loses.
 - [FAQ](${SITE}/faq): the questions a technical evaluation and a security review actually ask.
 - [Pre-book ORMAS](${SITE}/contact?intent=pre-book#pre-book): reserve ORMAS for a team's training runs; the form asks what is being trained, on what hardware, and what a failed run costs today.
 
